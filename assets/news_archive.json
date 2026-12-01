@@ -2,6 +2,253 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-01",
+      "generated_utc": "2026-12-01T08:28:34Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 14,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 0,
+          "excluded": 5
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 5,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "Anthropic 表示其 AI 尚未攻破現行加密標準",
+              "summary_zh": "Anthropic 軟體工程師 Steve Weis 在 X 上貼出「Cryptography Incident Review Group」連結，該網站列出來自史丹佛、MIT、IBM Research 等機構的密碼學家群組，目標是因應該領域的進展。Anthropic 表示其 AI 並未突破目前的加密標準。",
+              "relevance": "前沿模型能力評估——AI 基礎設施與安全性主題",
+              "title": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
+              "published": "2026-12-01T06:08:37Z"
+            },
+            {
+              "title_zh": "關於 AI 對加密技術潛在威脅，你需要知道的事",
+              "summary_zh": "MIT Technology Review 說明，市場傳聞有一家前沿實驗室握有數學突破，使大數分解遠比先前認為的容易。報導整理此一傳聞若屬實可能涉及的技術背景。",
+              "relevance": "前沿模型能力與密碼學——AI 基礎設施主題",
+              "title": "Here’s what you need to know about AI’s potential threat to encryption",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+              "published": "2026-11-30T16:40:30Z"
+            },
+            {
+              "title_zh": "Anthropic 延後下一代 AI 模型，Amodei 呼籲立法減緩前沿發展",
+              "summary_zh": "Anthropic 將下一個模型的預訓練延後六週，並設置 14 天等待期作為 AI「自我改進」的速度限制；執行長 Dario Amodei 同時提出減緩 AI 發展的立法主張。批評者指出該公司的遊說行動與外流的法案草案呈現不同樣貌。",
+              "relevance": "前沿模型訓練排程與治理——AI 基礎設施主題",
+              "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+              "published": "2026-11-30T15:59:45Z"
+            },
+            {
+              "title_zh": "OpenAI 呼應 Anthropic 放慢 AI 的呼籲，但未提細節",
+              "summary_zh": "在 Anthropic 的 Dario Amodei 提出減緩 AI 發展的立法主張數小時後，OpenAI 的 Sam Altman 與 Greg Brockman 也呼籲對超級智慧設限，但未說明政府角色或執行方式。",
+              "relevance": "前沿實驗室治理立場——AI 基礎設施主題",
+              "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+              "published": "2026-11-30T21:17:40Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "Nvidia 以新進人員與追蹤要求加強晶片管控",
+              "summary_zh": "Nvidia 宣布增聘人力並導入新的追蹤要求以強化晶片出口管控，表示「期待與國會及行政部門合作打擊走私與轉運」。",
+              "relevance": "AI 晶片出口管制——半導體供應鏈主題",
+              "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+              "published": "2026-11-30T16:15:45Z"
+            },
+            {
+              "title_zh": "台灣技嘉表示：傳在中國出現的 Nvidia 伺服器原出貨至馬來西亞",
+              "summary_zh": "技嘉表示，媒體報導在中國發現的 Nvidia AI 伺服器，原先是出貨給一家馬來西亞客戶。",
+              "relevance": "AI 伺服器流向與出口管制——半導體供應鏈主題",
+              "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
+              "published": "2026-11-30T15:45:19Z"
+            },
+            {
+              "title_zh": "Nvidia 面臨壓力，須在國會質詢黃仁勳前公布與 Trump 的會談紀錄",
+              "summary_zh": "黃仁勳將面對國會議員質詢，議題涵蓋中國間諜疑雲、MegaSpeed 以及與 Trump 的關係。另據報導，Nvidia 正考慮對董事會進行大幅改組。",
+              "relevance": "AI 晶片供應商治理與政策風險——半導體主題",
+              "title": "Nvidia pressured to release Trump transcript before Congress grills Jensen Huang",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/",
+              "published": "2026-11-30T18:28:09Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "中國新出口規則可能阻斷美國取得機器人硬體",
+              "summary_zh": "Ars Technica 報導，中國新的出口規定可能限制美國取得機器人硬體。報導指出，包括 Tesla 在內的美國企業仍高度仰賴中國的機器人供應鏈。",
+              "relevance": "機器人零組件供應鏈——機器人與自主系統主題",
+              "title": "China’s new export rules may block US access to robotics hardware",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+              "published": "2026-11-30T22:07:30Z"
+            },
+            {
+              "title_zh": "大蘇黎世地區：實體 AI 的前沿實驗室",
+              "summary_zh": "蘇黎世新創 Enact Intelligence 完成 3,000 萬美元 pre-seed 輪募資，投資人包括 Yann LeCun、Mistral 執行長 Arthur Mensch 與 Hugging Face 共同創辦人 Thomas Wolf。該公司的方向是為機器人加上觸覺。",
+              "relevance": "觸覺感測與實體 AI——機器人與自主系統主題",
+              "title": "Greater Zurich: A frontier lab for physical AI",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
+              "published": "2026-11-30T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "AI 驅動的化學發現指向「外星科學」",
+              "summary_zh": "Google 與 Molecule.one 運用 AI 發現一項具商業價值的化學反應，TechCrunch 指出這展示了自動化實驗室在藥物發現與材料科學上的潛力。",
+              "relevance": "AI 輔助科學發現——生技×AI 主題",
+              "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+              "published": "2026-11-30T17:00:00Z"
+            },
+            {
+              "title_zh": "Schrödinger 以 2,200 萬歐元收購定序自動化公司 Enpicom",
+              "summary_zh": "運算藥物發現公司 Schrödinger 以 2,200 萬歐元全現金交易收購定序自動化公司 Enpicom，交易聚焦生物製劑領域。",
+              "relevance": "運算藥物發現與實驗自動化——生技×AI 主題",
+              "title": "Schrödinger acquires sequencing automation outfit Enpicom in €22M biologics deal",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
+              "published": null
+            },
+            {
+              "title_zh": "劍橋 2,000 萬英鎊新基地以實驗室培養人體器官支援治療研究",
+              "summary_zh": "英國劍橋啟用一座 2,000 萬英鎊（約 2,610 萬美元）的新基地，將以微型實驗室培養人體器官協助科學家測試新一代藥物。",
+              "relevance": "類器官實驗平台——生技×AI 主題",
+              "title": "Lab-grown human organs to support treatment research in new £20M Cambridge hub",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/medtech/lab-grown-human-organs-support-treatment-research-new-ps20m-cambridge-hub",
+              "published": null
+            },
+            {
+              "title_zh": "第一期臨床試驗啟動數下滑，報告稱中國取得臨床研究「主導地位」",
+              "summary_zh": "EFPIA 與 IQVIA 報告指出，在整體臨床試驗活動接近歷史高點之際，產業贊助的第一期臨床試驗啟動數量下滑。",
+              "relevance": "臨床研發地理分布——生技產業結構主題",
+              "title": "Phase 1 trial starts dip as China attains ‘dominant position’ for clinical studies: report",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/phase-1-trial-starts-fall-amid-vc-shift-and-fda-dosing-reforms",
+              "published": null
+            },
+            {
+              "title_zh": "AI 協助攻克數學界第一號難題，接下來呢？",
+              "summary_zh": "MIT Technology Review 報導，在英國國會舉行的研討會上，劍橋大學費爾茲獎得主數學家 Timothy Gowers 談及 AI 在數學問題上的進展。",
+              "relevance": "AI 於科學研究的應用——AI 輔助研究主題",
+              "title": "AI has helped crack the No. 1 problem in math. What now?",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+              "published": "2026-11-30T18:19:07Z"
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "美股 12/6 起增夜盤，23/5 全天候交易時代重點一次看",
+              "summary_zh": "自 12 月 6 日起，包括那斯達克與紐約證交所 NYSE Arca 在內的交易所將推出每週一至五、每日 23 小時的交易時段。",
+              "relevance": "美股交易時段變動——市場結構主題",
+              "title": "美股 12/6 起增夜盤，23/5 全天候交易時代重點一次看",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/01/us-stocks-launch-night-trading-december-6th-comprehensive-overview-23-5-trading-era/",
+              "published": "2026-12-01T08:20:47Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
+      ]
+    },
+    {
       "date": "2026-11-30",
       "generated_utc": "2026-11-30T02:59:09Z",
       "status": "published",
@@ -1473,254 +1720,6 @@
               "source": "Ars Technica",
               "url": "https://arstechnica.com/gadgets/2026/11/microsofts-historic-cloud-outage-exposed-an-engineering-fog-of-war/",
               "published": "2026-11-24T22:36:28Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/r/5546816/67D0147A8B8D057FCE11A17D61A8BB0D?utm_source=IEEE"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "generated_utc": "2026-11-24T05:36:38Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 12,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 19,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 6
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "Amazon 以 75 億美元收購 Decart 的 AI 最佳化技術，為銷售 Trainium 晶片鋪路",
-              "summary_zh": "Amazon 將收購 Decart 的 AI 最佳化技術與研究團隊，交易金額據報為 75 億美元。報導指此舉與其準備對外銷售 Trainium 晶片有關。",
-              "relevance": "自研加速器與推論最佳化堆疊——AI 基礎設施主題",
-              "title": "Amazon snaps up Decart’s AI optimization tech for $7.5B as it prepares to sell Trainium chips",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/",
-              "published": "2026-11-23T17:14:23Z"
-            },
-            {
-              "title_zh": "Anthropic 推出 Claude Ship，讓 AI agent 審查、修復並核准程式碼變更",
-              "summary_zh": "Anthropic 發表新開發者工具 Claude Ship，可讓 AI agent 處理例行的程式碼審查與核准流程。",
-              "relevance": "Agent 工作流與軟體開發自動化——AI 基礎設施主題",
-              "title": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
-              "published": "2026-11-23T22:05:50Z"
-            },
-            {
-              "title_zh": "AI 資料中心為混亂的聯合國氣候談判再添變數",
-              "summary_zh": "在土耳其 Antalya 落幕的 COP31 氣候大會上，各國代表須面對全球經濟電氣化與耗電資料中心同步激增的課題。",
-              "relevance": "資料中心電力供給——AI 基礎設施能源約束主題",
-              "title": "AI data centers throw another wrench into chaotic UN climate talks",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/science/1040497/ai-data-centers-electricity-un-climate-summit",
-              "published": "2026-11-23T21:09:37Z"
-            },
-            {
-              "title_zh": "Meta 在 2026 年永續報告中放棄淨零目標",
-              "summary_zh": "Meta 於 2026 年永續報告中撤回其 2030 年淨零排放目標。",
-              "relevance": "超大規模業者電力與排放承諾——資料中心擴建主題",
-              "title": "Meta throws out its net-zero goal — its competitors should be furious",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/meta-throws-out-its-net-zero-goal-its-competitors-should-be-furious/",
-              "published": "2026-11-23T17:13:45Z"
-            },
-            {
-              "title_zh": "馬斯克揭露 SpaceX「ArmyX」資料中心施工團隊",
-              "summary_zh": "SpaceX 執行長馬斯克表示，公司內部名為「ArmyX」的團隊把資料中心建置工作拆解成數個部分，並談及招募相關人力的方式。",
-              "relevance": "資料中心建置人力與工法——AI 基礎設施部署主題",
-              "title": "咖啡師也能蓋資料中心？馬斯克揭露 SpaceX「ArmyX」施工大軍的祕密",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/24/elon-musk-says-former-baristas-and-shelf-stockers-would-make-good-spacex-data-center-workers/",
-              "published": "2026-11-24T04:10:25Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "NVIDIA 逆轉決定，黃仁勳回任執行長",
-              "summary_zh": "NVIDIA 恢復黃仁勳執行長與董事長全部職務，距其請辭不到兩週。報導指該逆轉獲美國政府高層官員支持，川普表示曾致電董事會並稱已說服他們，並稱黃仁勳「沒有做錯任何事」。",
-              "relevance": "NVIDIA 公司治理與領導層——AI 加速器供給鏈主題",
-              "title": "Nvidia reverses course and brings Jensen Huang back as CEO",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
-              "published": "2026-11-23T14:21:59Z"
-            },
-            {
-              "title_zh": "風波核心公司 Megaspeed 傳將被列入美國黑名單",
-              "summary_zh": "據報導，先前由 Alice Huang 領導的 Megaspeed 可能被列入美國黑名單，一旦列入，美國企業須取得聯邦政府特別許可才能與其往來。",
-              "relevance": "AI 晶片出口管制與實體清單——半導體地緣政治主題",
-              "title": "Megaspeed, the company at the center of the Jensen Huang scandal, appears headed for a US blacklist",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/megaspeed-the-company-at-the-center-of-the-jensen-huang-scandal-appears-headed-for-a-u-s-blacklist/",
-              "published": "2026-11-23T21:25:42Z"
-            },
-            {
-              "title_zh": "黃仁勳回任後，排定下週赴參議院作證",
-              "summary_zh": "在兩黨議員要求下，黃仁勳將就與疑似中國間諜的婚外情一事出席參議院公開聽證會。",
-              "relevance": "NVIDIA 與美國出口管制監管——半導體政策風險主題",
-              "title": "Jensen Huang scheduled to testify next week in Senate following reinstatement as Nvidia CEO",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/",
-              "published": "2026-11-23T18:12:22Z"
-            },
-            {
-              "title_zh": "黃仁勳回歸，供應鏈：AI「循環融資」更受約束、美監管不鬆手",
-              "summary_zh": "NVIDIA 23 日恢復黃仁勳全部職務後，國際股市與台股出現慶祝行情。報導引述 3 名半導體供應鏈人士對 AI 循環融資與美國監管態度的看法。",
-              "relevance": "AI 資本支出融資結構與台廠供應鏈——半導體景氣主題",
-              "title": "黃仁勳回歸，供應鏈：AI「循環融資」更受約束、美監管不鬆手",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/24/jensen-huang-returns-supply-chain-ai-circular-financing-tighter-constraints-us-regulation-strict/",
-              "published": "2026-11-24T04:30:17Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "通吃半導體、人型機器人與 CPO！東佑達「全自製」攻高階設備商機",
-              "summary_zh": "東佑達自動化參與「2026 台中無人載具暨機器人應用展」，聚焦半導體自動化、人型機器人零組件與共同封裝光學（CPO）相關產品。",
-              "relevance": "人形機器人零組件與半導體自動化——機器人供應鏈主題",
-              "title": "通吃半導體、人型機器人與 CPO！東佑達「全自製」攻高階設備商機",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/24/component-manufacturing/",
-              "published": "2026-11-24T05:03:34Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Isomorphic 完成 50 億美元募資數日後，再將 Merck 納入 AI 藥物發現合作名單",
-              "summary_zh": "Isomorphic Labs 在募得 50 億美元數日後新增 Merck & Co. 為合作夥伴，其合作名單目前已包含營收前四大藥廠中的三家。",
-              "relevance": "AI 藥物發現平台與大藥廠合作——生技×AI 主題",
-              "title": "Isomorphic adds Merck to AI drug discovery roster days after $5B raise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/isomorphic-labs-adds-merck-ai-drug-discovery-roster-days-after-5b-raise",
-              "published": null
-            },
-            {
-              "title_zh": "Anthropic 董事 Vas Narasimhan 押注 AI 協助 Novartis 解決「生物延遲」",
-              "summary_zh": "在 Anthropic 於那斯達克掛牌當日，身兼其董事的 Novartis 執行長 Vas Narasimhan 在倫敦向投資人說明該公司如何運用 AI 縮短藥物開發時程，並談及解決「生物延遲（biological latency）」的目標。",
-              "relevance": "AI 縮短藥物開發時程——生技×AI 主題",
-              "title": "Anthropic board director Vas Narasimhan bets AI can help Novartis solve ‘biological latency’",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/anthropic-board-director-vas-narasimhan-bets-ai-can-help-novartis-solve-biological-latency",
-              "published": null
-            },
-            {
-              "title_zh": "Danaher 攜手 Microsoft 強化「實驗執行」",
-              "summary_zh": "Danaher 與 Microsoft 建立策略合作，共同開發智慧科學儀器與可互通的 agentic 生態系。",
-              "relevance": "實驗自動化與 agentic 系統——生技×AI 主題",
-              "title": "Danaher teams up with Microsoft to boost ‘experimental execution’",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/medtech/danaher-teams-microsoft-boost-experimental-execution",
-              "published": null
-            },
-            {
-              "title_zh": "美國眾議院委員會推動扭轉美國生技「空洞化」，回應中國崛起",
-              "summary_zh": "美國眾議院「中國問題特別委員會」發布報告，提出旨在「扭轉美國藥物創新產業空洞化」的政策建議。",
-              "relevance": "生技產業政策與美中競爭——生技×AI 政策主題",
-              "title": "House panel pushes to reverse 'hollowing out' of US biotech amid China's rise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
-              "published": null
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "摩根士丹利看多美股：基本面穩、回檔帶來買點",
-              "summary_zh": "在 NVIDIA 宣布黃仁勳回任執行長前，摩根士丹利即指出美股上週已出現過度下跌。",
-              "relevance": "美股評價與 AI 相關資產波動——總經主題",
-              "title": "大摩看多美股  基本面穩、回檔帶來絕佳買點",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/24/morgan-stanley-bullish-us-stocks-strong-fundamentals-pullbacks-excellent-buying-opportunities/",
-              "published": "2026-11-24T04:40:21Z"
             }
           ]
         }
