@@ -3,7 +3,7 @@
   "days": [
     {
       "date": "2026-12-01",
-      "generated_utc": "2026-12-01T08:28:34Z",
+      "generated_utc": "2026-12-01T10:14:39Z",
       "status": "published",
       "model": "claude-opus-5",
       "candidates": 70,
@@ -79,40 +79,40 @@
           "name": "AI 基礎設施",
           "items": [
             {
-              "title_zh": "Anthropic 表示其 AI 尚未攻破現行加密標準",
-              "summary_zh": "Anthropic 軟體工程師 Steve Weis 在 X 上貼出「Cryptography Incident Review Group」連結，該網站列出來自史丹佛、MIT、IBM Research 等機構的密碼學家群組，目標是因應該領域的進展。Anthropic 表示其 AI 並未突破目前的加密標準。",
-              "relevance": "前沿模型能力評估——AI 基礎設施與安全性主題",
+              "title_zh": "Anthropic 延後 AI 模型訓練以處理安全與「自我改進」疑慮",
+              "summary_zh": "Anthropic 將下一個模型的預訓練延後六週，並設置 14 天等待期，作為 AI「自我改進」的「速限」機制。Amodei 同時呼籲立法為前沿模型發展踩煞車，但批評者指該公司的遊說與外流法案草稿呈現不同樣貌。",
+              "relevance": "前沿模型訓練排程與治理——AI 基礎設施算力部署節奏主題",
+              "title": "Ikea’s new Bluetooth speaker looks like a curvy sculpture wrapped in shiny chrome",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/tech/1046778/ikea-kulturell-bluetooth-speaker-billy-kallax-shelf",
+              "published": "2026-12-01T10:00:00Z"
+            },
+            {
+              "title_zh": "OpenAI 呼應 Anthropic 的 AI 減速主張，但未提出細節",
+              "summary_zh": "在 Anthropic 的 Dario Amodei 提出為 AI 發展設定節奏的立法建議數小時後，OpenAI 的 Sam Altman 與 Greg Brockman 也呼籲對超級智慧設限，但未說明政府角色或執行方式。",
+              "relevance": "前沿實驗室政策立場——AI 基礎設施監管環境主題",
               "title": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
               "source": "The Verge",
               "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
               "published": "2026-12-01T06:08:37Z"
             },
             {
-              "title_zh": "關於 AI 對加密技術潛在威脅，你需要知道的事",
-              "summary_zh": "MIT Technology Review 說明，市場傳聞有一家前沿實驗室握有數學突破，使大數分解遠比先前認為的容易。報導整理此一傳聞若屬實可能涉及的技術背景。",
-              "relevance": "前沿模型能力與密碼學——AI 基礎設施主題",
-              "title": "Here’s what you need to know about AI’s potential threat to encryption",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
-              "published": "2026-11-30T16:40:30Z"
+              "title_zh": "印度領投 Soket 2,700 萬美元募資，此前創投對其 AI 模型野心存疑",
+              "summary_zh": "Soket AI 完成 2,700 萬美元募資，由印度方面領投。該公司正洽談募集超過 2 億美元，目標在 2027 年開發兆參數規模的 AI 模型。",
+              "relevance": "主權 AI 與大模型訓練投資——AI 基礎設施資本支出主題",
+              "title": "The best last-minute deals to grab for Cyber Monday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas",
+              "published": "2026-12-01T06:00:00Z"
             },
             {
-              "title_zh": "Anthropic 延後下一代 AI 模型，Amodei 呼籲立法減緩前沿發展",
-              "summary_zh": "Anthropic 將下一個模型的預訓練延後六週，並設置 14 天等待期作為 AI「自我改進」的速度限制；執行長 Dario Amodei 同時提出減緩 AI 發展的立法主張。批評者指出該公司的遊說行動與外流的法案草案呈現不同樣貌。",
-              "relevance": "前沿模型訓練排程與治理——AI 基礎設施主題",
-              "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
-              "published": "2026-11-30T15:59:45Z"
-            },
-            {
-              "title_zh": "OpenAI 呼應 Anthropic 放慢 AI 的呼籲，但未提細節",
-              "summary_zh": "在 Anthropic 的 Dario Amodei 提出減緩 AI 發展的立法主張數小時後，OpenAI 的 Sam Altman 與 Greg Brockman 也呼籲對超級智慧設限，但未說明政府角色或執行方式。",
-              "relevance": "前沿實驗室治理立場——AI 基礎設施主題",
-              "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
-              "published": "2026-11-30T21:17:40Z"
+              "title_zh": "AI rollup 新創 Aries Global 自 General Catalyst 取得 5 億美元非稀釋性資金",
+              "summary_zh": "Aries 以收購成熟軟體公司並以 AI 重整其營運為模式，計劃以這筆新資金進行規模更大的交易。",
+              "relevance": "AI 應用層資本結構——AI 基礎設施投資模式主題",
+              "title": "Bose’s latest QuietComfort Headphones are still nearly half off for Cyber Monday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1047576/bose-quietcomfort-headphones-gen-2-cyber-monday-2026-deal-sale",
+              "published": "2026-12-01T03:12:56Z"
             }
           ]
         },
@@ -121,31 +121,40 @@
           "name": "半導體/HBM",
           "items": [
             {
-              "title_zh": "Nvidia 以新進人員與追蹤要求加強晶片管控",
-              "summary_zh": "Nvidia 宣布增聘人力並導入新的追蹤要求以強化晶片出口管控，表示「期待與國會及行政部門合作打擊走私與轉運」。",
-              "relevance": "AI 晶片出口管制——半導體供應鏈主題",
-              "title": "Nvidia tightens chip controls with new hires and tracking requirements",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
-              "published": "2026-11-30T16:15:45Z"
+              "title_zh": "Nvidia 以新進人力與追蹤要求強化晶片管制",
+              "summary_zh": "Nvidia 宣布增聘人員並加入追蹤要求以加強晶片流向控制，公司表示「期待與國會及政府合作打擊走私與轉運」。",
+              "relevance": "AI 晶片出口管制與流向追蹤——半導體供應鏈主題",
+              "title": "These are the Switch 2 deals we’d pick up before Cyber Monday closes out",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1047327/nintendo-switch-2-cyber-monday-2026-accessory-console-deals-sale",
+              "published": "2026-12-01T02:46:53Z"
             },
             {
-              "title_zh": "台灣技嘉表示：傳在中國出現的 Nvidia 伺服器原出貨至馬來西亞",
-              "summary_zh": "技嘉表示，媒體報導在中國發現的 Nvidia AI 伺服器，原先是出貨給一家馬來西亞客戶。",
-              "relevance": "AI 伺服器流向與出口管制——半導體供應鏈主題",
-              "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
-              "published": "2026-11-30T15:45:19Z"
+              "title_zh": "Nvidia 傳考慮在黃仁勳風波後對董事會進行「全面改組」",
+              "summary_zh": "報導指出，在涉及執行長與被指為中國間諜的 Alice Huang 的爭議之後，這家晶片商傳出將對董事會做出重大變動。",
+              "relevance": "Nvidia 公司治理——AI 晶片供應商主題",
+              "title": "Many of our favorite holiday gifts are heavily discounted for Cyber Monday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1046897/best-cyber-monday-gift-deals-2026",
+              "published": "2026-12-01T01:00:00Z"
             },
             {
-              "title_zh": "Nvidia 面臨壓力，須在國會質詢黃仁勳前公布與 Trump 的會談紀錄",
-              "summary_zh": "黃仁勳將面對國會議員質詢，議題涵蓋中國間諜疑雲、MegaSpeed 以及與 Trump 的關係。另據報導，Nvidia 正考慮對董事會進行大幅改組。",
-              "relevance": "AI 晶片供應商治理與政策風險——半導體主題",
-              "title": "Nvidia pressured to release Trump transcript before Congress grills Jensen Huang",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/11/nvidia-ceo-faces-congressional-grilling-on-china-spying-megaspeed-trump-ties/",
-              "published": "2026-11-30T18:28:09Z"
+              "title_zh": "Nvidia 面臨壓力，須在國會質詢黃仁勳前公布與川普的對話紀錄",
+              "summary_zh": "黃仁勳將面對懷疑他為 Nvidia 利益而犧牲美國利益的國會議員質詢，議題涵蓋中國間諜疑雲、MegaSpeed 與其與川普的關係。",
+              "relevance": "AI 晶片出口政策與國會監督——半導體地緣政治主題",
+              "title": "The SE 3 is the Apple Watch most people should buy on Cyber Monday",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1040313/apple-watch-se-3-black-friday-2026-deal-sale",
+              "published": "2026-12-01T00:44:30Z"
+            },
+            {
+              "title_zh": "台灣技嘉表示傳出現身中國的 Nvidia 伺服器原本出貨至馬來西亞",
+              "summary_zh": "技嘉說明，報導中於中國被發現的 Nvidia AI 伺服器，原始出貨對象是一家馬來西亞客戶。",
+              "relevance": "AI 伺服器轉運與出口管制——半導體供應鏈流向主題",
+              "title": "The 72 best last-minute Cyber Monday deals still available for $100 or less",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1043445/black-friday-best-cheap-tech-deals-under-100-2026",
+              "published": "2026-12-01T00:24:30Z"
             }
           ]
         },
@@ -154,22 +163,22 @@
           "name": "機器人與自主",
           "items": [
             {
-              "title_zh": "中國新出口規則可能阻斷美國取得機器人硬體",
-              "summary_zh": "Ars Technica 報導，中國新的出口規定可能限制美國取得機器人硬體。報導指出，包括 Tesla 在內的美國企業仍高度仰賴中國的機器人供應鏈。",
-              "relevance": "機器人零組件供應鏈——機器人與自主系統主題",
-              "title": "China’s new export rules may block US access to robotics hardware",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
-              "published": "2026-11-30T22:07:30Z"
+              "title_zh": "中國新出口規定可能阻斷美國取得機器人硬體",
+              "summary_zh": "報導指出中國的新出口規則可能限制美國取得機器人硬體，包括 Tesla 在內的美國企業仍高度仰賴中國的機器人供應鏈。",
+              "relevance": "機器人零組件供應鏈管制——機器人與自主系統主題",
+              "title": "8BitDo’s Ultimate 2 is a Verge-favorite controller that’s rarely under $50 dollars",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/gadgets/1046779/8bitdo-ultimate-2-bluetooth-controller-cyber-monday-2026-deal-sale",
+              "published": "2026-12-01T00:00:00Z"
             },
             {
               "title_zh": "大蘇黎世地區：實體 AI 的前沿實驗室",
-              "summary_zh": "蘇黎世新創 Enact Intelligence 完成 3,000 萬美元 pre-seed 輪募資，投資人包括 Yann LeCun、Mistral 執行長 Arthur Mensch 與 Hugging Face 共同創辦人 Thomas Wolf。該公司的方向是為機器人加上觸覺。",
+              "summary_zh": "蘇黎世新創 Enact Intelligence 完成 3,000 萬美元 pre-seed 募資，投資人包括 Yann LeCun、Mistral 執行長 Arthur Mensch 與 Hugging Face 共同創辦人 Thomas Wolf。該公司的方向是為機器人賦予觸覺。",
               "relevance": "觸覺感測與實體 AI——機器人與自主系統主題",
-              "title": "Greater Zurich: A frontier lab for physical AI",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
-              "published": "2026-11-30T13:00:00Z"
+              "title": "I love this gaming ‘laptop,’ and now that it’s $500 off for Cyber Monday, you can too",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/games/1047177/asus-rog-flow-z13-gaming-laptop-tablet-cyber-monday-2026-deal-sale",
+              "published": "2026-11-30T23:10:39Z"
             }
           ]
         },
@@ -178,49 +187,49 @@
           "name": "生技×AI",
           "items": [
             {
-              "title_zh": "AI 驅動的化學發現指向「外星科學」",
-              "summary_zh": "Google 與 Molecule.one 運用 AI 發現一項具商業價值的化學反應，TechCrunch 指出這展示了自動化實驗室在藥物發現與材料科學上的潛力。",
-              "relevance": "AI 輔助科學發現——生技×AI 主題",
-              "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
-              "published": "2026-11-30T17:00:00Z"
+              "title_zh": "AI 驅動的化學新發現指向「外星科學」",
+              "summary_zh": "Google 與 Molecule.one 運用 AI 發現一項具商業價值的化學反應，顯示自動化實驗室在藥物發現與材料科學等領域的潛力。",
+              "relevance": "AI 自主科學發現與自動化實驗室——生技×AI 主題",
+              "title": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
+              "published": "2026-11-30T23:29:26Z"
             },
             {
-              "title_zh": "Schrödinger 以 2,200 萬歐元收購定序自動化公司 Enpicom",
-              "summary_zh": "運算藥物發現公司 Schrödinger 以 2,200 萬歐元全現金交易收購定序自動化公司 Enpicom，交易聚焦生物製劑領域。",
-              "relevance": "運算藥物發現與實驗自動化——生技×AI 主題",
-              "title": "Schrödinger acquires sequencing automation outfit Enpicom in €22M biologics deal",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
-              "published": null
+              "title_zh": "Biogen 跟進 Lilly，與中國 Metis TechBio 簽下 5.15 億美元 LNP 協議",
+              "summary_zh": "Biogen 效法 Eli Lilly，尋求取得 Metis TechBio 的 AI 藥物遞送平台，以開發靶向肌肉的脂質奈米顆粒療法。",
+              "relevance": "AI 藥物遞送平台授權——生技×AI 主題",
+              "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+              "published": "2026-11-30T22:19:21Z"
             },
             {
-              "title_zh": "劍橋 2,000 萬英鎊新基地以實驗室培養人體器官支援治療研究",
-              "summary_zh": "英國劍橋啟用一座 2,000 萬英鎊（約 2,610 萬美元）的新基地，將以微型實驗室培養人體器官協助科學家測試新一代藥物。",
-              "relevance": "類器官實驗平台——生技×AI 主題",
-              "title": "Lab-grown human organs to support treatment research in new £20M Cambridge hub",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/medtech/lab-grown-human-organs-support-treatment-research-new-ps20m-cambridge-hub",
-              "published": null
+              "title_zh": "Schrödinger 以 2,200 萬歐元生物製劑交易收購定序自動化公司 Enpicom",
+              "summary_zh": "計算藥物發現生技公司 Schrödinger 以全現金方式收購定序自動化公司 Enpicom，交易金額為 2,200 萬歐元。",
+              "relevance": "計算藥物發現與實驗自動化整合——生技×AI 主題",
+              "title": "China’s new export rules may block US access to robotics hardware",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+              "published": "2026-11-30T22:07:30Z"
             },
             {
-              "title_zh": "第一期臨床試驗啟動數下滑，報告稱中國取得臨床研究「主導地位」",
-              "summary_zh": "EFPIA 與 IQVIA 報告指出，在整體臨床試驗活動接近歷史高點之際，產業贊助的第一期臨床試驗啟動數量下滑。",
-              "relevance": "臨床研發地理分布——生技產業結構主題",
-              "title": "Phase 1 trial starts dip as China attains ‘dominant position’ for clinical studies: report",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/phase-1-trial-starts-fall-amid-vc-shift-and-fda-dosing-reforms",
-              "published": null
+              "title_zh": "第一期臨床試驗啟動數下滑，報告指中國取得臨床研究「主導地位」",
+              "summary_zh": "根據 EFPIA 與 IQVIA 的報告，在整體臨床試驗活動接近歷史高點之際，產業贊助的第一期試驗啟動數反而下降。",
+              "relevance": "全球臨床研發版圖——生技產業結構主題",
+              "title": "Apple launches its first (RED) products in three years",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/11/apple-launches-its-first-red-products-in-three-years/",
+              "published": "2026-11-30T21:27:12Z"
             },
             {
-              "title_zh": "AI 協助攻克數學界第一號難題，接下來呢？",
-              "summary_zh": "MIT Technology Review 報導，在英國國會舉行的研討會上，劍橋大學費爾茲獎得主數學家 Timothy Gowers 談及 AI 在數學問題上的進展。",
-              "relevance": "AI 於科學研究的應用——AI 輔助研究主題",
-              "title": "AI has helped crack the No. 1 problem in math. What now?",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
-              "published": "2026-11-30T18:19:07Z"
+              "title_zh": "劍橋 2,000 萬英鎊新中心以實驗室培養人體器官支援治療研究",
+              "summary_zh": "英國劍橋成立一座耗資 2,000 萬英鎊（約 2,610 萬美元）的新中心，以微型實驗室培養人體器官協助科學家測試次世代藥物。",
+              "relevance": "類器官模型平台——生技×AI 實驗基礎設施主題",
+              "title": "Amazon takes another shot at productivity software, this time with AI agents",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+              "published": "2026-11-30T20:13:36Z"
             }
           ]
         },
@@ -229,13 +238,22 @@
           "name": "宏觀與政策",
           "items": [
             {
-              "title_zh": "美股 12/6 起增夜盤，23/5 全天候交易時代重點一次看",
-              "summary_zh": "自 12 月 6 日起，包括那斯達克與紐約證交所 NYSE Arca 在內的交易所將推出每週一至五、每日 23 小時的交易時段。",
-              "relevance": "美股交易時段變動——市場結構主題",
-              "title": "美股 12/6 起增夜盤，23/5 全天候交易時代重點一次看",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/01/us-stocks-launch-night-trading-december-6th-comprehensive-overview-23-5-trading-era/",
-              "published": "2026-12-01T08:20:47Z"
+              "title_zh": "OpenAI 稱 Apple 正試圖扼殺其硬體野心",
+              "summary_zh": "這兩家前 AI 合作夥伴在準備於硬體市場競爭之際互相指控。",
+              "relevance": "AI 硬體競爭格局——產業結構主題",
+              "title": "The best Black Friday deals Ars could find, updated for Cyber Monday",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+              "published": "2026-11-30T19:45:37Z"
+            },
+            {
+              "title_zh": "關於 AI 對加密技術潛在威脅的說明",
+              "summary_zh": "報導指出，傳聞有一家前沿實驗室掌握了讓大數因數分解遠比過去認為容易的數學突破；若屬實，將牽動現行加密體系。",
+              "relevance": "AI 數學能力外溢至密碼學——AI 能力評估主題",
+              "title": "Trump FCC chair shrugs off ABC's court win, vows to keep punishing TV networks",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/11/trump-fcc-chair-shrugs-off-abcs-court-win-vows-to-keep-punishing-tv-networks/",
+              "published": "2026-11-30T19:38:05Z"
             }
           ]
         }
