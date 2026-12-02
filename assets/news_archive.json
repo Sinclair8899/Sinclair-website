@@ -2,6 +2,208 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-03",
+      "generated_utc": "2026-12-02T17:03:36Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 15,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 1,
+          "excluded": 5
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 2,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "SpaceX 計畫每年把價值 190 億美元的晶片送上太空",
+              "summary_zh": "SpaceX 與 Nvidia 公布了馬斯克未來 Starmind 星系的晶片配置方案。",
+              "relevance": "太空資料中心算力部署——AI 基礎設施主題",
+              "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+              "published": "2026-12-01T21:31:12Z"
+            },
+            {
+              "title_zh": "SpaceX 想繞過主要污染源空污法規為 Starmind 資料中心供電",
+              "summary_zh": "SpaceX 將採購超過 13,000 組 Bloom 燃料電池為 Starmind 供電,但空氣污染法規可能阻礙此一計畫。",
+              "relevance": "資料中心電力與燃料電池供電——AI 基礎設施能源約束主題",
+              "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+              "published": "2026-12-01T20:16:23Z"
+            },
+            {
+              "title_zh": "AWS 首度讓 Anthropic Claude 可在地端部署",
+              "summary_zh": "Claude 將成為 AWS 全代管 AI Factories 基礎設施的選項之一,使 Anthropic 首次將 Claude 部署進客戶自有的資料中心。",
+              "relevance": "地端模型部署與雲端基礎設施——AI 基礎設施主題",
+              "title": "AWS is making Anthropic Claude available on-premises for the first time",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+              "published": "2026-12-02T14:00:00Z"
+            },
+            {
+              "title_zh": "Ambani 旗下 Jio 與 Accenture 成立 4.8 億美元合資公司,進軍美國企業 AI 市場",
+              "summary_zh": "該合資企業將運用 Reliance 既有業務開發並測試 AI 產品,再透過 Accenture 的全球客戶基礎銷售。",
+              "relevance": "企業 AI 市場布局——AI 基礎設施商業化主題",
+              "title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+              "published": "2026-12-02T13:01:50Z"
+            },
+            {
+              "title_zh": "撇開誇大說法,Anthropic 的加密論文究竟代表什麼",
+              "summary_zh": "報導分析 Anthropic 發表的新演算法,指其在實務上極不可行,並說明其仍具意義的原因。",
+              "relevance": "前沿實驗室研究成果——AI 研究與安全主題",
+              "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+              "published": "2026-12-01T19:17:08Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "Nvidia 執行長黃仁勳的聽證會,一言以蔽之:糟糕",
+              "summary_zh": "黃仁勳在長達 12 小時的閉門作證中,承認有晶片被轉運至中國。他並作證稱 JD Vance 曾向 Nvidia 董事會施壓要求讓他復職。",
+              "relevance": "晶片出口管制與中國轉運——半導體地緣供應鏈主題",
+              "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+              "published": "2026-12-02T16:55:23Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "Motional 在拉斯維加斯推出無人駕駛服務",
+              "summary_zh": "由 Hyundai Motor Group 控股的自駕車公司 Motional,已透過 Uber 在拉斯維加斯推出全無人駕駛的 robotaxi 服務,與 Zoox、Waymo 的車隊共同上路。",
+              "relevance": "自駕車隊商業化部署——自主系統主題",
+              "title": "Motional goes driverless in Las Vegas",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/",
+              "published": "2026-12-02T13:00:00Z"
+            },
+            {
+              "title_zh": "開源機器人資料突然大量湧現",
+              "summary_zh": "Hugging Face 半年度開源現況報告中,分享自家機器人資料的人數出現大幅成長。",
+              "relevance": "機器人訓練資料開源生態——機器人學習主題",
+              "title": "There’s a lot of open-source robotics data all of a sudden",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
+              "published": "2026-12-01T20:50:04Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "Gilead 擴大與 Genesis AI 聯盟並新增標的,交易總值達 13 億美元",
+              "summary_zh": "Gilead 支付 2,500 萬美元前期款,將里程碑金額提高至最多 13 億美元,為與 Genesis Molecular AI 的合作新增兩個標的。",
+              "relevance": "AI 藥物發現合作——生技×AI 主題",
+              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
+              "published": null
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "關稅與稅制推升電池價格,但可能不會持續太久",
+              "summary_zh": "鋰離子電池價格今年上漲 5%,但自 2010 年以來仍下跌 92%,此趨勢已重塑全球能源市場。",
+              "relevance": "電池成本與關稅——能源成本與供應鏈總經主題",
+              "title": "Tariffs and taxes push battery prices up, but maybe not for long",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/",
+              "published": "2026-12-01T23:00:00Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
+      ]
+    },
+    {
       "date": "2026-12-01",
       "generated_utc": "2026-12-01T10:14:39Z",
       "status": "published",
@@ -1221,523 +1423,6 @@
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
               "published": null
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/r/5546816/67D0147A8B8D057FCE11A17D61A8BB0D?utm_source=IEEE"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "generated_utc": "2026-11-26T03:48:06Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 11,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 17,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 6
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "FCC 核准 SpaceX 最多部署 100 萬顆資料中心衛星的計畫",
-              "summary_zh": "FCC 週三宣布，已授權 SpaceX 在其「Starmind」計畫下部署最多 100 萬顆搭載 AI 晶片的衛星。報導指出，Google 與 Blue Origin 等業者亦在推動太空 AI 資料中心構想，這是該機關首次核准此類申請；FCC 以部分爭議（如對科學研究的潛在威脅）不屬其管轄權為由予以駁回。",
-              "relevance": "AI 資料中心部署型態——算力基礎設施主題",
-              "title": "FCC signs off on SpaceX’s plan to put up to 1 million data center satellites into space",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers",
-              "published": "2026-11-25T17:44:51Z"
-            },
-            {
-              "title_zh": "資料中心如何推動美國天然氣熱潮",
-              "summary_zh": "MIT Technology Review 回顧 2025 年 5 月有關 AI 將使人類持續依賴天然氣的專題報導，指出 18 個月來相關情況反覆出現。文章討論以再生能源等其他電力來源滿足全球上升電力需求的可能性。",
-              "relevance": "資料中心電力來源——AI 基礎設施能源約束主題",
-              "title": "How data centers are driving a US natural-gas boom",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/25/1149836/data-centers-gas-power-plants/",
-              "published": "2026-11-25T17:00:00Z"
-            },
-            {
-              "title_zh": "營收浮動、支出鎖死！Anthropic 股價跌破發行價，AI 價格戰考驗 9,000 億美元算力豪賭",
-              "summary_zh": "報導指出 Anthropic 上市後股價跌破發行價，市場正重新評估 AI 商業模式。文中提及 AI 價格戰與其算力支出規模之間的落差。",
-              "relevance": "模型廠商算力支出與營收結構——AI 基礎設施資本支出主題",
-              "title": "營收浮動、支出鎖死！Anthropic 股價跌破發行價，AI 價格戰考驗 9,000 億美元算力豪賭",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/26/anthropic-faces-ai-price-war-crisis/",
-              "published": "2026-11-26T03:20:32Z"
-            },
-            {
-              "title_zh": "OpenAI 表示隨著 Chat 與 Work 整合，重度 ChatGPT 使用者可能更快觸及用量上限",
-              "summary_zh": "OpenAI 將在 ChatGPT 導入單一用量計量機制，整合 Chat 與 Work 兩套使用體驗。重度使用者可能因此更早達到使用上限。",
-              "relevance": "推論用量計價與配額設計——AI 服務算力配置主題",
-              "title": "OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
-              "published": "2026-11-25T20:03:27Z"
-            },
-            {
-              "title_zh": "Ars Live 回顧：別指望針對資料中心的軍事攻擊會停止",
-              "summary_zh": "Ars Technica 直播節目回顧指出，各國軍方在戰時有多種理由將資料中心與雲端服務列為攻擊目標。",
-              "relevance": "資料中心實體風險——AI 基礎設施韌性主題",
-              "title": "Ars Live recap: Don’t expect military attacks on data centers to stop",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/ars-live-recap-dont-expect-military-attacks-on-data-centers-to-stop/",
-              "published": "2026-11-25T16:47:14Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "S&P 因治理與「關鍵人物」風險考慮調降 Nvidia 信評",
-              "summary_zh": "信評機構 S&P 可能將 Nvidia 信用評等下調至第四高的 AA-。理由涉及公司治理與「關鍵人物」風險。",
-              "relevance": "AI 晶片龍頭信評與治理——半導體供應鏈主題",
-              "title": "S&P considers Nvidia credit downgrade over governance and ‘key man’ risks",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/",
-              "published": "2026-11-25T22:44:32Z"
-            },
-            {
-              "title_zh": "華為成立半導體與 AI 專利團隊，劍指輝達全球霸主地位",
-              "summary_zh": "華為加快在晶片與人工智慧領域的智慧財產權布局，成立專門的半導體與 AI 專利團隊。目標是為其生態系建立可與 Nvidia 抗衡的基礎。",
-              "relevance": "中國 AI 晶片生態系與專利布局——半導體競爭格局主題",
-              "title": "華為成立半導體與 AI 專利團隊，劍指輝達全球霸主地位",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/26/huawei-forms-patent-teams-for-chips-and-ai-eyeing-ecosystem-to-rival-nvidia/",
-              "published": "2026-11-26T03:40:04Z"
-            },
-            {
-              "title_zh": "有罪：華為因竊取 T-Mobile、Cisco 營業祕密面臨重罰",
-              "summary_zh": "陪審團認定華為竊取美國營業祕密並規避對伊朗制裁罪名成立。美國司法部表示，華為並未刻意掩飾其竊取美國營業祕密的行為。",
-              "relevance": "中美技術管制與訴訟——半導體地緣政治主題",
-              "title": "Guilty: Huawei faces steep penalties for stealing T-Mobile, Cisco trade secrets",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/11/jury-convicts-huawei-of-stealing-us-trade-secrets-evading-iran-sanctions/",
-              "published": "2026-11-25T16:33:45Z"
-            },
-            {
-              "title_zh": "TEL 擴大南台灣布局！南科設台南研發中心，明年啟用高雄新辦公室",
-              "summary_zh": "東京威力科創（Tokyo Electron）深耕台灣逾 30 年，將於南科設立台南研發中心，並於明年啟用高雄新辦公室。",
-              "relevance": "半導體設備商在台產能與研發布局——晶圓製造供應鏈主題",
-              "title": "TEL 擴大南台灣布局！南科設台南研發中心，明年啟用高雄新辦公室",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/26/tel-taiwan-kaohsiung-and-tainan/",
-              "published": "2026-11-26T03:35:11Z"
-            },
-            {
-              "title_zh": "鴻勁三大成長引擎點火！Mega Tray、CPO 設備接單升溫，花旗目標價喊上萬元",
-              "summary_zh": "花旗最新報告指出，Mega Tray 測試機台、CPO 設備及主動式溫度控制（ATC）系統為鴻勁的成長動能。報告並給出萬元以上目標價。",
-              "relevance": "先進封裝測試與 CPO 設備——AI 晶片供應鏈主題",
-              "title": "鴻勁三大成長引擎點火！Mega Tray、CPO 設備接單升溫，花旗目標價喊上萬元",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/26/citi-see-hon-precision-2026/",
-              "published": "2026-11-26T03:18:56Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Schrödinger 與定序自動化公司 Enpicom 簽署 2,200 萬歐元生物製劑合作",
-              "summary_zh": "運算藥物探索生技公司 Schrödinger 已與定序自動化公司 Enpicom 完成一項全現金交易的合作案，金額為 2,200 萬歐元。",
-              "relevance": "運算藥物設計與定序自動化整合——生技×AI 主題",
-              "title": "Schrödinger signs €22M biologics collab with sequencing automation outfit Enpicom",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
-              "published": null
-            },
-            {
-              "title_zh": "Iambic 執行長為何認為其臨床前癌症療法可能是 CDK 抑制劑的「聖杯」",
-              "summary_zh": "剛完成 1.5 億美元 IPO 的 Iambic Therapeutics 公布臨床前數據，鎖定腫瘤學競爭最激烈的藥物類別之一：細胞週期蛋白依賴性激酶（CDK）。",
-              "relevance": "AI 驅動藥物探索公司管線與募資——生技×AI 主題",
-              "title": "Why Iambic’s CEO believes preclinical cancer therapy could be ‘holy grail’ for CDK inhibitors",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/iambic-ceo-says-they-have-holy-grail-cdk-inhibitors-cancer-therapies",
-              "published": null
-            },
-            {
-              "title_zh": "Sanofi 以 410 億美元鉅額收購 Insmed，布局後 Dupixent 成長動能",
-              "summary_zh": "Sanofi 達成協議以 410 億美元收購 Insmed，取得三項已上市與後期呼吸道資產。此舉用以因應 Dupixent 即將到來的專利到期。",
-              "relevance": "大型製藥併購與管線重組——生技產業資本流向主題",
-              "title": "Sanofi inks massive $41B Insmed buyout for post-Dupixent growth drivers",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/pharma/sanofi-inks-41b-insmed-buyout-post-dupixent-growth-drivers",
-              "published": null
-            },
-            {
-              "title_zh": "眾議院小組推動扭轉美國生技「空洞化」，因應中國崛起",
-              "summary_zh": "美國眾議院「美中戰略競爭特別委員會」發布報告，提出政策建議以「扭轉美國藥物創新產業的空洞化」。",
-              "relevance": "生技產業政策與中美競爭——生技研發供應鏈主題",
-              "title": "House panel pushes to reverse 'hollowing out' of US biotech amid China's rise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
-              "published": null
-            },
-            {
-              "title_zh": "AI 可能很快改變「理論物理學家」的定義",
-              "summary_zh": "報導指出，前沿 AI 已能解決過去需要頂尖物理學家花上一整天才能完成的問題。物理學界正在思考接下來的角色定位。",
-              "relevance": "AI 在科學計算與研究流程中的角色——AI for Science 主題",
-              "title": "AI may soon change what it means to be a theoretical physicist",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/",
-              "published": "2026-11-25T12:00:28Z"
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "核心 PCE 飆至 3.3% 反超 CPI，一文看懂美國兩大通膨指標關鍵差異",
-              "summary_zh": "報導說明美國核心 PCE 升至 3.3%，高於 CPI。文中比較 CPI 與 PCE 兩大通膨指標的計算與涵蓋範圍差異。",
-              "relevance": "美國通膨數據——總體利率環境主題",
-              "title": "核心 PCE 飆至 3.3% 反超 CPI，一文看懂美國兩大通膨指標關鍵差異",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/26/five-major-differences-between-us-cpi-and-pce/",
-              "published": "2026-11-26T03:30:28Z"
-            },
-            {
-              "title_zh": "SpaceX 獲准擴大部署，低軌衛星台廠供應鏈漲停表態",
-              "summary_zh": "美國批准 SpaceX 部署 100 萬顆衛星星系以打造太空資料中心後，低軌衛星台廠供應鏈包括華通、同欣電、公準精等股價漲停。",
-              "relevance": "太空資料中心題材對台股供應鏈的影響——市場反應主題",
-              "title": "SpaceX 獲准擴大部署，低軌衛星台廠供應鏈漲停表態",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/26/taiwan-low-earth-orbit-satellite-suppliers-hit-limit-up/",
-              "published": "2026-11-26T03:10:31Z"
-            },
-            {
-              "title_zh": "澳洲通過《數位注意義務法》管制科技巨頭，違規最高罰全球營收 5%",
-              "summary_zh": "澳洲國會 25 日通過《數位注意義務法》，賦予民眾提告權並要求開放關閉演算法推薦。違規最高可處全球營收 5% 的罰款。",
-              "relevance": "平台與演算法監管——科技政策環境主題",
-              "title": "澳洲重拳管科技巨頭：新法賦予民眾提告權、開放關閉演算法，違規最高罰全球營收 5%",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/26/australia-passes-digital-duty-of-care-law/",
-              "published": "2026-11-26T03:15:15Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/r/5546816/67D0147A8B8D057FCE11A17D61A8BB0D?utm_source=IEEE"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "generated_utc": "2026-11-25T04:37:15Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 17,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 19,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 6
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "Amazon 收購 Decart,押注以軟體縮小與 Nvidia 的晶片差距",
-              "summary_zh": "報導指出 Amazon 以約 75 億美元收購 Decart,為提升自研 Trainium 晶片效率的努力之一。此舉被視為以軟體層面縮小與 Nvidia 在 AI 晶片競賽中的差距。",
-              "relevance": "自研加速器與軟體堆疊——AI 基礎設施中的運算供應鏈主題",
-              "title": "Amazon’s Decart acquisition is a bet on using software to narrow the silicon gap with Nvidia",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/",
-              "published": "2026-11-24T15:51:07Z"
-            },
-            {
-              "title_zh": "資料中心開始自建天然氣發電廠",
-              "summary_zh": "由於併入電網的審核可能長達十年,部分開發商選擇自建離網或「表後」(behind-the-meter)天然氣發電廠為資料中心供電,xAI 等業者即為案例。",
-              "relevance": "資料中心電力供應——AI 基礎設施的能源約束主題",
-              "title": "Data centers are getting their own natural gas power plants",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/",
-              "published": "2026-11-24T11:00:00Z"
-            },
-            {
-              "title_zh": "Crusoe 投資人為何押注太陽能與電池供電未來的 AI 資料中心",
-              "summary_zh": "報導指出,下一代資料中心每年將需要數十 GW 的電力。Crusoe 的其中一位投資人認為太陽能與儲能是顯而易見的選擇。",
-              "relevance": "資料中心電力來源——AI 基礎設施的能源約束主題",
-              "title": "Why a Crusoe investor is betting on solar and batteries to power future AI data centers",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers/",
-              "published": "2026-11-24T16:10:00Z"
-            },
-            {
-              "title_zh": "Amazon 稱駭客的 AI agent 在極少人類介入下發現並利用 0-day",
-              "summary_zh": "Amazon 表示攻擊者使用的 AI agent 幾乎未經人類介入便找到並利用了一個零時差漏洞。報導指出 Cairn AI 框架同時對防守方與攻擊方都有助益。",
-              "relevance": "自主 agent 的能力與風險——AI 系統自主性主題",
-              "title": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
-              "published": "2026-11-24T12:30:05Z"
-            },
-            {
-              "title_zh": "即使是最強的 AI agent 也難以應付日常生活任務",
-              "summary_zh": "一項新的基準測試顯示,即便是最先進的模型,在可靠且安全地完成日常任務上仍有困難,並可能引入新的問題。",
-              "relevance": "Agent 評測基準——AI 系統可靠性與評估主題",
-              "title": "Even the best AI agents struggle with everyday life",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
-              "published": "2026-11-24T21:33:29Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Huawei 竊取商業機密罪名成立",
-              "summary_zh": "紐約聯邦法院陪審團裁定 Huawei 竊取美國商業機密罪名成立,案件指控其自 T-Mobile、Cisco 等多家公司竊取原始碼與專有技術,結束長達數年的訴訟。",
-              "relevance": "中美技術管制與訴訟——半導體地緣政治主題",
-              "title": "Huawei found guilty of stealing trade secrets",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/tech/1041820/huawei-guilty-trade-secrets-trial",
-              "published": "2026-11-24T22:23:27Z"
-            },
-            {
-              "title_zh": "耶魯 Sonnenfeld:Nvidia 是美國工業實力的「阻礙」,而非功臣",
-              "summary_zh": "耶魯大學 Jeffrey Sonnenfeld 警告,黃仁勳在白宮支持下回任 Nvidia 執行長兼董事一事可能是重大錯誤,並指董事會面臨訴訟帶來的個人責任風險,同時質疑該公司是否讓先進晶片流入對手手中。",
-              "relevance": "Nvidia 治理與出口管制爭議——半導體產業結構主題",
-              "title": "Yale’s Sonnenfeld: Nvidia is a ‘detriment’ to US industrial might — not a champion",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/yales-sonnenfeld-nvidia-is-a-detriment-to-u-s-industrial-might-not-a-champion/",
-              "published": "2026-11-25T00:12:02Z"
-            },
-            {
-              "title_zh": "全員大會上黃仁勳感謝白宮,並表示自己正在接受治療",
-              "summary_zh": "Nvidia 創辦人黃仁勳於週二向員工致歉,並表示感謝有再次領導公司的機會。這是他回任後的首場全員大會。",
-              "relevance": "Nvidia 領導層變動——半導體供應鏈關鍵廠商治理主題",
-              "title": "In all-hands meeting, Jensen Huang thanks White House and says he’s in therapy",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/in-all-hands-meeting-jensen-huang-thanks-white-house-and-says-hes-in-therapy/",
-              "published": "2026-11-24T21:48:27Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "Uber 與 Nuro 展開 Lucid robotaxi 無人駕駛測試,為 2027 年上路做準備",
-              "summary_zh": "Uber 與 Nuro 已在舊金山灣區公共道路上開始測試無駕駛員的 Lucid Gravity SUV,目標為 2027 年推出服務。",
-              "relevance": "自駕車隊部署——自主系統實地運行主題",
-              "title": "Uber and Nuro begin driverless testing of Lucid robotaxis ahead of 2027 launch",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/uber-and-nuro-begin-driverless-testing-of-lucid-robotaxis-ahead-of-2027-launch/",
-              "published": "2026-11-24T16:40:46Z"
-            },
-            {
-              "title_zh": "Amazon 送貨無人機撞上車庫,FAA 展開調查",
-              "summary_zh": "一架 Amazon 送貨無人機在完成洗髮精配送後擦到纜線並墜落於一處車庫,FAA 已展開調查。Amazon 表示 Prime Air 無人機在 2026 年完成了「數十萬次」配送。",
-              "relevance": "無人機自主配送與監管——自主系統安全主題",
-              "title": "Amazon drone crashes on garage after delivering shampoo, draws FAA probe",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/faa-opens-probe-after-amazon-delivery-drone-clips-cable-crashes-into-garage/",
-              "published": "2026-11-24T18:47:57Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Danaher 與 Microsoft 合作強化「實驗執行」",
-              "summary_zh": "Danaher 與 Microsoft 建立策略夥伴關係,共同開發智慧科學儀器與可互通的 agentic 生態系。",
-              "relevance": "AI agent 導入實驗室自動化——生技×AI 主題",
-              "title": "Danaher teams up with Microsoft to boost ‘experimental execution’",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/medtech/danaher-teams-microsoft-boost-experimental-execution",
-              "published": null
-            },
-            {
-              "title_zh": "Iambic 執行長為何認為臨床前癌症療法是 CDK 抑制劑的「聖杯」",
-              "summary_zh": "剛完成 1.5 億美元 IPO 的 Iambic Therapeutics 公布臨床前資料,挑戰腫瘤學中競爭最激烈的藥物類別之一:細胞週期蛋白依賴性激酶(CDK)。",
-              "relevance": "AI 驅動藥物設計公司進展——生技×AI 主題",
-              "title": "Why Iambic’s CEO believes preclinical cancer therapy could be ‘holy grail’ for CDK inhibitors",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/iambic-ceo-says-they-have-holy-grail-cdk-inhibitors-cancer-therapies",
-              "published": null
-            },
-            {
-              "title_zh": "美國眾院小組推動扭轉美國生技「空洞化」,因應中國崛起",
-              "summary_zh": "美國眾議院「中國問題特別委員會」發布報告,提出多項政策建議,主張「扭轉美國藥物創新產業的空洞化」。",
-              "relevance": "生技產業政策與中美競爭——生技研發地緣結構主題",
-              "title": "House panel pushes to reverse 'hollowing out' of US biotech amid China's rise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
-              "published": null
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "Anthropic 股價跌破 IPO 價,對 AI 新創是警訊",
-              "summary_zh": "Anthropic 上市後股價走弱並跌破發行價,報導指出此情況可能對 AI 新創估值形成壓力。",
-              "relevance": "AI 公司估值走勢——AI 資本週期主題",
-              "title": "Anthropic shares fall below IPO price, a worrying sign for AI startups",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/",
-              "published": "2026-11-24T18:30:42Z"
-            },
-            {
-              "title_zh": "Microsoft 史上最大雲端中斷事故暴露工程上的「戰場迷霧」",
-              "summary_zh": "內部備忘錄顯示,Microsoft 在該次雲端中斷後啟動「Code Red」全面檢討,並訂下一小時內復原的目標。",
-              "relevance": "雲端基礎設施可靠性——AI 運算基礎設施風險主題",
-              "title": "Microsoft's historic cloud outage exposed an engineering “fog of war”",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/microsofts-historic-cloud-outage-exposed-an-engineering-fog-of-war/",
-              "published": "2026-11-24T22:36:28Z"
             }
           ]
         }
