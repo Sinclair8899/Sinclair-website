@@ -2,6 +2,262 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-04",
+      "generated_utc": "2026-12-03T21:12:55Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 17,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 1,
+          "excluded": 5
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 3,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 8,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "AI 領域最重要的指標尚未亮紅燈",
+              "summary_zh": "備受關注的 GPU 租賃價格維持穩定,運算市場正在評估 Nvidia 的現況。",
+              "relevance": "GPU 租賃價格——AI 運算供需與資本支出主題",
+              "title": "The most important indicator in AI hasn’t turned red yet",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+              "published": "2026-12-03T19:59:55Z"
+            },
+            {
+              "title_zh": "微軟遭家庭控告,指資料中心全天候噪音與高頻尖嘯",
+              "summary_zh": "訴訟指出,與微軟相關的新澤西州資料中心發出 24 小時不間斷的噪音與高頻聲響,影響周邊住戶生活。",
+              "relevance": "資料中心選址與在地衝突——AI 基礎設施擴建主題",
+              "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
+              "published": "2026-12-03T18:39:06Z"
+            },
+            {
+              "title_zh": "OpenAI 因氣候污染被提出人權申訴",
+              "summary_zh": "一份向聯合國人權理事會提出的申訴指控,OpenAI 未就耗能龐大的 AI 資料中心對氣候變遷造成的影響,採取足夠行動預防或減輕相關人權損害。",
+              "relevance": "資料中心能耗與監管壓力——AI 基礎設施主題",
+              "title": "OpenAI slapped with a human rights complaint over its climate pollution",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+              "published": "2026-12-03T20:22:46Z"
+            },
+            {
+              "title_zh": "地熱新創押注雷射能將鑽井成本削減 95%",
+              "summary_zh": "TerraWave 表示其雷射鑽井技術可將鑽井成本降低 20 倍,公司將超高溫岩層地熱定位為資料中心電力來源。",
+              "relevance": "資料中心電力供給——AI 基礎設施能源主題",
+              "title": "This geothermal startup is betting lasers can slash drilling costs 95%",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/this-geothermal-startup-is-betting-lasers-can-slash-drilling-costs-95/",
+              "published": "2026-12-03T11:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "Nvidia 執行長黃仁勳將晶片走私歸因於供應鏈「漏洞」",
+              "summary_zh": "黃仁勳週四在參議院聽證會上作證表示,若客戶將晶片轉售,Nvidia 無法可靠追蹤其流向。相關聽證中,參議員 Elizabeth Warren 就對中國的晶片銷售與相關指控質詢黃仁勳。",
+              "relevance": "AI 晶片出口管制與供應鏈追蹤——半導體地緣政治主題",
+              "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+              "published": "2026-12-03T19:52:11Z"
+            },
+            {
+              "title_zh": "黃仁勳說明 Nvidia 為何在 2025 年 6 月封鎖 Megaspeed",
+              "summary_zh": "黃仁勳告訴議員,Nvidia 於 2025 年 6 月停止供應 AI 晶片給馬來西亞資料中心業者 Megaspeed,原因是該公司在晶片走私至中國的疑慮下拒絕接受設備查核。",
+              "relevance": "AI 晶片流向管控——半導體出口管制主題",
+              "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
+              "published": "2026-12-03T16:40:08Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "烏克蘭機器人任務與俄軍傷亡雙雙創新高",
+              "summary_zh": "報導指出烏克蘭大幅增加機器人系統的作戰任務數量,同時俄羅斯投入更多人力部隊,雙方相關數據均達到紀錄高點。",
+              "relevance": "自主系統實戰部署——機器人與自主系統主題",
+              "title": "Ukraine’s robot missions and Russian war casualties both reach record highs",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/",
+              "published": "2026-12-03T19:50:34Z"
+            },
+            {
+              "title_zh": "Ford 從晶片層級重新設計免手持駕駛系統,首發於 Fathom 電動皮卡",
+              "summary_zh": "Ford 週三表示,其新一代先進駕駛系統成本夠低,可在所有 Fathom 車型上列為標準配備;該車預計 2027 年上市,起價規劃為 28,350 美元。",
+              "relevance": "車用自駕運算堆疊——自主系統與車用半導體主題",
+              "title": "Ford rethinks hands-free driving from the chip up, starting with its Fathom electric truck",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/ford-rethinks-hands-free-driving-from-the-chip-up-starting-with-its-fathom-electric-truck/",
+              "published": "2026-12-03T14:09:00Z"
+            },
+            {
+              "title_zh": "Tesla 為 Cybercab 改造服務中心,現有車主可能受影響",
+              "summary_zh": "報導指出 Tesla 正在改造服務中心以配合 Cybercab,公司押注 Cybercab 帶動未來成長,但這可能以現有客戶的服務體驗為代價。",
+              "relevance": "Robotaxi 營運基礎設施——自主系統商業化主題",
+              "title": "Tesla is revamping service centers for the Cybercab, and existing customers might feel the pain",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/tesla-is-revamping-service-centers-for-the-cybercab-and-existing-customers-might-feel-the-pain/",
+              "published": "2026-12-03T19:02:41Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "Gilead 擴大與 Genesis AI 聯盟,新增標的、總額達 13 億美元",
+              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作,支付 2,500 萬美元前期款,並將里程碑金額提高至最多 13 億美元,以新增兩個藥物標的。",
+              "relevance": "AI 驅動藥物設計合作——生技 × AI 主題",
+              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
+              "published": null
+            },
+            {
+              "title_zh": "Novo 在 Waltham 開設 2.5 億美元 AI 導向研發設施並推出育成計畫",
+              "summary_zh": "Novo 成為最新一家擴大麻州研發據點的歐洲藥廠,同時公布一項培育新創生技公司的全球計畫。",
+              "relevance": "AI 導向藥物研發基礎設施——生技 × AI 主題",
+              "title": "Novo opens $250M AI-focused R&D facility in Waltham alongside incubator program",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/novo-opens-250m-ai-focused-rd-facility-alongside-incubator-program",
+              "published": null
+            },
+            {
+              "title_zh": "Illumina 取得 FDA 核准,作為 Eli Lilly 的 Retevmo 伴隨式診斷",
+              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准,可作為 Eli Lilly 癌症藥物 Retevmo 的伴隨式診斷工具。",
+              "relevance": "基因體定序與臨床決策——計算生物學應用主題",
+              "title": "Illumina nabs FDA green light for companion diagnostic to Eli Lilly's Retevmo",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
+              "published": null
+            },
+            {
+              "title_zh": "NIH 規劃全面性預印本強制政策,可能改變學術出版",
+              "summary_zh": "美國生醫研究資助機構 NIH 希望科學家在投稿期刊的同時即於線上公開手稿。",
+              "relevance": "生醫研究資料公開——生技研究生態系主題",
+              "title": "NIH plans sweeping preprint mandate that could transform academic publishing",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-03969-1",
+              "published": "2026-12-03T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "網路安全亟需「後量子」升級——你該知道的事",
+              "summary_zh": "研究人員已準備量子威脅數十年,如今各國政府與科技公司正敦促遷移至後量子密碼學。美國 NSA 也發布建議,呼籲立即轉換至量子安全加密。",
+              "relevance": "後量子密碼遷移——運算基礎設施與資安主題",
+              "title": "Internet security needs urgent ‘post-quantum’ upgrade — what you need to know",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-03971-7",
+              "published": "2026-12-03T00:00:00Z"
+            },
+            {
+              "title_zh": "什麼是 Lean?驗證 AI 數學突破的軟體指南",
+              "summary_zh": "這套一度冷門的形式化驗證系統,已成為驗證多項重大數學問題證明的關鍵工具。",
+              "relevance": "形式化驗證與 AI 數學推理——AI 能力評估主題",
+              "title": "What is Lean? A guide to the software verifying AI maths breakthroughs",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-03876-5",
+              "published": "2026-12-03T00:00:00Z"
+            },
+            {
+              "title_zh": "關於中國近期太空武器測試的已知資訊",
+              "summary_zh": "五角大廈官員證實相關報導,該測試於 10 月下旬在距地球數百英里的高空進行。",
+              "relevance": "太空與國防技術競爭——地緣政治主題",
+              "title": "Here's what we know about China's recent test of a space weapon",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
+              "published": "2026-12-03T00:54:35Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
+      ]
+    },
+    {
       "date": "2026-12-03",
       "generated_utc": "2026-12-02T17:03:36Z",
       "status": "published",
@@ -1228,212 +1484,6 @@
         "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
         "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
         "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-11-27",
-      "generated_utc": "2026-11-27T03:49:46Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 60,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 5,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 6
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 2,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "伸縮自如的 AI 算力，模組化資料中心究竟是什麼？",
-              "summary_zh": "報導說明 AI 資料中心規模擴大後，除龐大資本支出外，還面臨電力取得、地方政府審查與居民反對等問題，並介紹模組化資料中心設計的概念。",
-              "relevance": "資料中心擴建與電力取得——AI 基礎設施供給主題",
-              "title": "伸縮自如的 AI 算力，模組化資料中心究竟是什麼？",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/data-centers-flexible-scalable-exploring-appeal-modular-design/",
-              "published": "2026-11-27T02:50:38Z"
-            },
-            {
-              "title_zh": "不到 3 小時奪取特權，微軟揭中國與北韓駭客濫用開源 AI 框架 ARTEX",
-              "summary_zh": "微軟發布威脅情資指出，與中國及北韓相關的國家級駭客組織，正將開源 AI 滲透測試框架 ARTEX 用於攻擊行動。",
-              "relevance": "AI 代理工具的安全外部性——AI 基礎設施風險主題",
-              "title": "不到 3 小時奪取特權，微軟揭中國與北韓駭客濫用開源 AI 框架 ARTEX",
-              "source": "TechNews 科技新報",
-              "url": "https://infosecu.technews.tw/2026/11/27/microsoft-warns-hackers-leveraging-ai-tools-cyberattacks/",
-              "published": "2026-11-27T02:50:10Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Nvidia 暫停對東南亞的晶片出貨",
-              "summary_zh": "Nvidia 已通知製造合作夥伴，暫停向馬來西亞、新加坡、泰國與印尼出貨伺服器。報導指出此舉發生在美國加強阻止 AI 晶片流入中國之際。",
-              "relevance": "AI 加速器出口管制與供應鏈流向——運算供給約束主題",
-              "title": "Nvidia hits pause on chip shipments to Southeast Asia",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
-              "published": "2026-11-26T20:03:54Z"
-            },
-            {
-              "title_zh": "記憶體價格暴漲 500%，中小電子廠翻遍 eBay、聯繫數百家掮客找貨",
-              "summary_zh": "據《華爾街日報》報導，記憶體短缺迫使許多中小型電子廠成立採購戰情室，員工在 eBay 等網站搜尋貨源並聯繫數百家掮客。",
-              "relevance": "DRAM 供給短缺與漲價——記憶體約束主題",
-              "title": "記憶體價格暴漲 500%，中小電子廠翻遍 eBay、聯繫數百家掮客找貨",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/electronics-manufacturers-set-up-memory-war-rooms-to-find-lock-in-dram-supplies-amid-worst-shortage-in-history/",
-              "published": "2026-11-27T02:30:38Z"
-            },
-            {
-              "title_zh": "記憶體漲價重創 Android 陣營，iPhone 在美市占攀升至 57%",
-              "summary_zh": "據 Counterpoint Research 資料，記憶體價格持續攀升之際，美國智慧型手機市場版圖出現變化，iPhone 市占率升至 57%。",
-              "relevance": "記憶體漲價外溢至終端裝置市場——記憶體約束主題",
-              "title": "記憶體漲價重創 Android 陣營，iPhone 在美市占攀升至 57%",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/q326-us-smartphone-market/",
-              "published": "2026-11-27T02:36:21Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "三星半導體成立專責機器人團隊，預計 2028 年進駐晶圓廠",
-              "summary_zh": "韓媒報導，三星電子已在設備解決方案（DS）事業部成立專責機器人團隊，規劃於 2028 年前將無人搬運車、自駕機器人與機械手臂導入晶圓廠，降低產線人工依賴。",
-              "relevance": "製造自動化與晶圓廠機器人部署——自主系統落地主題",
-              "title": "三星半導體成立專責機器人團隊！預計 2028 年進駐晶圓廠，全面降低產線人工依賴",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/samsung-roadmap-reportedly-puts-unmanned-vehicles-self-driving-robots-and-robotic-arms-inside-its-chip-fabs-by-2028/",
-              "published": "2026-11-27T02:25:24Z"
-            },
-            {
-              "title_zh": "從造車到國防工業，底特律將成無人機製造重鎮",
-              "summary_zh": "報導指出美國五角大廈正與通用汽車、福特汽車等業者接洽，將汽車產業的量產能力轉向無人機製造。",
-              "relevance": "無人機量產與自主系統供應鏈——機器人製造主題",
-              "title": "從造車到國防工業，底特律將成無人機製造重鎮",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/from-automaking-to-defense-detroit-set-to-become-a-major-hub-for-drone-manufacturing/",
-              "published": "2026-11-27T03:21:11Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "新一代仿生手來了——而且能感覺",
-              "summary_zh": "報導介紹一款與前臂上部神經連接的義肢手，可讓使用者感受到壓力，並能用以處理精細物件。",
-              "relevance": "神經介面與義肢控制——生醫工程與自主控制交叉主題",
-              "title": "The next generation of bionic hands is here—and they can feel",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/",
-              "published": "2026-11-26T09:59:00Z"
-            },
-            {
-              "title_zh": "Schrödinger 與定序自動化公司 Enpicom 簽署 2,200 萬歐元生物製劑合作",
-              "summary_zh": "計算藥物探索公司 Schrödinger 與定序自動化公司 Enpicom 完成一項全現金合作案，價值 2,200 萬歐元。",
-              "relevance": "計算藥物設計與定序自動化整合——生技×AI 主題",
-              "title": "Schrödinger signs €22M biologics collab with sequencing automation outfit Enpicom",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
-              "published": null
-            },
-            {
-              "title_zh": "Iambic 執行長認為其臨床前癌症療法可能是 CDK 抑制劑的「聖杯」",
-              "summary_zh": "甫完成 1.5 億美元 IPO 的 Iambic Therapeutics 公布臨床前數據，鎖定腫瘤學中競爭最激烈的藥物類別之一「細胞週期蛋白依賴性激酶（CDK）」。",
-              "relevance": "AI 驅動藥物發現公司的資本市場與數據進展——生技×AI 主題",
-              "title": "Why Iambic’s CEO believes preclinical cancer therapy could be ‘holy grail’ for CDK inhibitors",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/iambic-ceo-says-they-have-holy-grail-cdk-inhibitors-cancer-therapies",
-              "published": null
-            },
-            {
-              "title_zh": "美國眾院委員會推動扭轉美國生技「空洞化」以因應中國崛起",
-              "summary_zh": "美國眾議院中國問題特別委員會發布報告，提出政策建議以「扭轉美國藥物創新產業的空洞化」。",
-              "relevance": "生技產業政策與中美競爭——生技研究環境主題",
-              "title": "House panel pushes to reverse 'hollowing out' of US biotech amid China's rise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
-              "published": null
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/r/5546816/67D0147A8B8D057FCE11A17D61A8BB0D?utm_source=IEEE"
       ]
     }
   ]
