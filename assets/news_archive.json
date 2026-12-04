@@ -3,7 +3,7 @@
   "days": [
     {
       "date": "2026-12-04",
-      "generated_utc": "2026-12-03T21:12:55Z",
+      "generated_utc": "2026-12-04T10:49:43Z",
       "status": "published",
       "model": "claude-opus-5",
       "candidates": 70,
@@ -21,7 +21,7 @@
           "ok": true,
           "error": null,
           "entries": 20,
-          "kept": 17,
+          "kept": 15,
           "excluded": 0
         },
         {
@@ -45,7 +45,7 @@
           "ok": true,
           "error": null,
           "entries": 10,
-          "kept": 3,
+          "kept": 5,
           "excluded": 0
         },
         {
@@ -53,7 +53,7 @@
           "ok": true,
           "error": null,
           "entries": 75,
-          "kept": 8,
+          "kept": 2,
           "excluded": 0
         },
         {
@@ -79,17 +79,26 @@
           "name": "AI 基礎設施",
           "items": [
             {
-              "title_zh": "AI 領域最重要的指標尚未亮紅燈",
-              "summary_zh": "備受關注的 GPU 租賃價格維持穩定,運算市場正在評估 Nvidia 的現況。",
-              "relevance": "GPU 租賃價格——AI 運算供需與資本支出主題",
+              "title_zh": "AI 最重要的指標尚未轉紅",
+              "summary_zh": "報導指出，在市場評估 Nvidia 現況之際，受密切關注的 GPU 租賃價格維持穩定。",
+              "relevance": "GPU 租賃價格與算力市場供需——AI 基礎設施主題",
               "title": "The most important indicator in AI hasn’t turned red yet",
               "source": "TechCrunch",
               "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
               "published": "2026-12-03T19:59:55Z"
             },
             {
-              "title_zh": "微軟遭家庭控告,指資料中心全天候噪音與高頻尖嘯",
-              "summary_zh": "訴訟指出,與微軟相關的新澤西州資料中心發出 24 小時不間斷的噪音與高頻聲響,影響周邊住戶生活。",
+              "title_zh": "推論新創 Baseten 以 300 億美元估值募得 30 億美元",
+              "summary_zh": "推論服務新創 Baseten 完成 30 億美元募資，估值達 300 億美元。此輪距上一次大型募資僅六個月，估值超過翻倍。",
+              "relevance": "推論服務層資本投入——AI 基礎設施主題",
+              "title": "Inference startup Baseten raises $3B at $30B valuation",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+              "published": "2026-12-03T23:49:46Z"
+            },
+            {
+              "title_zh": "微軟因資料中心全天候噪音與高頻嘯聲遭家庭提告",
+              "summary_zh": "美國紐澤西一處與微軟相關的資料中心遭當地家庭提起訴訟，訴狀指該設施 24 小時不間斷的噪音與高頻嘯聲影響孩童生活。",
               "relevance": "資料中心選址與在地衝突——AI 基礎設施擴建主題",
               "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
               "source": "Ars Technica",
@@ -97,8 +106,8 @@
               "published": "2026-12-03T18:39:06Z"
             },
             {
-              "title_zh": "OpenAI 因氣候污染被提出人權申訴",
-              "summary_zh": "一份向聯合國人權理事會提出的申訴指控,OpenAI 未就耗能龐大的 AI 資料中心對氣候變遷造成的影響,採取足夠行動預防或減輕相關人權損害。",
+              "title_zh": "OpenAI 因氣候污染遭提人權申訴",
+              "summary_zh": "一份向聯合國人權理事會提交的申訴指控 OpenAI 未就高耗能 AI 資料中心對氣候變遷造成的影響採取足夠行動，以預防或減輕相關「人權損害」。",
               "relevance": "資料中心能耗與監管壓力——AI 基礎設施主題",
               "title": "OpenAI slapped with a human rights complaint over its climate pollution",
               "source": "The Verge",
@@ -106,13 +115,13 @@
               "published": "2026-12-03T20:22:46Z"
             },
             {
-              "title_zh": "地熱新創押注雷射能將鑽井成本削減 95%",
-              "summary_zh": "TerraWave 表示其雷射鑽井技術可將鑽井成本降低 20 倍,公司將超高溫岩層地熱定位為資料中心電力來源。",
-              "relevance": "資料中心電力供給——AI 基礎設施能源主題",
-              "title": "This geothermal startup is betting lasers can slash drilling costs 95%",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/this-geothermal-startup-is-betting-lasers-can-slash-drilling-costs-95/",
-              "published": "2026-12-03T11:00:00Z"
+              "title_zh": "全球最大 AI 研究會議揭示這個領域的未來走向",
+              "summary_zh": "《Nature》報導指出，隨著 NeurIPS 規模持續擴大，OpenAI、Anthropic 等大型機構正在改變前沿研究成果的發表與分享方式。",
+              "relevance": "前沿 AI 研究發表生態——AI 研究社群主題",
+              "title": "What the world’s biggest AI research conference reveals about the future of the field",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-02726-8",
+              "published": "2026-12-04T00:00:00Z"
             }
           ]
         },
@@ -121,8 +130,8 @@
           "name": "半導體/HBM",
           "items": [
             {
-              "title_zh": "Nvidia 執行長黃仁勳將晶片走私歸因於供應鏈「漏洞」",
-              "summary_zh": "黃仁勳週四在參議院聽證會上作證表示,若客戶將晶片轉售,Nvidia 無法可靠追蹤其流向。相關聽證中,參議員 Elizabeth Warren 就對中國的晶片銷售與相關指控質詢黃仁勳。",
+              "title_zh": "Nvidia 執行長黃仁勳將晶片走私歸因於供應鏈「外流」",
+              "summary_zh": "黃仁勳在參議院銀行委員會聽證會上作證，表示若客戶轉售晶片，Nvidia 無法可靠追蹤其流向。同場聽證會中，兩黨參議員就對中國晶片走私等議題對其提問。",
               "relevance": "AI 晶片出口管制與供應鏈追蹤——半導體地緣政治主題",
               "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
               "source": "TechCrunch",
@@ -131,8 +140,8 @@
             },
             {
               "title_zh": "黃仁勳說明 Nvidia 為何在 2025 年 6 月封鎖 Megaspeed",
-              "summary_zh": "黃仁勳告訴議員,Nvidia 於 2025 年 6 月停止供應 AI 晶片給馬來西亞資料中心業者 Megaspeed,原因是該公司在晶片走私至中國的疑慮下拒絕接受設備查核。",
-              "relevance": "AI 晶片流向管控——半導體出口管制主題",
+              "summary_zh": "黃仁勳向議員表示，Nvidia 自 2025 年 6 月起停止向馬來西亞資料中心業者 Megaspeed 供應 AI 晶片，原因是該公司在晶片走私至中國的疑慮下拒絕接受設備查核。",
+              "relevance": "AI 晶片流向與資料中心客戶稽核——半導體出口管制主題",
               "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
               "source": "TechCrunch",
               "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
@@ -145,27 +154,27 @@
           "name": "機器人與自主",
           "items": [
             {
-              "title_zh": "烏克蘭機器人任務與俄軍傷亡雙雙創新高",
-              "summary_zh": "報導指出烏克蘭大幅增加機器人系統的作戰任務數量,同時俄羅斯投入更多人力部隊,雙方相關數據均達到紀錄高點。",
-              "relevance": "自主系統實戰部署——機器人與自主系統主題",
+              "title_zh": "烏克蘭機器人任務與俄羅斯戰場傷亡雙雙創新高",
+              "summary_zh": "報導指出，烏克蘭的機器人任務數量創下新高，同時俄羅斯投入更多地面人力，戰場傷亡亦達紀錄高點。",
+              "relevance": "自主系統實戰部署規模——機器人與自主系統主題",
               "title": "Ukraine’s robot missions and Russian war casualties both reach record highs",
               "source": "Ars Technica",
               "url": "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/",
               "published": "2026-12-03T19:50:34Z"
             },
             {
-              "title_zh": "Ford 從晶片層級重新設計免手持駕駛系統,首發於 Fathom 電動皮卡",
-              "summary_zh": "Ford 週三表示,其新一代先進駕駛系統成本夠低,可在所有 Fathom 車型上列為標準配備;該車預計 2027 年上市,起價規劃為 28,350 美元。",
-              "relevance": "車用自駕運算堆疊——自主系統與車用半導體主題",
-              "title": "Ford rethinks hands-free driving from the chip up, starting with its Fathom electric truck",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/ford-rethinks-hands-free-driving-from-the-chip-up-starting-with-its-fathom-electric-truck/",
-              "published": "2026-12-03T14:09:00Z"
+              "title_zh": "更便宜、更好、更高效？Ford 的下一代免持輔助駕駛",
+              "summary_zh": "Ford 新一代免持輔助駕駛系統將先搭載於售價低於 3 萬美元的 Fathom 車款，之後擴及其他汽油與電動車型。",
+              "relevance": "量產車輔助駕駛系統成本下探——自主系統主題",
+              "title": "Cheaper, better, more efficient? Ford’s next hands-free assist.",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/",
+              "published": "2026-12-03T14:00:19Z"
             },
             {
-              "title_zh": "Tesla 為 Cybercab 改造服務中心,現有車主可能受影響",
-              "summary_zh": "報導指出 Tesla 正在改造服務中心以配合 Cybercab,公司押注 Cybercab 帶動未來成長,但這可能以現有客戶的服務體驗為代價。",
-              "relevance": "Robotaxi 營運基礎設施——自主系統商業化主題",
+              "title_zh": "Tesla 為 Cybercab 改造服務中心，現有車主可能受影響",
+              "summary_zh": "Tesla 正在改造其服務中心以配合 Cybercab，報導指出公司押注 Cybercab 帶動未來成長，但此舉可能以現有車主的服務體驗為代價。",
+              "relevance": "Robotaxi 營運基礎設施布局——自主系統主題",
               "title": "Tesla is revamping service centers for the Cybercab, and existing customers might feel the pain",
               "source": "TechCrunch",
               "url": "https://techcrunch.com/2026/12/03/tesla-is-revamping-service-centers-for-the-cybercab-and-existing-customers-might-feel-the-pain/",
@@ -178,40 +187,49 @@
           "name": "生技×AI",
           "items": [
             {
-              "title_zh": "Gilead 擴大與 Genesis AI 聯盟,新增標的、總額達 13 億美元",
-              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作,支付 2,500 萬美元前期款,並將里程碑金額提高至最多 13 億美元,以新增兩個藥物標的。",
-              "relevance": "AI 驅動藥物設計合作——生技 × AI 主題",
+              "title_zh": "AI 正如何從內部接管製藥產業",
+              "summary_zh": "MIT Technology Review 報導指出，完成史上最大規模股票上市的前沿 AI 實驗室 Anthropic 正在向製藥產業宣示其角色，文章檢視 AI 進入藥物開發流程的方式。",
+              "relevance": "AI 介入藥物研發流程——生技×AI 主題",
+              "title": "Here’s how AI is hijacking the drug industry from the inside",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+              "published": "2026-12-04T10:00:00Z"
+            },
+            {
+              "title_zh": "Gilead 擴大與 Genesis AI 聯盟並新增標靶，交易規模達 13 億美元",
+              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作，支付 2,500 萬美元前期款並將里程碑金額提高至最多 13 億美元，為聯盟新增兩個藥物標靶。",
+              "relevance": "AI 藥物設計平台與大藥廠合作——生技×AI 主題",
               "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
               "published": null
             },
             {
-              "title_zh": "Novo 在 Waltham 開設 2.5 億美元 AI 導向研發設施並推出育成計畫",
-              "summary_zh": "Novo 成為最新一家擴大麻州研發據點的歐洲藥廠,同時公布一項培育新創生技公司的全球計畫。",
-              "relevance": "AI 導向藥物研發基礎設施——生技 × AI 主題",
+              "title_zh": "Novo 在 Waltham 啟用 2.5 億美元 AI 導向研發中心並推出育成計畫",
+              "summary_zh": "Novo 在麻州 Waltham 啟用造價 2.5 億美元、以 AI 為重心的研發設施，同時公布一項培育新創生技公司的全球計畫。",
+              "relevance": "AI 驅動藥物研發基礎設施——生技×AI 主題",
               "title": "Novo opens $250M AI-focused R&D facility in Waltham alongside incubator program",
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/biotech/novo-opens-250m-ai-focused-rd-facility-alongside-incubator-program",
               "published": null
             },
             {
-              "title_zh": "Illumina 取得 FDA 核准,作為 Eli Lilly 的 Retevmo 伴隨式診斷",
-              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准,可作為 Eli Lilly 癌症藥物 Retevmo 的伴隨式診斷工具。",
-              "relevance": "基因體定序與臨床決策——計算生物學應用主題",
+              "title_zh": "聚焦量子運算的生技公司 Qubit Pharma 成立 6 年後關閉",
+              "summary_zh": "以量子運算應用於藥物開發為方向的 Qubit Pharma 在營運 6 年後結束營業。",
+              "relevance": "運算導向藥物開發公司的存續——生技×計算主題",
+              "title": "Quantum-focused biotech Qubit Pharma shuts down after 6 years",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/quantum-focused-biotech-qubit-closes-after-6-years",
+              "published": null
+            },
+            {
+              "title_zh": "Illumina 取得 FDA 核准，作為 Eli Lilly 旗下 Retevmo 的伴隨式診斷",
+              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准，作為 Eli Lilly 癌症藥物 Retevmo 的伴隨式診斷工具。",
+              "relevance": "定序平台與精準腫瘤學診斷——生技資料主題",
               "title": "Illumina nabs FDA green light for companion diagnostic to Eli Lilly's Retevmo",
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
               "published": null
-            },
-            {
-              "title_zh": "NIH 規劃全面性預印本強制政策,可能改變學術出版",
-              "summary_zh": "美國生醫研究資助機構 NIH 希望科學家在投稿期刊的同時即於線上公開手稿。",
-              "relevance": "生醫研究資料公開——生技研究生態系主題",
-              "title": "NIH plans sweeping preprint mandate that could transform academic publishing",
-              "source": "Nature News",
-              "url": "https://www.nature.com/articles/d41586-026-03969-1",
-              "published": "2026-12-03T00:00:00Z"
             }
           ]
         },
@@ -220,31 +238,40 @@
           "name": "宏觀與政策",
           "items": [
             {
-              "title_zh": "網路安全亟需「後量子」升級——你該知道的事",
-              "summary_zh": "研究人員已準備量子威脅數十年,如今各國政府與科技公司正敦促遷移至後量子密碼學。美國 NSA 也發布建議,呼籲立即轉換至量子安全加密。",
-              "relevance": "後量子密碼遷移——運算基礎設施與資安主題",
-              "title": "Internet security needs urgent ‘post-quantum’ upgrade — what you need to know",
-              "source": "Nature News",
-              "url": "https://www.nature.com/articles/d41586-026-03971-7",
-              "published": "2026-12-03T00:00:00Z"
-            },
-            {
-              "title_zh": "什麼是 Lean?驗證 AI 數學突破的軟體指南",
-              "summary_zh": "這套一度冷門的形式化驗證系統,已成為驗證多項重大數學問題證明的關鍵工具。",
-              "relevance": "形式化驗證與 AI 數學推理——AI 能力評估主題",
-              "title": "What is Lean? A guide to the software verifying AI maths breakthroughs",
-              "source": "Nature News",
-              "url": "https://www.nature.com/articles/d41586-026-03876-5",
-              "published": "2026-12-03T00:00:00Z"
-            },
-            {
-              "title_zh": "關於中國近期太空武器測試的已知資訊",
-              "summary_zh": "五角大廈官員證實相關報導,該測試於 10 月下旬在距地球數百英里的高空進行。",
-              "relevance": "太空與國防技術競爭——地緣政治主題",
-              "title": "Here's what we know about China's recent test of a space weapon",
+              "title_zh": "NSA 建議立即轉向量子安全加密",
+              "summary_zh": "美國國安局（NSA）建議立即展開向量子安全密碼學的轉換，並提出準備後量子密碼的六個步驟；報導指出 NSA 的說法含糊，外界難以判斷具體緣由。",
+              "relevance": "後量子密碼轉換時程——運算能力與安全基礎設施主題",
+              "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
               "source": "Ars Technica",
-              "url": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
-              "published": "2026-12-03T00:54:35Z"
+              "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
+              "published": "2026-12-03T19:28:02Z"
+            },
+            {
+              "title_zh": "川普支持國會對 Nvidia 執行長黃仁勳展開調查",
+              "summary_zh": "川普總統表示支持對 Nvidia 進行「強力、強硬且簡潔」的調查。另據報導，參議院銀行委員會民主黨首席議員 Warren 表示將與同僚討論是否將黃仁勳移送司法部。",
+              "relevance": "AI 晶片龍頭的政治與監管風險——半導體政策主題",
+              "title": "Trump backs congressional investigation into Nvidia CEO Jensen Huang",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/",
+              "published": "2026-12-03T22:46:02Z"
+            },
+            {
+              "title_zh": "T. Rowe Price 為後期新創募得 8.8 億美元",
+              "summary_zh": "創立 89 年、以共同基金著稱的 T. Rowe Price 募集約 8.8 億美元，用於在 Anthropic、Databricks 等大型新創上市前進場投資。",
+              "relevance": "AI 公司私募資金流向——AI 資本循環主題",
+              "title": "T. Rowe Price raises $880M for late-stage startups",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
+              "published": "2026-12-04T00:38:56Z"
+            },
+            {
+              "title_zh": "Cognition 估值達 780 億美元，距 480 億美元僅三個月",
+              "summary_zh": "Cognition 在 2026 年多次以大幅跳升的估值完成大型募資，最新估值達 780 億美元；公司表示其年化營收執行率目前約為 14 億美元。",
+              "relevance": "AI 應用層估值節奏——AI 資本循環主題",
+              "title": "Cognition reaches $78B valuation just 3 months after hitting $48B",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+              "published": "2026-12-03T21:43:28Z"
             }
           ]
         }
