@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-04T10:45:45Z",
-  "date": "2026-12-04",
+  "generated_utc": "2026-12-05T02:59:53Z",
+  "date": "2026-12-05",
   "indicators": [
     {
       "key": "frontier_compute",
@@ -60,7 +60,7 @@
         {
           "label": "2026",
           "value": 26.97,
-          "count": 26,
+          "count": 27,
           "partial": true
         }
       ],
