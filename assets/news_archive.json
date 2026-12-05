@@ -2,6 +2,265 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-05",
+      "generated_utc": "2026-12-05T03:10:03Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 13,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 11,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 1,
+          "excluded": 5
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 3,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "董事會調查黃仁勳與出口管制違規疑雲，輝達延後發布季度財報",
+              "summary_zh": "輝達表示，因董事會正在調查執行長黃仁勳及潛在出口管制違規問題，公司無法如期向美國證券交易委員會提交季度財報。在相關申報文件中，輝達指出問題涉及公司的「高層風氣（tone at the top）」。",
+              "relevance": "AI 晶片出口管制與龍頭供應商治理——AI 基礎設施主題",
+              "title": "董事會調查黃仁勳及出口管制違規疑雲，輝達延後發布季度財報",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/05/nvidia-ceo-huang-sec/",
+              "published": "2026-12-05T01:06:47Z"
+            },
+            {
+              "title_zh": "報導：OpenAI 年化營收停留在約 500 億美元",
+              "summary_zh": "據報導，OpenAI 年化營收約為 500 億美元，本季營收持平。公司表示兩款新前沿模型出現計費問題，並指廣告營收可能正在改善。",
+              "relevance": "前沿模型商業化規模——AI 基礎設施需求主題",
+              "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+              "published": "2026-12-05T00:14:47Z"
+            },
+            {
+              "title_zh": "新許可法案為資料中心與新創帶來重大變化",
+              "summary_zh": "美國新生效的《Bipartisan American Affordability and Jobs Act》（BAAJA）將大幅改變資料中心與新創公司面對的許可（permitting）制度環境。",
+              "relevance": "資料中心建設法規——AI 基礎設施擴張主題",
+              "title": "Data centers and startups face big changes with new permitting bill",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/",
+              "published": "2026-12-04T14:14:01Z"
+            },
+            {
+              "title_zh": "Apollo Research 高層稱 OpenAI 限制其獨立評估者",
+              "summary_zh": "Apollo Research 一名高層表示，OpenAI 在其實驗室內部接待獨立評估機構的試行計畫已出現限制與爭議。",
+              "relevance": "模型評測與安全治理——AI 基礎設施主題",
+              "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+              "published": "2026-12-04T21:02:42Z"
+            },
+            {
+              "title_zh": "黃仁勳 12/10 再赴國會，將出席眾議院情報委員會閉門聽證",
+              "summary_zh": "據彭博社報導，輝達執行長黃仁勳已同意出席美國眾議院情報委員會的閉門聽證會。此前他已在參議院銀行委員會接受為期兩天的質詢。",
+              "relevance": "AI 晶片出口政策審查——運算供給政策主題",
+              "title": "黃仁勳 12/10 再赴國會！將出席眾議院情報委員會閉門聽證",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/05/jensen-huang-1210-congress/",
+              "published": "2026-12-05T02:42:58Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "TSMC 為亞利桑那廠再加碼 1,000 億美元",
+              "summary_zh": "台積電宣布對亞利桑那新晶圓廠再投入 1,000 億美元。同日台積電於鳳凰城為亞利桑那第五座晶圓廠動土，美國總統川普與 Tim Cook、Lisa Su、Hock Tan、Cristiano Amon 等科技業高層出席典禮。",
+              "relevance": "先進製程產能擴張——AI 晶片供給鏈主題",
+              "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+              "published": "2026-12-04T22:07:35Z"
+            },
+            {
+              "title_zh": "「沒有多餘晶圓了！」魏哲家點名三大設備商：先去找他們要設備",
+              "summary_zh": "台積電董事長暨執行長魏哲家在公開演講中表示產能供不應求，並指出設備交期已成為擴產瓶頸，要客戶先向主要設備供應商爭取機台。",
+              "relevance": "晶圓與設備供給瓶頸——產能約束主題",
+              "title": "「沒多餘晶圓了！」魏哲家幽默點名三大設備商：先找他們要設備",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/05/tsmc-cc-wei-talk-about-the-supply-chain-shortage/",
+              "published": "2026-12-05T03:08:59Z"
+            },
+            {
+              "title_zh": "矽中介層成半導體新熱點，台積電找上昔日對手代工",
+              "summary_zh": "矽中介層近期重新成為半導體產業熱門議題，報導指出輝達於 10 月底揭露被視為共同封裝光學（CPO）下一世代的相關技術，帶動相關供應鏈。",
+              "relevance": "先進封裝與中介層——HBM／封裝約束主題",
+              "title": "它讓台積電找上昔日對手代工，半導體新熱點矽中介層誰受惠？",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/05/tsmc-former-rival-foundry-silicon-interposer-benefits/",
+              "published": "2026-12-05T02:00:56Z"
+            },
+            {
+              "title_zh": "Intel 財務長透露晶圓代工客戶有意入股，持續推進 Intel 18A、14A",
+              "summary_zh": "英特爾財務長表示，部分晶圓代工客戶已表達直接入股英特爾的意願，希望以股權投資協助擴大先進製程產能，公司同時持續推進 Intel 18A 與 14A 製程。",
+              "relevance": "先進製程代工競爭——晶圓供給格局主題",
+              "title": "英特爾財務長透露晶圓代工客戶有意入股，持續推進 Intel 18A、14A",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/05/intel-foundry-cfo/",
+              "published": "2026-12-05T02:28:50Z"
+            },
+            {
+              "title_zh": "富士軟片砸 50 億重押台灣，瞄準全球半導體材料龍頭",
+              "summary_zh": "日本半導體材料廠富士軟片在台新廠舉行竣工典禮，副總統蕭美琴、台積電先進設備暨模組發展副總經理章勳明及聯電資深副總經理等出席，公司目標成為全球 CMP 研磨液領導廠商。",
+              "relevance": "半導體材料供應鏈——製程耗材主題",
+              "title": "從「底片霸主」變身台積電關鍵盟友！富士軟片砸 50 億重押台灣，劍指全球半導體材料龍頭",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/05/fujifilm-aims-to-become-a-global-leader-in-cmp-slurries/",
+              "published": "2026-12-05T01:00:30Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "機器狗與無人機贏得 DARPA 災難檢傷挑戰賽",
+              "summary_zh": "一支大學隊伍結合人員與機器狗、無人機等技術，在 DARPA 的災難檢傷（triage）挑戰賽中勝出，用於快速判斷傷患治療優先順序。",
+              "relevance": "多機器人自主系統實地任務——機器人與自主系統主題",
+              "title": "Robot dogs and drones win DARPA's disaster triage challenge",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/",
+              "published": "2026-12-04T17:37:42Z"
+            },
+            {
+              "title_zh": "軍用機器人新創 Foundation 因共同創辦人遭解職、欠薪而瀕臨瓦解",
+              "summary_zh": "機器士兵新創公司在共同創辦人遭解僱、多次未發放薪資後陷入危機；該共同創辦人提起訴訟，指控公司執行長為「連續詐欺者」。",
+              "relevance": "人形／軍用機器人新創生態——機器人產業主題",
+              "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
+              "published": "2026-12-04T20:37:49Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "AI 如何從內部接管製藥產業",
+              "summary_zh": "報導指出，以史上最大規模 IPO 上市的前沿 AI 實驗室 Anthropic，其執行長 Dario Amodei 正對製藥產業提出主張，文章探討 AI 在藥物研發體系內部的擴張方式。",
+              "relevance": "AI 進入藥物研發流程——生技×AI 主題",
+              "title": "Here’s how AI is hijacking the drug industry from the inside",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+              "published": "2026-12-04T10:00:00Z"
+            },
+            {
+              "title_zh": "Gilead 擴大與 Genesis AI 聯盟，交易規模增至 13 億美元",
+              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作，支付 2,500 萬美元前期款，並將里程碑金額提高至最高 13 億美元，以新增兩個標靶。",
+              "relevance": "AI 驅動分子設計的藥廠合作——生技×AI 主題",
+              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
+              "published": null
+            },
+            {
+              "title_zh": "Novo 在 Waltham 啟用 2.5 億美元 AI 導向研發中心並推出育成計畫",
+              "summary_zh": "Novo 成為最新一家擴大麻州研發布局的歐洲藥廠，啟用造價 2.5 億美元、以 AI 為重心的研發設施，同時發表培育新生技公司的全球計畫。",
+              "relevance": "製藥 AI 研發基礎設施——生技×AI 主題",
+              "title": "Novo opens $250M AI-focused R&D facility in Waltham alongside incubator program",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/novo-opens-250m-ai-focused-rd-facility-alongside-incubator-program",
+              "published": null
+            },
+            {
+              "title_zh": "日本新創開發異體 iPS 細胞新藥，量產將單人製造成本壓至 30 萬日圓",
+              "summary_zh": "京都大學孵化的新創公司 Shinobi Therapeutics 計劃於 2027 年在日本啟動 iPS 細胞相關臨床試驗，透過量產把每位患者的製造成本降至 30 萬日圓。",
+              "relevance": "細胞治療製造規模化——生技製程主題",
+              "title": "日本新創開發異體 iPS 細胞新藥，靠量產將單人製造成本壓低至 30 萬日圓",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/05/japan-startup-to-trial-low-cost-ips-cell-therapy-for-autoimmune-disease/",
+              "published": "2026-12-05T01:30:37Z"
+            },
+            {
+              "title_zh": "Illumina 取得 FDA 核准，成為禮來 Retevmo 的伴隨式診斷",
+              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准，作為禮來癌症藥物 Retevmo 的伴隨式診斷工具。",
+              "relevance": "基因定序與精準醫療診斷——生技資料平台主題",
+              "title": "Illumina nabs FDA green light for companion diagnostic to Eli Lilly's Retevmo",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
+              "published": null
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
+      ]
+    },
+    {
       "date": "2026-12-04",
       "generated_utc": "2026-12-04T10:49:43Z",
       "status": "published",
@@ -1254,253 +1513,6 @@
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/biotech/arm-ceo-reflects-wild-12-months-navigating-fdas-shifting-gene-therapy-stance",
               "published": null
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "generated_utc": "2026-11-28T03:35:00Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 58,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 4,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 5
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "野村：Rubin 量產進度低於預期，短期出貨面臨修正但長期仍看漲",
-              "summary_zh": "野村證券最新產業研究報告指出，NVIDIA 次世代 AI 晶片 Rubin 的量產進度不如原先預期，短期出貨面臨修正，長期看法仍為正向。",
-              "relevance": "NVIDIA 次世代加速器量產節奏——AI 基礎設施供應鏈主題",
-              "title": "野村：Rubin 量產進度低於預期，雖短期出貨面臨修正但長期仍看漲",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/rubin-mass-production-progress-falls-short-of-expectations/",
-              "published": "2026-11-28T02:00:30Z"
-            },
-            {
-              "title_zh": "矽光子、CPO 聚焦量產落地！台灣首屆矽光子應用展明年四月登場",
-              "summary_zh": "台灣電子製造設備工業同業公會（TEEIA）宣布，首屆矽光子應用展將於明年四月登場，聚焦 AI 帶動的矽光子及共同封裝光學（CPO）技術量產落地。",
-              "relevance": "光互連與 CPO——資料中心互連頻寬主題",
-              "title": "矽光子、CPO 聚焦量產落地！台灣首屆矽光子應用展明年四月登場",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/teeia-2027-cpo/",
-              "published": "2026-11-27T09:43:53Z"
-            },
-            {
-              "title_zh": "中企以輝達 GB300 機櫃抵押貸款現身上海，產地來自台灣受市場關注",
-              "summary_zh": "彭博社報導，一家中國企業將一組搭載 72 顆受出口管制限制的 NVIDIA Blackwell 架構晶片的 GB300 機櫃作為貸款抵押品，該設備產地為台灣。",
-              "relevance": "受管制 AI 加速器流通——算力資產與出口管制主題",
-              "title": "中企以輝達 GB300 機櫃抵押貸款現身上海，產地點名來自台灣更受市場關注",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/chinese-enterprises-use-nvidia-gb300-racks-as-collateral-for-loans/",
-              "published": "2026-11-28T00:30:45Z"
-            },
-            {
-              "title_zh": "黃仁勳回鍋 NVIDIA 執行長，Trump 稱自己居中協調",
-              "summary_zh": "黃仁勳在辭去執行長 11 天後重返 NVIDIA 擔任執行長；美國總統 Trump 向媒體表示自己透過一通電話與矽谷人脈促成董事會同意。",
-              "relevance": "NVIDIA 經營層變動——AI 基礎設施供應鏈治理主題",
-              "title": "川普再秀「交易的藝術」：一通電話加上矽谷人脈，輝達董事會同意黃仁勳回鍋",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/jensen-huang-nvidia-return-trump-behind-scenes-key-figure-board-nod/",
-              "published": "2026-11-28T01:00:58Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "台積電宣布 A14 製程生態系就緒，0.9 版 PDK 登場並攜手兩大 EDA 廠完成驗證",
-              "summary_zh": "台積電在 2026 年歐洲開放創新平台（OIP）生態系研討會上宣布，1.4 奈米 A14 製程生態系已就緒，推出 0.9 版 PDK，並與兩大 EDA 廠商完成驗證。",
-              "relevance": "先進製程節點進度——AI 晶片供給端主題",
-              "title": "台積電宣布 A14 製程生態系就緒，0.9 版 PDK 登場並攜手兩大 EDA 廠完成驗證",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/tsmc-announces-a14-process-ecosystem-is-ready/",
-              "published": "2026-11-28T03:00:49Z"
-            },
-            {
-              "title_zh": "美出口限令加速轉變！瑞銀：中國產 AI 晶片 2028 年市占率將突破 88%",
-              "summary_zh": "瑞銀（UBS）預測，中國國產 AI 晶片在本國市場的年度市占率到 2028 年將突破 88%。報導將此與美國晶片出口管制的影響一併討論。",
-              "relevance": "出口管制與區域晶片供給分化——半導體地緣結構主題",
-              "title": "美出口限令加速轉變！瑞銀：中國產 AI 晶片 2028 年市占率將突破 88%",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/ubs-see-chinese-ai-chip-market-by-2028/",
-              "published": "2026-11-27T09:12:30Z"
-            },
-            {
-              "title_zh": "史丹佛研發「磷化鈮奈米帶」突破銅導線微縮瓶頸，越細反而越導電",
-              "summary_zh": "最新研究指出，磷化鈮奈米帶等特殊材料在尺寸縮小後導電能力反而提升，為晶片互連材料提供新的設計方向。",
-              "relevance": "晶片互連材料微縮——半導體元件瓶頸主題",
-              "title": "史丹佛研發「磷化鈮奈米帶」突破銅導線微縮瓶頸，越細反而越導電",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/28/unique-new-materials-redefining-future-chips/",
-              "published": "2026-11-28T00:30:06Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "尖端義肢如何協助探索人類心智",
-              "summary_zh": "MIT Technology Review 報導使用者 Alexander (Avi) Davidson 的案例，說明研究人員如何利用先進仿生義肢探究人類心智運作。",
-              "relevance": "仿生義肢與人機介面——自主系統與神經控制主題",
-              "title": "How cutting-edge prosthetics can help probe the human mind",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/11/27/1149946/cutting-edge-prosthetics-allow-researchers-to-probe-the-human-mind/",
-              "published": "2026-11-27T10:00:00Z"
-            },
-            {
-              "title_zh": "整合感測通訊！Ericsson 推 ISAC 系統，將無人機偵測導入行動網路",
-              "summary_zh": "Ericsson 推出整合感測與通訊（ISAC）系統，可在大範圍內偵測並追蹤無人機等移動物體，屬其 6G 技術布局的一環。",
-              "relevance": "無人機偵測與網路化感測——自主系統基礎設施主題",
-              "title": "整合感測通訊！愛立信推 ISAC 系統，將無人機偵測導入行動網路",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/27/ericsson-isac/",
-              "published": "2026-11-27T09:29:47Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Schrödinger 與定序自動化公司 Enpicom 簽署 2,200 萬歐元生物製劑合作案",
-              "summary_zh": "運算藥物發現公司 Schrödinger 與定序自動化公司 Enpicom 敲定一項全現金合作案，金額達 2,200 萬歐元。",
-              "relevance": "運算藥物發現與定序資料自動化整合——生技×AI 主題",
-              "title": "Schrödinger signs €22M biologics collab with sequencing automation outfit Enpicom",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
-              "published": null
-            },
-            {
-              "title_zh": "為何 Iambic 執行長認為臨床前癌症療法可能是 CDK 抑制劑的「聖杯」",
-              "summary_zh": "剛完成 1.5 億美元 IPO 的 Iambic Therapeutics 公布臨床前數據，鎖定腫瘤學競爭最激烈的藥物類別之一——細胞週期蛋白依賴性激酶（CDK）。",
-              "relevance": "AI 驅動藥物設計公司的臨床前成果與資本市場——生技×AI 主題",
-              "title": "Why Iambic’s CEO believes preclinical cancer therapy could be ‘holy grail’ for CDK inhibitors",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/iambic-ceo-says-they-have-holy-grail-cdk-inhibitors-cancer-therapies",
-              "published": null
-            },
-            {
-              "title_zh": "這位急診醫師成為醫院第一位臨床 AI 工程師",
-              "summary_zh": "波士頓兒童醫院於 2023 年刊登提示工程師（prompt engineer）職缺，Dinesh Rai 應徵並獲聘，成為該院首位臨床 AI 工程師。報導回顧生成式 AI 在醫療機構中衍生的新職務。",
-              "relevance": "大型語言模型在臨床場域的部署角色——醫療 AI 落地主題",
-              "title": "This ER Doctor Became a Hospital’s First Clinical AI Engineer",
-              "source": "IEEE Spectrum",
-              "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
-              "published": "2026-11-27T14:00:01Z"
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "Intel 面臨抉擇：交出 10% 股權給 Trump，否則承擔後果",
-              "summary_zh": "報導指出，Intel 面臨交出 10% 股權的壓力，以換取先前承諾的數十億美元補助款放行。",
-              "relevance": "美國政府對晶片製造商的股權與補助安排——半導體產業政策主題",
-              "title": "Intel faced a choice: Give Trump 10% or face the consequences",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/11/intel-faced-a-choice-give-trump-10-or-face-the-consequences/",
-              "published": "2026-11-27T12:05:01Z"
-            },
-            {
-              "title_zh": "AI 仍供不應求，主計總處估明年出口破 1 兆美元創新高",
-              "summary_zh": "主計總處公布最新經濟預測，指市場對 AI 相關產品仍供不應求，估今年商品出口突破 9,000 億美元，明年將突破 1 兆美元創新高。",
-              "relevance": "台灣出口與 AI 需求連動——AI 投資週期總體指標",
-              "title": "AI 仍供不應求，主計總處估明年出口破 1 兆美元創新高",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/27/ai-supply-shortage-dgbass-forecasts-next-year-exports-1-trillion-record-high/",
-              "published": "2026-11-27T10:10:06Z"
-            },
-            {
-              "title_zh": "10 月景氣燈號連 11 紅，刷新史上最長紅燈紀錄",
-              "summary_zh": "國發會公布 10 月景氣燈號續亮紅燈，連續 11 個月，創史上最長紀錄；國發會指 AI 應用深化及需求強勁，國內經濟維持穩健。",
-              "relevance": "台灣景氣指標——AI 供應鏈景氣循環主題",
-              "title": "10 月景氣燈號連 11 紅，刷新史上最長紅燈紀錄",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/27/october-economic-indicator-stays-red-for-11th-straight-month/",
-              "published": "2026-11-27T08:50:00Z"
             }
           ]
         }
