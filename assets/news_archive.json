@@ -2,6 +2,271 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-06",
+      "generated_utc": "2026-12-06T02:49:28Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 59,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 9,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 2,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 7,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 1,
+          "excluded": 5
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "OpenAI 與 Anthropic 發現網路密碼學的「弱點」",
+              "summary_zh": "OpenAI 與 Anthropic 發布聯合聲明，表示雙方各自獨立發現支撐網路安全的密碼學存在弱點，且這些缺陷內建於現行密碼系統的數學基礎中。兩家公司表示已立即向美國政府揭露，並確認自己即是先前所指的「前沿 SI 公司」；另有報導指出雙方稱這些漏洞「並非立即威脅」。",
+              "relevance": "前沿模型能力外溢至密碼分析——AI 基礎設施安全主題",
+              "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+              "published": "2026-12-05T19:49:32Z"
+            },
+            {
+              "title_zh": "美國封鎖境外算力！AI 新雲風暴來襲，台廠供應鏈如何接招？",
+              "summary_zh": "美國川普政府推出新政策，進一步提高對高階晶片流向中國的管制層級，金融市場因美中晶片戰升級再度震盪。報導探討此次出口管制對台灣 AI 雲端與供應鏈業者的影響。",
+              "relevance": "算力出口管制與 AI 雲供應鏈——AI 基礎設施地緣政治主題",
+              "title": "美國封鎖境外算力！AI 新雲風暴來襲，台廠供應鏈如何接招？",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/06/nvidia-general-counsel-attends-closed-door-congressional-hearing/",
+              "published": "2026-12-06T01:00:06Z"
+            },
+            {
+              "title_zh": "xAI 三位創辦成員創立 Epochal，用 30 年網路史打造預測決策模型",
+              "summary_zh": "三名曾參與 xAI 創立的成員於 11 月 24 日宣布成立新創公司 Epochal，以 30 年的網路歷史資料建構預測性決策模型。",
+              "relevance": "預測型模型新創——AI 模型架構與資料來源主題",
+              "title": "xAI 三創辦成員創立 Epochal，用 30 年網路史打造預測決策模型",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/06/former-xai-founders-are-launching-a-predictive-ai-startup-called-epochal/",
+              "published": "2026-12-06T02:30:15Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "Nvidia 新 SEC 申報文件中檢討自家高層，黃仁勳調查持續進行",
+              "summary_zh": "Nvidia 在解釋季報延遲提交的原因時，於 SEC 申報文件中指出公司存在「高層風氣（tone at the top）」問題。相關調查仍在進行，另有報導指出黃仁勳在國會閉門作證中 138 次表示「我不記得」、122 次表示「我不知道」。",
+              "relevance": "GPU 主要供應商治理與財報揭露——AI 運算供給鏈主題",
+              "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+              "published": "2026-12-05T01:29:08Z"
+            },
+            {
+              "title_zh": "庫克現身台積電美國廠動土典禮，重申台積電合作布局",
+              "summary_zh": "台積電美國亞利桑那州晶片製造園區第五期工程正式動土，蘋果執行董事長庫克親自出席典禮並重申與台積電的合作布局。相關報導指出，鳳凰城擴建案規模達 2,650 億美元。",
+              "relevance": "先進製程在美產能擴張——半導體供給與地域分散主題",
+              "title": "庫克現身台積電美國廠動土典禮，重申台積電合作布局",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/06/tim-cook-tsmc/",
+              "published": "2026-12-06T02:33:09Z"
+            },
+            {
+              "title_zh": "除了記憶體漲價，iPhone 18 量產延後傳與 Ternus 決策有關",
+              "summary_zh": "蘋果預計 2027 年春季推出標準版 iPhone 18，但近期頻傳量產時程延後。報導引述微博爆料指出，延後除了與記憶體漲價有關，也傳與內部決策有關。",
+              "relevance": "記憶體價格上揚影響終端產品——記憶體供需約束主題",
+              "title": "除了記憶體漲價，iPhone 18 量產延後傳與 Ternus 決策有關",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/06/iphone-18-mass-production-delay/",
+              "published": "2026-12-06T02:43:56Z"
+            },
+            {
+              "title_zh": "營收創次高、股價卻腰斬！聯電 2026 雲霄飛車背後，為何市場對 2027 轉型仍存疑慮？",
+              "summary_zh": "聯電今年股價一度寫下 37 年來新高，目前已腰斬，營收則創下次高紀錄。市場對聯電轉型的各項發展仍有疑慮。",
+              "relevance": "成熟製程晶圓代工景氣——半導體產業循環主題",
+              "title": "營收創次高、股價卻腰斬！聯電 2026 雲霄飛車背後，為何市場對 2027 轉型仍存疑慮？",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/06/umc-stock-price-volatility-operations-2027-transformation-challenges/",
+              "published": "2026-12-06T00:00:05Z"
+            },
+            {
+              "title_zh": "愛普* 11 月營收月減 11.2%",
+              "summary_zh": "愛普科技（6531）公布 11 月合併營收 11.54 億元，較 10 月減少 11.2%。",
+              "relevance": "記憶體 IP／客製化記憶體業者營收——HBM 與記憶體供應鏈主題",
+              "title": "愛普*11月營收月減11.2%",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/05/ap-memory-6531-202611-financial-report/",
+              "published": "2026-12-05T14:40:03Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "如何訓練你的機器人：專訪 Odyssey 執行長 Oliver Cameron",
+              "summary_zh": "Decoder 於 AWS re:Invent 大會現場錄製，訪問 Odyssey 執行長 Oliver Cameron。Odyssey 開發所謂的世界模型（world models），用於控制真實世界中的機器人與機械裝置；Cameron 先前投入自駕車領域多年。",
+              "relevance": "世界模型驅動機器人控制——自主系統與具身智慧主題",
+              "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+              "published": "2026-12-05T15:00:00Z"
+            },
+            {
+              "title_zh": "《刺胳針》大型試驗揭曉：機器人輔助換膝關節與傳統手術無顯著差異，首年不具成本效益",
+              "summary_zh": "英國 RACER-Knee 隨機對照試驗發表於《刺胳針》，339 名病患術後 12 個月結果顯示，機器人輔助組與傳統手術組無顯著差異，且首年不具成本效益。",
+              "relevance": "手術機器人臨床實證——機器人自主系統與醫療應用交集主題",
+              "title": "《刺胳針》大型試驗揭曉：機器人輔助換膝關節與傳統手術無顯著差異，首年不具成本效益",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/06/worlds-largest-trial-of-robotic-knee-replacement-reveals-surprising-results/",
+              "published": "2026-12-06T01:30:08Z"
+            },
+            {
+              "title_zh": "機器人聲音的起起伏伏",
+              "summary_zh": "報導指出，科幻作品中許多廣受喜愛的機器人（如 R2-D2、WALL-E、Iron Giant）不以語音溝通，而是依賴功能性聲音（嗶聲、嗡嗡聲）、轉化性聲音（改造過的既有聲音）與情緒性聲音（傳達快樂或悲傷的旋律模式）。",
+              "relevance": "人機互動的非語音聲音設計——機器人介面主題",
+              "title": "The Ups and Downs of Robot Sounds",
+              "source": "IEEE Spectrum",
+              "url": "https://spectrum.ieee.org/robot-sounds",
+              "published": "2026-12-05T14:00:01Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "Gilead 擴大與 Genesis AI 聯盟並新增標的，交易總額達 13 億美元",
+              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作，支付 2,500 萬美元前期款，並將里程碑金額提高至最高 13 億美元，以在聯盟中新增兩個藥物標的。",
+              "relevance": "AI 驅動藥物設計的大型藥廠合作——生技×AI 商業化主題",
+              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
+              "published": null
+            },
+            {
+              "title_zh": "Novo 在 Waltham 開設 2.5 億美元 AI 導向研發設施並推出育成計畫",
+              "summary_zh": "Novo 成為最新一家擴大麻州研發布局的歐洲藥廠，開設耗資 2.5 億美元、以 AI 為核心的研發設施，同時公布一項培育新創生技公司的全球計畫。",
+              "relevance": "製藥研發 AI 基礎設施投資——生技×AI 研發平台主題",
+              "title": "Novo opens $250M AI-focused R&D facility in Waltham alongside incubator program",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/novo-opens-250m-ai-focused-rd-facility-alongside-incubator-program",
+              "published": null
+            },
+            {
+              "title_zh": "Illumina 取得 FDA 核准，作為 Eli Lilly 的 Retevmo 伴隨式診斷",
+              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准，作為 Eli Lilly 癌症藥物 Retevmo 的伴隨式診斷使用。",
+              "relevance": "次世代定序伴隨診斷獲准——基因體資料與精準醫療主題",
+              "title": "Illumina nabs FDA green light for companion diagnostic to Eli Lilly's Retevmo",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
+              "published": null
+            },
+            {
+              "title_zh": "Lemba 以 RNA 靜默平台亮相，並規劃一系列分拆公司",
+              "summary_zh": "Lemba Therapeutics 結束隱形期，推出針對「訓練免疫（trained immunity）」的平台技術，並分拆出一家名為 Maruva Therapeutics 的公司。",
+              "relevance": "RNA 平台技術新創——生技平台與標的發現主題",
+              "title": "Lemba debuts with RNA-silencing platform, plan for series of spinouts",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/lemba-debuts-rna-silencing-platform-spinout-plans",
+              "published": null
+            },
+            {
+              "title_zh": "「利他還是投機」：研究揭示癌細胞如何取得生存所需的燃料",
+              "summary_zh": "南丹麥大學團隊發表於《Nature Cancer》的研究挑戰長期以來的癌症生長理論，顯示無法自行合成 dTMP 的癌細胞會利用周圍細胞來支撐自身增殖。",
+              "relevance": "癌症代謝機制新發現——生物學模型與藥物標的主題",
+              "title": "‘Altruistic or opportunistic’: Researchers shed light on how cancer cells fuel their survival",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/research/altruistic-or-opportunistic-how-cancer-cells-use-surrounding-cells-fuel-their-survival",
+              "published": null
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "美國官員：中國測試了一種其他國家都沒有的新型太空武器",
+              "summary_zh": "一名美國官員表示，中國軍方進行了某種新型太空武器的首次測試，並稱「中國似乎做到了美國尚未做到的事」。",
+              "relevance": "中美太空與國防技術競賽——地緣政治與科技管制主題",
+              "title": "US official: China tested a new kind of space weapon nobody else has",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
+              "published": "2026-12-05T20:24:32Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
+      ]
+    },
+    {
       "date": "2026-12-05",
       "generated_utc": "2026-12-05T03:10:03Z",
       "status": "published",
@@ -1281,238 +1546,6 @@
               "source": "TechNews 科技新報",
               "url": "https://technews.tw/2026/11/30/fei-fei-li-says-keeping-ai-out-of-warfare-is-not-realistic/",
               "published": "2026-11-30T02:50:16Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "generated_utc": "2026-11-29T02:41:23Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 56,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 1,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 5,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 5
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "黃仁勳回鍋輝達談話全紀錄：坦承不忠、檢討高壓管理、撇清白宮干預，五大重點",
-              "summary_zh": "11 月 24 日黃仁勳在 NVIDIA 內部會議發表回歸談話，內容涵蓋個人誠信爭議、高壓管理文化檢討，以及否認白宮干預等五大重點。報導整理該場會議的完整內容。",
-              "relevance": "NVIDIA 公司治理動態——AI 加速器供應端主題",
-              "title": "黃仁勳回鍋輝達談話全紀錄：坦承不忠、檢討高壓管理、撇清白宮干預，五大重點直擊",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/jensen-huang-first-town-hall-return-stabilize-morale-boost-spirit-5-key-points/",
-              "published": "2026-11-28T06:30:48Z"
-            },
-            {
-              "title_zh": "Sakana AI 執行長：自研模型的意義不只在於日本國家安全",
-              "summary_zh": "Sakana AI 執行長表示，該公司開發日本本土 AI 模型的目標在於強化日本的產業競爭力，而不僅是國家安全考量。",
-              "relevance": "主權 AI 與本土模型開發——AI 基礎設施區域化主題",
-              "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
-              "published": "2026-11-28T14:00:00Z"
-            },
-            {
-              "title_zh": "2.2 萬款未審查大語言模型橫掃五大平台，跨平台轉載後風險警示常消失",
-              "summary_zh": "美國與新加坡的聯合研究指出，缺乏安全機制的「未審查大語言模型」正在主流 AI 模型代管平台上快速擴散。研究並發現模型跨平台轉載後，原有的風險警示常隨之消失。",
-              "relevance": "開放模型生態與安全治理——模型部署基礎設施主題",
-              "title": "2.2 萬款未審查大語言模型橫掃五大平台，跨平台轉載後風險警示常消失",
-              "source": "TechNews 科技新報",
-              "url": "https://infosecu.technews.tw/2026/11/29/concerns-proliferation-uncensored-ai-models/",
-              "published": "2026-11-29T00:30:01Z"
-            },
-            {
-              "title_zh": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-              "summary_zh": "密蘇里大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的主題方向，但容易合併不同概念並忽略脈絡差異。",
-              "relevance": "語言模型在質性資料分析的可靠性——AI 評測方法主題",
-              "title": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient/",
-              "published": "2026-11-29T02:30:22Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Google 攜手聯發科推進新 TPU 客製化 HBM5 基礎晶片，韓國憂心主導權弱化",
-              "summary_zh": "市場消息指出，Google 正推動為次世代 TPU 開發客製化 HBM 的基礎晶片（base die），並與聯發科合作。報導提到韓國業界對記憶體主導權可能被弱化的疑慮。",
-              "relevance": "客製化 HBM5 base die 與加速器記憶體架構——HBM 供給與記憶體約束主題",
-              "title": "Google 攜手聯發科推進新 TPU 客製化 HBM5 基礎晶片，韓國憂心主導權弱化",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/google-partners-with-mediatek-to-advance-new-tpu-custom-hbm5-base-die/",
-              "published": "2026-11-28T08:00:29Z"
-            },
-            {
-              "title_zh": "台積電 3 奈米與 CoWoS 雙重吃緊，AI 產能爭奪戰白熱化",
-              "summary_zh": "報導指出，在生成式 AI、雲端運算與資料中心需求持續成長下，台積電 3 奈米先進製程與 CoWoS 先進封裝產能同時吃緊。全球半導體業進入新一輪先進製程與先進封裝產能爭奪。",
-              "relevance": "先進製程與 CoWoS 封裝產能——AI 加速器供應鏈瓶頸主題",
-              "title": "台積電 3 奈米與 CoWoS 雙重吃緊，AI 產能爭奪戰白熱化",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/11/28/the-battle-for-ai-production-capacity-intensifies/",
-              "published": "2026-11-28T06:00:14Z"
-            },
-            {
-              "title_zh": "現在用過去旗艦機的價格就能買到 Pixel 11 Pro",
-              "summary_zh": "The Verge 指出，在「RAM 危機」之前，高階手機售價可遠低於 1,000 美元，如今旗艦機起價已達 1,000 美元以上。文中整理 Pixel 11 Pro 等機種的折扣。",
-              "relevance": "記憶體漲價外溢至終端裝置定價——DRAM 供需緊縮主題",
-              "title": "You can get a Pixel 11 Pro for what flagship phones used to cost",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1042667/google-pixel-11-pro-xl-10a-black-friday-2026-deal-sale",
-              "published": "2026-11-28T17:15:00Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "ABB 推出全球首款整合 AI 功能智慧馬達，助力製造業人工智慧規模化應用",
-              "summary_zh": "ABB 於 11 月 24 日發布低壓智慧馬達 Intelleqt，宣稱為全球首款整合智慧功能的低壓馬達，自啟動起即可提供相關資料。",
-              "relevance": "工業致動器內嵌運算——機器人與自主系統邊緣智慧主題",
-              "title": "ABB 推出全球首款整合 AI 功能智慧馬達，助力製造業人工智慧規模化應用",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/28/abb-intelleqt-smart-motor/",
-              "published": "2026-11-28T06:00:16Z"
-            },
-            {
-              "title_zh": "福寶科技獲緯創、台杉力挺，外骨骼機器人搶進長照 3.0 與全球市場",
-              "summary_zh": "台灣福寶科技推出消費型外骨骼機器人並登上全球群眾募資平台，將醫療復健技術轉為行走與爬樓梯輔助。該公司獲得緯創與台杉投資支持。",
-              "relevance": "穿戴式外骨骼與人機協作——機器人應用落地主題",
-              "title": "福寶科技獲緯創、台杉力挺，外骨骼機器人搶進長照 3.0 與全球市場",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/11/29/gogo-tech-wistron-taiwaniacapital-exoskeleton-robots-long-term-care-3-0-global-markets/",
-              "published": "2026-11-29T01:00:35Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Schrödinger 與定序自動化公司 Enpicom 簽署 2,200 萬歐元生物製劑合作",
-              "summary_zh": "計算藥物發現公司 Schrödinger 與定序自動化公司 Enpicom 完成一項全現金合作案，金額為 2,200 萬歐元。",
-              "relevance": "計算藥物發現結合定序自動化——生技×AI 平台整合主題",
-              "title": "Schrödinger signs €22M biologics collab with sequencing automation outfit Enpicom",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/schrodinger-forms-ties-sequencing-automation-outfit-enpicom-eur22m",
-              "published": null
-            },
-            {
-              "title_zh": "Iambic 執行長認為其臨床前癌症療法可能是 CDK 抑制劑的「聖杯」",
-              "summary_zh": "完成 1.5 億美元 IPO 後，AI 藥物發現公司 Iambic Therapeutics 公布一款 CDK（細胞週期蛋白依賴性激酶）抑制劑的臨床前數據，進軍腫瘤學競爭最激烈的藥物類別之一。",
-              "relevance": "AI 驅動藥物設計的臨床前成果——生技×AI 管線驗證主題",
-              "title": "Why Iambic’s CEO believes preclinical cancer therapy could be ‘holy grail’ for CDK inhibitors",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/iambic-ceo-says-they-have-holy-grail-cdk-inhibitors-cancer-therapies",
-              "published": null
-            },
-            {
-              "title_zh": "Sanofi 以 410 億美元收購 Insmed，布局 Dupixent 之後的成長動能",
-              "summary_zh": "Sanofi 達成協議，將以 410 億美元收購 Insmed，取得三項已上市與後期呼吸道資產。此舉用以因應 Dupixent 即將到來的專利到期。",
-              "relevance": "大型生技併購資金流向——生技產業結構主題",
-              "title": "Sanofi inks massive $41B Insmed buyout for post-Dupixent growth drivers",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/pharma/sanofi-inks-41b-insmed-buyout-post-dupixent-growth-drivers",
-              "published": null
-            },
-            {
-              "title_zh": "美眾院委員會推動扭轉美國生技「空洞化」，因應中國崛起",
-              "summary_zh": "美國眾議院「中國問題特別委員會」發布報告，提出政策建議以「扭轉美國藥物創新產業的空洞化」。",
-              "relevance": "生技產業政策與中美競爭——生技研發供應鏈主題",
-              "title": "House panel pushes to reverse 'hollowing out' of US biotech amid China's rise",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/select-committee-china-makes-final-push-us-biotech-vs-china",
-              "published": null
-            },
-            {
-              "title_zh": "ARM 執行長回顧「瘋狂的 12 個月」：與 FDA 反覆變動的基因治療立場周旋",
-              "summary_zh": "代表逾 400 家會員（含多家生技公司）的再生醫學聯盟（ARM）執行長 Tim Hunt 接受訪問，回顧過去一年間因應 FDA 對基因治療立場變動的過程。",
-              "relevance": "細胞與基因治療法規環境——生技研發監管主題",
-              "title": "ARM CEO reflects on ‘wild 12 months’ pushing back on FDA’s shifting gene therapy stance",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/arm-ceo-reflects-wild-12-months-navigating-fdas-shifting-gene-therapy-stance",
-              "published": null
             }
           ]
         }
