@@ -2,6 +2,279 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-08",
+      "generated_utc": "2026-12-08T07:18:12Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 13,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 17,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 1,
+          "excluded": 4
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 3,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Fierce Biotech",
+          "ok": true,
+          "error": null,
+          "entries": 25,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "Nvidia 與北京監管機構的祕密協議助中國 AI 實驗室追趕",
+              "summary_zh": "TechCrunch 報導，Nvidia 與中國政府之間存在一項祕密協議。DeepSeek 表示，其於 2024 年訓練一個前沿大型語言模型時，使用了受該協議規範的技術。",
+              "relevance": "AI 算力出口管制與中國模型訓練——AI 基礎設施供應鏈主題",
+              "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+              "published": "2026-12-07T21:23:35Z"
+            },
+            {
+              "title_zh": "OpenAI 首席科學家：「我們必須設定一個停止點」",
+              "summary_zh": "OpenAI 首席科學家 Jakub Pachocki 在受訪時表示，他最擔心的情境是進入 AI 軍備競賽，並憂心不受節制的開發會導致特定類型的系統出現。",
+              "relevance": "前沿模型開發節奏與治理——AI 基礎設施主題",
+              "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+              "published": "2026-12-07T11:21:08Z"
+            },
+            {
+              "title_zh": "Cohere 更新其開源轉錄模型，並推出 nano 版本",
+              "summary_zh": "Cohere 更新了旗下 Transcription 轉錄模型並發表 nano 版本。該模型具備語音清理模式，適用於口述聽寫場景。",
+              "relevance": "開源模型與小型化推論——AI 基礎設施主題",
+              "title": "Cohere updates its open source transcription model, launches a nano version",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+              "published": "2026-12-07T14:00:00Z"
+            },
+            {
+              "title_zh": "貝佐斯的 Blue Origin 募得 100 億美元，矽谷與華爾街名單齊聚",
+              "summary_zh": "Blue Origin 完成首輪外部募資，由 Jeff Bezos 與 Coatue 領投，投資人包括 Nvidia、OpenAI，以及多家大型投資銀行與創投。",
+              "relevance": "Nvidia、OpenAI 的資本佈局——AI 基礎設施資金流主題",
+              "title": "Bezos’ Blue Origin raises $10B from a who’s who of Silicon Valley and Wall Street",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
+              "published": "2026-12-07T18:37:57Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "群聯 11 月營收月減 4.2%",
+              "summary_zh": "群聯（8299）公布 11 月合併營收為新台幣 302.16 億元，較 10 月減少 4.2%。",
+              "relevance": "NAND／儲存控制晶片營收——記憶體供需主題",
+              "title": "群聯11月營收月減4.2%",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/08/phison-8299-202611-financial-report/",
+              "published": "2026-12-08T07:10:03Z"
+            },
+            {
+              "title_zh": "LG 電池業務遭網攻後恢復部分生產",
+              "summary_zh": "LG Energy Solution 在一場迫使全球生產停擺的網路攻擊後，已重啟 15 座製造廠中的 7 座。",
+              "relevance": "製造業資安事件與產能中斷——供應鏈風險主題",
+              "title": "LG’s battery business resumes partial production after cyberattack",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/",
+              "published": "2026-12-07T14:18:44Z"
+            },
+            {
+              "title_zh": "訊芯-KY 11 月營收月增 21.6%",
+              "summary_zh": "訊芯-KY（6451）公布 11 月合併營收為新台幣 9.72 億元，較 10 月成長 21.6%。",
+              "relevance": "封裝測試供應鏈營收——半導體產業鏈主題",
+              "title": "訊芯-KY11月營收月增21.6%",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/08/shunsin-6451-202611-financial-report/",
+              "published": "2026-12-08T07:00:10Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "Wing 與 DoorDash 擴大合作，無人機配送邁向主流",
+              "summary_zh": "Alphabet 旗下 Wing 與 DoorDash 再度擴大無人機配送合作，宣布計畫於 2027 年在美國 10 大都會區、50 個社區啟動服務。",
+              "relevance": "自主飛行載具商業化部署——機器人與自主系統主題",
+              "title": "Wing and DoorDash ramp up as drone delivery goes mainstream",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/",
+              "published": "2026-12-07T18:39:09Z"
+            },
+            {
+              "title_zh": "伊朗宣稱在荷莫茲海峽附近擄獲曾救援 F-16 飛行員的美國無人艇",
+              "summary_zh": "伊朗發布照片與影片，顯示一艘擱淺的美國 Saronic Corsair 無人艇，並宣稱已將其擄獲。該艇先前曾參與救援一名 F-16 飛行員。",
+              "relevance": "海上自主載具實戰部署——自主系統主題",
+              "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
+              "published": "2026-12-07T19:02:43Z"
+            },
+            {
+              "title_zh": "Instinct 與 DoorDash 合作推動代理人主導的配送",
+              "summary_zh": "Instinct 與 DoorDash 宣布合作，將 AI 代理人導入餐飲外送流程，提升自動化程度。",
+              "relevance": "AI 代理人與實體配送系統整合——自主系統主題",
+              "title": "Instinct and DoorDash team up for agent-led deliveries",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+              "published": "2026-12-07T23:21:34Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "禮來三重激動劑 retatrutide 於第三期頭對頭試驗中勝過暢銷藥 Zepbound",
+              "summary_zh": "Eli Lilly 最新第三期減重數據顯示，三重荷爾蒙受體激動劑 retatrutide 表現優於自家肥胖症暢銷藥 Zepbound。另有報導指出 retatrutide 組減重幅度最高達 29%，tirzepatide 組最高 23.5%。",
+              "relevance": "代謝疾病藥物開發與臨床數據——生技主題",
+              "title": "Lilly's triple-G agonist retatrutide bests blockbuster Zepbound in phase 3 weight loss head-to-head",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/lillys-retatrutide-bests-zepbound-weight-loss-late-stage-head-head",
+              "published": null
+            },
+            {
+              "title_zh": "NCI 推出逾 2,000 個病患衍生腫瘤模型資料庫，為腫瘤學研究「升級」",
+              "summary_zh": "美國國家癌症研究所（NCI）發表收錄逾 2,000 個病患衍生癌症模型的資料庫，這些模型高度模擬人類腫瘤，可供研究者在進入臨床試驗前測試實驗性療法。",
+              "relevance": "大規模生物資料集建置——生技×AI 資料基礎主題",
+              "title": "NCI debuts repository of over 2,000 patient-derived tumor models in ‘step up’ for oncology research",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/research/national-cancer-institute-debuts-repository-over-2000-patient-derived-tumor-models",
+              "published": null
+            },
+            {
+              "title_zh": "認識量子鑽石顯微鏡——它或將能窺視你的大腦內部",
+              "summary_zh": "Lucid Matter 正在開發一款量子鑽石顯微鏡，宣稱能以前所未有的速度偵測大腦內部的電訊號。",
+              "relevance": "神經訊號量測儀器——生技感測與量子技術主題",
+              "title": "Meet the quantum diamond microscope — it could soon peer inside your brain",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/07/meet-the-quantum-diamond-microscope-it-could-soon-peer-inside-your-brain/",
+              "published": "2026-12-07T19:56:22Z"
+            },
+            {
+              "title_zh": "Denali 酵素替代療法通過 Sanfilippo 關鍵試驗，更接近 FDA 申請",
+              "summary_zh": "Denali Therapeutics 針對 A 型 Sanfilippo 症候群候選藥物的關鍵性研究達成主要終點，公司維持明年向 FDA 申請核准的進度。",
+              "relevance": "罕見疾病療法臨床進展——生技主題",
+              "title": "Denali's enzyme replacement therapy scales pivotal Sanfilippo test to climb closer to FDA filing",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/denali-scales-pivotal-sanfilippo-test-climb-closer-fda-filing",
+              "published": null
+            },
+            {
+              "title_zh": "中國邁威生物 Nectin-4 ADC 取得兩項第三期試驗成功，挑戰輝瑞 Padcev",
+              "summary_zh": "Mabwell 兩項針對其 Nectin-4 抗體藥物複合體（ADC）的第三期試驗均達成主要終點，使該中國生技公司得以推進其對標 Astellas 與 Pfizer 的 Padcev 的產品。",
+              "relevance": "ADC 新藥競爭格局——生技主題",
+              "title": "China’s Mabwell racks up pair of phase 3 cancer wins for ADC rival to Pfizer’s Padcev",
+              "source": "Fierce Biotech",
+              "url": "https://www.fiercebiotech.com/biotech/mabwell-racks-phase-3-wins-adc-rival-pfizers-padcev",
+              "published": null
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "民主黨尚未接掌國會，已盯上馬斯克與資料中心",
+              "summary_zh": "報導指出，美國民主黨尚未正式接掌下屆國會，已將 Elon Musk 及其資料中心建設列為調查對象。",
+              "relevance": "資料中心建設的政策與監管環境——AI 基礎設施總體主題",
+              "title": "民主黨尚未接掌國會  已盯上馬斯克、資料中心",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/08/us-democrats-turn-their-attention-to-musk-and-data-centers/",
+              "published": "2026-12-08T07:10:38Z"
+            },
+            {
+              "title_zh": "SpaceX 與 Tesla 放棄合併，雙方無法就 Tesla 估值達成共識",
+              "summary_zh": "SpaceX 與 Tesla 取消合併計畫，原因為對 Tesla 估值認知分歧；Tesla 同時解散為處理此案成立的特別委員會。Musk 表示合併「會是個好主意」。",
+              "relevance": "大型科技企業資本結構變動——總體市場主題",
+              "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+              "published": "2026-12-07T13:20:40Z"
+            },
+            {
+              "title_zh": "AI 的密碼學恐慌暴露出一個不會消失的溝通問題",
+              "summary_zh": "MIT Technology Review 指出，上週圍繞 AI 是否威脅密碼學的討論成為焦點，突顯相關技術訊息傳達上的問題。",
+              "relevance": "AI 能力評估與公眾溝通——AI 風險論述主題",
+              "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
+              "published": "2026-12-07T18:28:21Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/"
+      ]
+    },
+    {
       "date": "2026-12-07",
       "generated_utc": "2026-12-07T02:54:47Z",
       "status": "published",
@@ -1290,271 +1563,6 @@
               "source": "TechCrunch",
               "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/",
               "published": "2026-12-01T23:00:00Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "generated_utc": "2026-12-01T10:14:39Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 14,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 5
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 5,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "Anthropic 延後 AI 模型訓練以處理安全與「自我改進」疑慮",
-              "summary_zh": "Anthropic 將下一個模型的預訓練延後六週，並設置 14 天等待期，作為 AI「自我改進」的「速限」機制。Amodei 同時呼籲立法為前沿模型發展踩煞車，但批評者指該公司的遊說與外流法案草稿呈現不同樣貌。",
-              "relevance": "前沿模型訓練排程與治理——AI 基礎設施算力部署節奏主題",
-              "title": "Ikea’s new Bluetooth speaker looks like a curvy sculpture wrapped in shiny chrome",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/tech/1046778/ikea-kulturell-bluetooth-speaker-billy-kallax-shelf",
-              "published": "2026-12-01T10:00:00Z"
-            },
-            {
-              "title_zh": "OpenAI 呼應 Anthropic 的 AI 減速主張，但未提出細節",
-              "summary_zh": "在 Anthropic 的 Dario Amodei 提出為 AI 發展設定節奏的立法建議數小時後，OpenAI 的 Sam Altman 與 Greg Brockman 也呼籲對超級智慧設限，但未說明政府角色或執行方式。",
-              "relevance": "前沿實驗室政策立場——AI 基礎設施監管環境主題",
-              "title": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
-              "published": "2026-12-01T06:08:37Z"
-            },
-            {
-              "title_zh": "印度領投 Soket 2,700 萬美元募資，此前創投對其 AI 模型野心存疑",
-              "summary_zh": "Soket AI 完成 2,700 萬美元募資，由印度方面領投。該公司正洽談募集超過 2 億美元，目標在 2027 年開發兆參數規模的 AI 模型。",
-              "relevance": "主權 AI 與大模型訓練投資——AI 基礎設施資本支出主題",
-              "title": "The best last-minute deals to grab for Cyber Monday",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas",
-              "published": "2026-12-01T06:00:00Z"
-            },
-            {
-              "title_zh": "AI rollup 新創 Aries Global 自 General Catalyst 取得 5 億美元非稀釋性資金",
-              "summary_zh": "Aries 以收購成熟軟體公司並以 AI 重整其營運為模式，計劃以這筆新資金進行規模更大的交易。",
-              "relevance": "AI 應用層資本結構——AI 基礎設施投資模式主題",
-              "title": "Bose’s latest QuietComfort Headphones are still nearly half off for Cyber Monday",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1047576/bose-quietcomfort-headphones-gen-2-cyber-monday-2026-deal-sale",
-              "published": "2026-12-01T03:12:56Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Nvidia 以新進人力與追蹤要求強化晶片管制",
-              "summary_zh": "Nvidia 宣布增聘人員並加入追蹤要求以加強晶片流向控制，公司表示「期待與國會及政府合作打擊走私與轉運」。",
-              "relevance": "AI 晶片出口管制與流向追蹤——半導體供應鏈主題",
-              "title": "These are the Switch 2 deals we’d pick up before Cyber Monday closes out",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1047327/nintendo-switch-2-cyber-monday-2026-accessory-console-deals-sale",
-              "published": "2026-12-01T02:46:53Z"
-            },
-            {
-              "title_zh": "Nvidia 傳考慮在黃仁勳風波後對董事會進行「全面改組」",
-              "summary_zh": "報導指出，在涉及執行長與被指為中國間諜的 Alice Huang 的爭議之後，這家晶片商傳出將對董事會做出重大變動。",
-              "relevance": "Nvidia 公司治理——AI 晶片供應商主題",
-              "title": "Many of our favorite holiday gifts are heavily discounted for Cyber Monday",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1046897/best-cyber-monday-gift-deals-2026",
-              "published": "2026-12-01T01:00:00Z"
-            },
-            {
-              "title_zh": "Nvidia 面臨壓力，須在國會質詢黃仁勳前公布與川普的對話紀錄",
-              "summary_zh": "黃仁勳將面對懷疑他為 Nvidia 利益而犧牲美國利益的國會議員質詢，議題涵蓋中國間諜疑雲、MegaSpeed 與其與川普的關係。",
-              "relevance": "AI 晶片出口政策與國會監督——半導體地緣政治主題",
-              "title": "The SE 3 is the Apple Watch most people should buy on Cyber Monday",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1040313/apple-watch-se-3-black-friday-2026-deal-sale",
-              "published": "2026-12-01T00:44:30Z"
-            },
-            {
-              "title_zh": "台灣技嘉表示傳出現身中國的 Nvidia 伺服器原本出貨至馬來西亞",
-              "summary_zh": "技嘉說明，報導中於中國被發現的 Nvidia AI 伺服器，原始出貨對象是一家馬來西亞客戶。",
-              "relevance": "AI 伺服器轉運與出口管制——半導體供應鏈流向主題",
-              "title": "The 72 best last-minute Cyber Monday deals still available for $100 or less",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1043445/black-friday-best-cheap-tech-deals-under-100-2026",
-              "published": "2026-12-01T00:24:30Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "中國新出口規定可能阻斷美國取得機器人硬體",
-              "summary_zh": "報導指出中國的新出口規則可能限制美國取得機器人硬體，包括 Tesla 在內的美國企業仍高度仰賴中國的機器人供應鏈。",
-              "relevance": "機器人零組件供應鏈管制——機器人與自主系統主題",
-              "title": "8BitDo’s Ultimate 2 is a Verge-favorite controller that’s rarely under $50 dollars",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1046779/8bitdo-ultimate-2-bluetooth-controller-cyber-monday-2026-deal-sale",
-              "published": "2026-12-01T00:00:00Z"
-            },
-            {
-              "title_zh": "大蘇黎世地區：實體 AI 的前沿實驗室",
-              "summary_zh": "蘇黎世新創 Enact Intelligence 完成 3,000 萬美元 pre-seed 募資，投資人包括 Yann LeCun、Mistral 執行長 Arthur Mensch 與 Hugging Face 共同創辦人 Thomas Wolf。該公司的方向是為機器人賦予觸覺。",
-              "relevance": "觸覺感測與實體 AI——機器人與自主系統主題",
-              "title": "I love this gaming ‘laptop,’ and now that it’s $500 off for Cyber Monday, you can too",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/games/1047177/asus-rog-flow-z13-gaming-laptop-tablet-cyber-monday-2026-deal-sale",
-              "published": "2026-11-30T23:10:39Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "AI 驅動的化學新發現指向「外星科學」",
-              "summary_zh": "Google 與 Molecule.one 運用 AI 發現一項具商業價值的化學反應，顯示自動化實驗室在藥物發現與材料科學等領域的潛力。",
-              "relevance": "AI 自主科學發現與自動化實驗室——生技×AI 主題",
-              "title": "VMware migration reduces Romanoff Renovations IT costs by 40 percent",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
-              "published": "2026-11-30T23:29:26Z"
-            },
-            {
-              "title_zh": "Biogen 跟進 Lilly，與中國 Metis TechBio 簽下 5.15 億美元 LNP 協議",
-              "summary_zh": "Biogen 效法 Eli Lilly，尋求取得 Metis TechBio 的 AI 藥物遞送平台，以開發靶向肌肉的脂質奈米顆粒療法。",
-              "relevance": "AI 藥物遞送平台授權——生技×AI 主題",
-              "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
-              "published": "2026-11-30T22:19:21Z"
-            },
-            {
-              "title_zh": "Schrödinger 以 2,200 萬歐元生物製劑交易收購定序自動化公司 Enpicom",
-              "summary_zh": "計算藥物發現生技公司 Schrödinger 以全現金方式收購定序自動化公司 Enpicom，交易金額為 2,200 萬歐元。",
-              "relevance": "計算藥物發現與實驗自動化整合——生技×AI 主題",
-              "title": "China’s new export rules may block US access to robotics hardware",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
-              "published": "2026-11-30T22:07:30Z"
-            },
-            {
-              "title_zh": "第一期臨床試驗啟動數下滑，報告指中國取得臨床研究「主導地位」",
-              "summary_zh": "根據 EFPIA 與 IQVIA 的報告，在整體臨床試驗活動接近歷史高點之際，產業贊助的第一期試驗啟動數反而下降。",
-              "relevance": "全球臨床研發版圖——生技產業結構主題",
-              "title": "Apple launches its first (RED) products in three years",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/11/apple-launches-its-first-red-products-in-three-years/",
-              "published": "2026-11-30T21:27:12Z"
-            },
-            {
-              "title_zh": "劍橋 2,000 萬英鎊新中心以實驗室培養人體器官支援治療研究",
-              "summary_zh": "英國劍橋成立一座耗資 2,000 萬英鎊（約 2,610 萬美元）的新中心，以微型實驗室培養人體器官協助科學家測試次世代藥物。",
-              "relevance": "類器官模型平台——生技×AI 實驗基礎設施主題",
-              "title": "Amazon takes another shot at productivity software, this time with AI agents",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
-              "published": "2026-11-30T20:13:36Z"
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "OpenAI 稱 Apple 正試圖扼殺其硬體野心",
-              "summary_zh": "這兩家前 AI 合作夥伴在準備於硬體市場競爭之際互相指控。",
-              "relevance": "AI 硬體競爭格局——產業結構主題",
-              "title": "The best Black Friday deals Ars could find, updated for Cyber Monday",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
-              "published": "2026-11-30T19:45:37Z"
-            },
-            {
-              "title_zh": "關於 AI 對加密技術潛在威脅的說明",
-              "summary_zh": "報導指出，傳聞有一家前沿實驗室掌握了讓大數因數分解遠比過去認為容易的數學突破；若屬實，將牽動現行加密體系。",
-              "relevance": "AI 數學能力外溢至密碼學——AI 能力評估主題",
-              "title": "Trump FCC chair shrugs off ABC's court win, vows to keep punishing TV networks",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/11/trump-fcc-chair-shrugs-off-abcs-court-win-vows-to-keep-punishing-tv-networks/",
-              "published": "2026-11-30T19:38:05Z"
             }
           ]
         }
