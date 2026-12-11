@@ -2,6 +2,234 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-11",
+      "generated_utc": "2026-12-11T11:20:30Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 70,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 0,
+          "excluded": 4
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 5,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "STAT News",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 19,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "黃仁勳表示 Nvidia 將「保留所有權」以打擊晶片走私",
+              "summary_zh": "Nvidia 執行長黃仁勳在美國眾議院情報委員會閉門聽證會的預備證詞中表示，公司將採取新的法遵政策，對供應給區域雲端業者的電腦系統「保留所有權」。TechCrunch 報導指出，這是他本月第三度赴國會作證。",
+              "relevance": "AI 加速器出口管制與雲端部署結構——AI 基礎設施供應鏈主題",
+              "title": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+              "published": "2026-12-10T21:28:16Z"
+            },
+            {
+              "title_zh": "Nscale 為 Anthropic 興建的資料中心喊停，Nvidia 緊縮政策效應浮現",
+              "summary_zh": "Nscale 表示已暫停一座為 Anthropic 興建中的資料中心工程。報導將此與 Nvidia 的緊縮期連結。",
+              "relevance": "AI 資料中心建置進度——運算容量擴張主題",
+              "title": "Nscale’s Anthropic data center on hold as Nvidia’s austerity bites",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+              "published": "2026-12-10T14:58:02Z"
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "英飛凌拓展 SiC 供應版圖，印度規劃斥資 1.41 億美元建廠",
+              "summary_zh": "功率半導體大廠英飛凌宣布與印度電熔礦物製造商 CUMI 建立策略合作關係，規劃投資約 1.41 億美元建廠。",
+              "relevance": "功率半導體與碳化矽產能布局——半導體供應鏈地理分散主題",
+              "title": "英飛凌拓展 SiC 供應版圖，印度規劃斥資 1.41 億美元建廠",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/11/infineon-expands-sic-supply-india-141m-factory/",
+              "published": "2026-12-11T09:48:23Z"
+            },
+            {
+              "title_zh": "美國需要稀土礦物，這家新創有更乾淨的取得方式",
+              "summary_zh": "新創公司 Alta 表示已準備好擴大其電子廢棄物提煉製程規模，用以取得製造磁鐵所需的稀土，應用於消費性電子與武器。",
+              "relevance": "稀土與關鍵材料供應——半導體與硬體上游約束主題",
+              "title": "The US needs rare earth minerals. This startup has a cleaner way to get them.",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/science/2026/12/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+              "published": "2026-12-10T15:15:14Z"
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "衛報：中國展出新式無人機、機器兵，縮小與美差距",
+              "summary_zh": "兩年一度的珠海航展本週登場，展出新式匿蹤戰機、各類無人機到人形機器兵等裝備。外媒分析指出，航展顯示中國國防預算雖遠低於美國，差距仍在縮小。",
+              "relevance": "人形機器人與無人系統軍用部署——自主系統主題",
+              "title": "衛報：中國展出新式無人機、機器兵，縮小與美差距",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/11/guardian-china-new-drones-robot-soldiers-narrow-gap-us/",
+              "published": "2026-12-11T10:00:20Z"
+            },
+            {
+              "title_zh": "英軍阿帕契將配無人僚機，Anduril 拿下 2,700 萬英鎊合約",
+              "summary_zh": "英國國防部宣布，美國國防科技公司 Anduril 的英國子公司取得 2,700 萬英鎊合約，為英國陸軍 AH-64 阿帕契直升機開發無人僚機。",
+              "relevance": "有人／無人協同編隊——自主系統主題",
+              "title": "英軍阿帕契將配無人僚機，Anduril 拿下 2,700 萬英鎊合約",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/11/royal-army-and-anduril-singed-27million-gbp-contract-for-developing-loyal-wingmen-for-ah-64s/",
+              "published": "2026-12-11T09:37:34Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "AI 將如何重塑 IVF 療程",
+              "summary_zh": "一套名為 BAIBYS 的自動化系統結合 AI 與機器人技術，首度能夠獨立挑選用於注入卵子的精子進行試管嬰兒療程。",
+              "relevance": "AI 結合機器人進行細胞層級操作——生技×AI 與自動化實驗主題",
+              "title": "How AI could reshape IVF treatments",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/10/health-news-how-ai-could-reshape-ivf-treatments/?utm_campaign=rss",
+              "published": "2026-12-10T12:46:39Z"
+            },
+            {
+              "title_zh": "AI 正滲入 IVF，但我們還不知道它是否真的有幫助",
+              "summary_zh": "MIT Technology Review 報導，AI 工具已廣泛用於醫療的逐字記錄、病人分流與影像分析，醫師與科學家也正探索以 AI 與自動化改善試管嬰兒療程，包括篩選精子、分析卵子等環節。",
+              "relevance": "臨床 AI 的療效驗證缺口——生技×AI 評估方法主題",
+              "title": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
+              "published": "2026-12-11T10:00:00Z"
+            },
+            {
+              "title_zh": "首例：小鼠胚胎完全在子宮外培養至器官開始形成",
+              "summary_zh": "科學家首度將小鼠胚胎自受精起、完全在子宮外培養至器官開始形成的發育階段。",
+              "relevance": "體外發育平台——生物實驗自動化與生技研究主題",
+              "title": "STAT+: In a first, mouse embryos were grown entirely outside the womb until organs began forming",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/10/lab-grown-mouse-embryos-organ-development-scientific-first/?utm_campaign=rss",
+              "published": "2026-12-10T09:30:00Z"
+            },
+            {
+              "title_zh": "Voyager Therapeutics 阿茲海默症藥物試驗失敗",
+              "summary_zh": "Voyager Therapeutics 針對 tau 蛋白的阿茲海默症藥物在早期臨床試驗中未達關鍵終點，公司決定終止開發。",
+              "relevance": "神經退化疾病標的驗證——生技研發風險主題",
+              "title": "STAT+: Voyager Therapeutics’ Alzheimer’s drug fails amid tau momentum",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/10/voyager-therapeutics-alzheimers-drug-fails-amid-tau-momentum/?utm_campaign=rss",
+              "published": "2026-12-10T15:01:32Z"
+            },
+            {
+              "title_zh": "健康 AI 法規混亂持續，FDA 警告遠距醫療 GLP-1 行銷業者",
+              "summary_zh": "STAT 報導指出，官方仍在處理彼此重疊的 AI 法規，內容並包含對 FDA 新任技術長的專訪，以及針對 GLP-1 行銷發出的警告信。",
+              "relevance": "醫療 AI 監管架構——生技×AI 法規主題",
+              "title": "STAT+: Health AI regulatory confusion continues, and FDA warns telehealth GLP-1 marketers",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/10/ai-regulation-jared-seehafer-interview-glp1-marketing-health-tech/?utm_campaign=rss",
+              "published": "2026-12-10T14:33:40Z"
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "Nvidia 股價完全回吐「黃仁勳行情」漲幅",
+              "summary_zh": "黃仁勳於 11 月 23 日受到市場熱烈歡迎，但不到三週，Nvidia 股價已幾乎回吐當時帶來的全部漲幅。",
+              "relevance": "AI 運算龍頭股價波動——AI 資本支出循環的市場訊號",
+              "title": "Nvidia’s stock gives back its Huang bump entirely",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
+              "published": "2026-12-11T00:55:42Z"
+            },
+            {
+              "title_zh": "形塑 2027 年的四項「尚未完全突破」技術",
+              "summary_zh": "MIT Technology Review 編輯室在年度《10 大突破技術》之外，另列出四項尚未完全成熟、但將形塑 2027 年的技術，其中包括器官保存技術。",
+              "relevance": "技術趨勢展望——跨領域研究議題盤點",
+              "title": "Four not-quite-breakthroughs that will shape 2027",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
+              "published": "2026-12-11T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/"
+      ]
+    },
+    {
       "date": "2026-12-08",
       "generated_utc": "2026-12-08T07:18:12Z",
       "status": "published",
@@ -1078,491 +1306,6 @@
               "source": "Fierce Biotech",
               "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
               "published": null
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "generated_utc": "2026-12-04T10:49:43Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 15,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 5
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 5,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 2,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "AI 最重要的指標尚未轉紅",
-              "summary_zh": "報導指出，在市場評估 Nvidia 現況之際，受密切關注的 GPU 租賃價格維持穩定。",
-              "relevance": "GPU 租賃價格與算力市場供需——AI 基礎設施主題",
-              "title": "The most important indicator in AI hasn’t turned red yet",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
-              "published": "2026-12-03T19:59:55Z"
-            },
-            {
-              "title_zh": "推論新創 Baseten 以 300 億美元估值募得 30 億美元",
-              "summary_zh": "推論服務新創 Baseten 完成 30 億美元募資，估值達 300 億美元。此輪距上一次大型募資僅六個月，估值超過翻倍。",
-              "relevance": "推論服務層資本投入——AI 基礎設施主題",
-              "title": "Inference startup Baseten raises $3B at $30B valuation",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
-              "published": "2026-12-03T23:49:46Z"
-            },
-            {
-              "title_zh": "微軟因資料中心全天候噪音與高頻嘯聲遭家庭提告",
-              "summary_zh": "美國紐澤西一處與微軟相關的資料中心遭當地家庭提起訴訟，訴狀指該設施 24 小時不間斷的噪音與高頻嘯聲影響孩童生活。",
-              "relevance": "資料中心選址與在地衝突——AI 基礎設施擴建主題",
-              "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
-              "published": "2026-12-03T18:39:06Z"
-            },
-            {
-              "title_zh": "OpenAI 因氣候污染遭提人權申訴",
-              "summary_zh": "一份向聯合國人權理事會提交的申訴指控 OpenAI 未就高耗能 AI 資料中心對氣候變遷造成的影響採取足夠行動，以預防或減輕相關「人權損害」。",
-              "relevance": "資料中心能耗與監管壓力——AI 基礎設施主題",
-              "title": "OpenAI slapped with a human rights complaint over its climate pollution",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
-              "published": "2026-12-03T20:22:46Z"
-            },
-            {
-              "title_zh": "全球最大 AI 研究會議揭示這個領域的未來走向",
-              "summary_zh": "《Nature》報導指出，隨著 NeurIPS 規模持續擴大，OpenAI、Anthropic 等大型機構正在改變前沿研究成果的發表與分享方式。",
-              "relevance": "前沿 AI 研究發表生態——AI 研究社群主題",
-              "title": "What the world’s biggest AI research conference reveals about the future of the field",
-              "source": "Nature News",
-              "url": "https://www.nature.com/articles/d41586-026-02726-8",
-              "published": "2026-12-04T00:00:00Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Nvidia 執行長黃仁勳將晶片走私歸因於供應鏈「外流」",
-              "summary_zh": "黃仁勳在參議院銀行委員會聽證會上作證，表示若客戶轉售晶片，Nvidia 無法可靠追蹤其流向。同場聽證會中，兩黨參議員就對中國晶片走私等議題對其提問。",
-              "relevance": "AI 晶片出口管制與供應鏈追蹤——半導體地緣政治主題",
-              "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
-              "published": "2026-12-03T19:52:11Z"
-            },
-            {
-              "title_zh": "黃仁勳說明 Nvidia 為何在 2025 年 6 月封鎖 Megaspeed",
-              "summary_zh": "黃仁勳向議員表示，Nvidia 自 2025 年 6 月起停止向馬來西亞資料中心業者 Megaspeed 供應 AI 晶片，原因是該公司在晶片走私至中國的疑慮下拒絕接受設備查核。",
-              "relevance": "AI 晶片流向與資料中心客戶稽核——半導體出口管制主題",
-              "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
-              "published": "2026-12-03T16:40:08Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "烏克蘭機器人任務與俄羅斯戰場傷亡雙雙創新高",
-              "summary_zh": "報導指出，烏克蘭的機器人任務數量創下新高，同時俄羅斯投入更多地面人力，戰場傷亡亦達紀錄高點。",
-              "relevance": "自主系統實戰部署規模——機器人與自主系統主題",
-              "title": "Ukraine’s robot missions and Russian war casualties both reach record highs",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/",
-              "published": "2026-12-03T19:50:34Z"
-            },
-            {
-              "title_zh": "更便宜、更好、更高效？Ford 的下一代免持輔助駕駛",
-              "summary_zh": "Ford 新一代免持輔助駕駛系統將先搭載於售價低於 3 萬美元的 Fathom 車款，之後擴及其他汽油與電動車型。",
-              "relevance": "量產車輔助駕駛系統成本下探——自主系統主題",
-              "title": "Cheaper, better, more efficient? Ford’s next hands-free assist.",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/",
-              "published": "2026-12-03T14:00:19Z"
-            },
-            {
-              "title_zh": "Tesla 為 Cybercab 改造服務中心，現有車主可能受影響",
-              "summary_zh": "Tesla 正在改造其服務中心以配合 Cybercab，報導指出公司押注 Cybercab 帶動未來成長，但此舉可能以現有車主的服務體驗為代價。",
-              "relevance": "Robotaxi 營運基礎設施布局——自主系統主題",
-              "title": "Tesla is revamping service centers for the Cybercab, and existing customers might feel the pain",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/tesla-is-revamping-service-centers-for-the-cybercab-and-existing-customers-might-feel-the-pain/",
-              "published": "2026-12-03T19:02:41Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "AI 正如何從內部接管製藥產業",
-              "summary_zh": "MIT Technology Review 報導指出，完成史上最大規模股票上市的前沿 AI 實驗室 Anthropic 正在向製藥產業宣示其角色，文章檢視 AI 進入藥物開發流程的方式。",
-              "relevance": "AI 介入藥物研發流程——生技×AI 主題",
-              "title": "Here’s how AI is hijacking the drug industry from the inside",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
-              "published": "2026-12-04T10:00:00Z"
-            },
-            {
-              "title_zh": "Gilead 擴大與 Genesis AI 聯盟並新增標靶，交易規模達 13 億美元",
-              "summary_zh": "Gilead 擴大與 Genesis Molecular AI 的合作，支付 2,500 萬美元前期款並將里程碑金額提高至最多 13 億美元，為聯盟新增兩個藥物標靶。",
-              "relevance": "AI 藥物設計平台與大藥廠合作——生技×AI 主題",
-              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
-              "published": null
-            },
-            {
-              "title_zh": "Novo 在 Waltham 啟用 2.5 億美元 AI 導向研發中心並推出育成計畫",
-              "summary_zh": "Novo 在麻州 Waltham 啟用造價 2.5 億美元、以 AI 為重心的研發設施，同時公布一項培育新創生技公司的全球計畫。",
-              "relevance": "AI 驅動藥物研發基礎設施——生技×AI 主題",
-              "title": "Novo opens $250M AI-focused R&D facility in Waltham alongside incubator program",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/novo-opens-250m-ai-focused-rd-facility-alongside-incubator-program",
-              "published": null
-            },
-            {
-              "title_zh": "聚焦量子運算的生技公司 Qubit Pharma 成立 6 年後關閉",
-              "summary_zh": "以量子運算應用於藥物開發為方向的 Qubit Pharma 在營運 6 年後結束營業。",
-              "relevance": "運算導向藥物開發公司的存續——生技×計算主題",
-              "title": "Quantum-focused biotech Qubit Pharma shuts down after 6 years",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/quantum-focused-biotech-qubit-closes-after-6-years",
-              "published": null
-            },
-            {
-              "title_zh": "Illumina 取得 FDA 核准，作為 Eli Lilly 旗下 Retevmo 的伴隨式診斷",
-              "summary_zh": "Illumina 的 TruSight Oncology Comprehensive 技術獲 FDA 核准，作為 Eli Lilly 癌症藥物 Retevmo 的伴隨式診斷工具。",
-              "relevance": "定序平台與精準腫瘤學診斷——生技資料主題",
-              "title": "Illumina nabs FDA green light for companion diagnostic to Eli Lilly's Retevmo",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/medtech/illumina-nabs-fda-green-light-companion-diagnostic-eli-lillys-retevmo",
-              "published": null
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "NSA 建議立即轉向量子安全加密",
-              "summary_zh": "美國國安局（NSA）建議立即展開向量子安全密碼學的轉換，並提出準備後量子密碼的六個步驟；報導指出 NSA 的說法含糊，外界難以判斷具體緣由。",
-              "relevance": "後量子密碼轉換時程——運算能力與安全基礎設施主題",
-              "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
-              "published": "2026-12-03T19:28:02Z"
-            },
-            {
-              "title_zh": "川普支持國會對 Nvidia 執行長黃仁勳展開調查",
-              "summary_zh": "川普總統表示支持對 Nvidia 進行「強力、強硬且簡潔」的調查。另據報導，參議院銀行委員會民主黨首席議員 Warren 表示將與同僚討論是否將黃仁勳移送司法部。",
-              "relevance": "AI 晶片龍頭的政治與監管風險——半導體政策主題",
-              "title": "Trump backs congressional investigation into Nvidia CEO Jensen Huang",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/",
-              "published": "2026-12-03T22:46:02Z"
-            },
-            {
-              "title_zh": "T. Rowe Price 為後期新創募得 8.8 億美元",
-              "summary_zh": "創立 89 年、以共同基金著稱的 T. Rowe Price 募集約 8.8 億美元，用於在 Anthropic、Databricks 等大型新創上市前進場投資。",
-              "relevance": "AI 公司私募資金流向——AI 資本循環主題",
-              "title": "T. Rowe Price raises $880M for late-stage startups",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
-              "published": "2026-12-04T00:38:56Z"
-            },
-            {
-              "title_zh": "Cognition 估值達 780 億美元，距 480 億美元僅三個月",
-              "summary_zh": "Cognition 在 2026 年多次以大幅跳升的估值完成大型募資，最新估值達 780 億美元；公司表示其年化營收執行率目前約為 14 億美元。",
-              "relevance": "AI 應用層估值節奏——AI 資本循環主題",
-              "title": "Cognition reaches $78B valuation just 3 months after hitting $48B",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
-              "published": "2026-12-03T21:43:28Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/shifting-reliability-left-guided-virtual-validation-for-electronics-shock-and-dro"
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "generated_utc": "2026-12-02T17:03:36Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 15,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 5
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 2,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "SpaceX 計畫每年把價值 190 億美元的晶片送上太空",
-              "summary_zh": "SpaceX 與 Nvidia 公布了馬斯克未來 Starmind 星系的晶片配置方案。",
-              "relevance": "太空資料中心算力部署——AI 基礎設施主題",
-              "title": "SpaceX is planning to launch $19 billion of chips into space every year",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
-              "published": "2026-12-01T21:31:12Z"
-            },
-            {
-              "title_zh": "SpaceX 想繞過主要污染源空污法規為 Starmind 資料中心供電",
-              "summary_zh": "SpaceX 將採購超過 13,000 組 Bloom 燃料電池為 Starmind 供電,但空氣污染法規可能阻礙此一計畫。",
-              "relevance": "資料中心電力與燃料電池供電——AI 基礎設施能源約束主題",
-              "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
-              "published": "2026-12-01T20:16:23Z"
-            },
-            {
-              "title_zh": "AWS 首度讓 Anthropic Claude 可在地端部署",
-              "summary_zh": "Claude 將成為 AWS 全代管 AI Factories 基礎設施的選項之一,使 Anthropic 首次將 Claude 部署進客戶自有的資料中心。",
-              "relevance": "地端模型部署與雲端基礎設施——AI 基礎設施主題",
-              "title": "AWS is making Anthropic Claude available on-premises for the first time",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
-              "published": "2026-12-02T14:00:00Z"
-            },
-            {
-              "title_zh": "Ambani 旗下 Jio 與 Accenture 成立 4.8 億美元合資公司,進軍美國企業 AI 市場",
-              "summary_zh": "該合資企業將運用 Reliance 既有業務開發並測試 AI 產品,再透過 Accenture 的全球客戶基礎銷售。",
-              "relevance": "企業 AI 市場布局——AI 基礎設施商業化主題",
-              "title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
-              "published": "2026-12-02T13:01:50Z"
-            },
-            {
-              "title_zh": "撇開誇大說法,Anthropic 的加密論文究竟代表什麼",
-              "summary_zh": "報導分析 Anthropic 發表的新演算法,指其在實務上極不可行,並說明其仍具意義的原因。",
-              "relevance": "前沿實驗室研究成果——AI 研究與安全主題",
-              "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
-              "published": "2026-12-01T19:17:08Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "Nvidia 執行長黃仁勳的聽證會,一言以蔽之:糟糕",
-              "summary_zh": "黃仁勳在長達 12 小時的閉門作證中,承認有晶片被轉運至中國。他並作證稱 JD Vance 曾向 Nvidia 董事會施壓要求讓他復職。",
-              "relevance": "晶片出口管制與中國轉運——半導體地緣供應鏈主題",
-              "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
-              "published": "2026-12-02T16:55:23Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "Motional 在拉斯維加斯推出無人駕駛服務",
-              "summary_zh": "由 Hyundai Motor Group 控股的自駕車公司 Motional,已透過 Uber 在拉斯維加斯推出全無人駕駛的 robotaxi 服務,與 Zoox、Waymo 的車隊共同上路。",
-              "relevance": "自駕車隊商業化部署——自主系統主題",
-              "title": "Motional goes driverless in Las Vegas",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/",
-              "published": "2026-12-02T13:00:00Z"
-            },
-            {
-              "title_zh": "開源機器人資料突然大量湧現",
-              "summary_zh": "Hugging Face 半年度開源現況報告中,分享自家機器人資料的人數出現大幅成長。",
-              "relevance": "機器人訓練資料開源生態——機器人學習主題",
-              "title": "There’s a lot of open-source robotics data all of a sudden",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
-              "published": "2026-12-01T20:50:04Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "Gilead 擴大與 Genesis AI 聯盟並新增標的,交易總值達 13 億美元",
-              "summary_zh": "Gilead 支付 2,500 萬美元前期款,將里程碑金額提高至最多 13 億美元,為與 Genesis Molecular AI 的合作新增兩個標的。",
-              "relevance": "AI 藥物發現合作——生技×AI 主題",
-              "title": "Gilead adds targets to Genesis AI alliance in expanded $1.3B deal",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal",
-              "published": null
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "關稅與稅制推升電池價格,但可能不會持續太久",
-              "summary_zh": "鋰離子電池價格今年上漲 5%,但自 2010 年以來仍下跌 92%,此趨勢已重塑全球能源市場。",
-              "relevance": "電池成本與關稅——能源成本與供應鏈總經主題",
-              "title": "Tariffs and taxes push battery prices up, but maybe not for long",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/",
-              "published": "2026-12-01T23:00:00Z"
             }
           ]
         }
