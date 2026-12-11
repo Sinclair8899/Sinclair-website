@@ -76,11 +76,12 @@ FEEDS = [
     ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss"),
     ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
     ("Nature News", "https://www.nature.com/nature.rss"),
-    ("Fierce Biotech", "https://www.fiercebiotech.com/rss/xml"),
+    ("STAT News", "https://www.statnews.com/feed/"),
     ("TechNews 科技新報", "https://technews.tw/feed/"),
 ]
 
-# Reviewer-approved per-feed hostname allowlist (2026-08-12, all eight rows).
+# Reviewer-approved per-feed hostname allowlist (2026-08-12, all eight rows;
+# 2026-12-11 Fierce Biotech -> STAT News: Fierce now serves a Cloudflare 403).
 # Matching is label-boundary: host == approved OR host.endswith("." + approved).
 APPROVED_DOMAINS = {
     "The Verge": "theverge.com",
@@ -89,7 +90,7 @@ APPROVED_DOMAINS = {
     "IEEE Spectrum": "spectrum.ieee.org",
     "MIT Technology Review": "technologyreview.com",
     "Nature News": "nature.com",
-    "Fierce Biotech": "fiercebiotech.com",
+    "STAT News": "statnews.com",
     "TechNews 科技新報": "technews.tw",
 }
 
