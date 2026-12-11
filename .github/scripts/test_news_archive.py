@@ -286,6 +286,25 @@ class ArchiveValidationTests(unittest.TestCase):
             with self.assertRaises(update_news.ArchiveError, msg=f"case {i}"):
                 update_news.validate_archive(case)
 
+    def test_retired_source_items_still_validate(self):
+        day = mk_published_day("2026-08-12", "2026-08-11T22:27:00Z")
+        it = day["categories"][0]["items"][0]
+        it["source"], it["url"] = "Fierce Biotech", "https://www.fiercebiotech.com/x"
+        update_news.validate_archive(self.wrap([day]))
+
+    def test_retired_source_is_not_collected_and_keeps_url_check(self):
+        self.assertNotIn("Fierce Biotech", [s for s, _ in update_news.FEEDS])
+        self.assertNotIn("Fierce Biotech", update_news.APPROVED_DOMAINS)
+        cases = []
+        for src, url in [("Fierce Biotech", "https://www.theverge.com/x"),   # wrong host
+                         ("Unknown Feed", "https://www.theverge.com/x")]:     # never approved
+            day = mk_published_day("2026-08-12", "2026-08-11T22:27:00Z")
+            day["categories"][0]["items"][0].update(source=src, url=url)
+            cases.append(self.wrap([day]))
+        for i, case in enumerate(cases):
+            with self.assertRaises(update_news.ArchiveError, msg=f"case {i}"):
+                update_news.validate_archive(case)
+
     def test_upsert_replaces_same_date(self):
         old = mk_published_day("2026-08-12", "2026-08-11T22:27:00Z")
         new = mk_published_day("2026-08-12", "2026-08-12T01:00:00Z")

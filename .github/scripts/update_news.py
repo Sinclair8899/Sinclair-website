@@ -94,6 +94,12 @@ APPROVED_DOMAINS = {
     "TechNews 科技新報": "technews.tw",
 }
 
+# Feeds no longer fetched whose items may still sit in the 7-day archive.
+# Accepted ONLY when validating archived items (same URL check), never collected.
+RETIRED_DOMAINS = {
+    "Fierce Biotech": "fiercebiotech.com",  # retired 2026-12-11 (Cloudflare 403)
+}
+
 # Categories mirror the market brief's research baskets plus macro, so the two
 # pages read as one system.
 CATEGORIES = [
@@ -449,7 +455,7 @@ def validate_day(day) -> None:
                 raise ArchiveError(
                     f"day {day['date']}: item carries dead field 'host'")
             src = it["source"]
-            approved = APPROVED_DOMAINS.get(src)
+            approved = APPROVED_DOMAINS.get(src) or RETIRED_DOMAINS.get(src)
             if approved is None:
                 raise ArchiveError(f"day {day['date']}: unknown source {src!r}")
             ok, reason = candidate_url_ok(it["url"], approved)
