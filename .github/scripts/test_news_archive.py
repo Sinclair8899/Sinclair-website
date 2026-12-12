@@ -354,7 +354,7 @@ class RunFlowTests(unittest.TestCase):
         self.write_archive([mk_published_day("2026-08-11",
                                              "2026-08-10T22:27:00Z")])
         rc = self.run_pipeline(self.collect_ok(),
-                               lambda c: ([mk_item(0), mk_item(1)], None))
+                               lambda c, **kw: ([mk_item(0), mk_item(1)], None))
         self.assertEqual(rc, 0)
         archive = jload(self.archive_path)
         self.assertEqual([d["date"] for d in archive["days"]],
@@ -367,7 +367,7 @@ class RunFlowTests(unittest.TestCase):
         self.write_archive([mk_published_day("2026-08-12",
                                              "2026-08-11T22:27:00Z")])
         rc = self.run_pipeline(self.collect_ok(),
-                               lambda c: ([mk_item(0)], None),
+                               lambda c, **kw: ([mk_item(0)], None),
                                now="2026-08-12T01:00:00Z")
         self.assertEqual(rc, 0)
         archive = jload(self.archive_path)
@@ -379,7 +379,7 @@ class RunFlowTests(unittest.TestCase):
         self.write_archive([mk_published_day("2026-08-11",
                                              "2026-08-10T22:27:00Z")])
         before = sha256_file(self.archive_path)
-        rc = self.run_pipeline(self.collect_ok(), lambda c: ([], None))
+        rc = self.run_pipeline(self.collect_ok(), lambda c, **kw: ([], None))
         after = sha256_file(self.archive_path)
         print(f"\n[evidence] empty-day: archive sha before={before}")
         print(f"[evidence] empty-day: archive sha after ={after} (changed by design)")
@@ -395,7 +395,7 @@ class RunFlowTests(unittest.TestCase):
                                              "2026-08-10T22:27:00Z")])
         before = sha256_file(self.archive_path)
         rc = self.run_pipeline(self.collect_ok(),
-                               lambda c: ([mk_item(99), mk_item(100)], None))
+                               lambda c, **kw: ([mk_item(99), mk_item(100)], None))
         after = sha256_file(self.archive_path)
         print(f"\n[evidence] all-invalid: archive sha before={before}")
         print(f"[evidence] all-invalid: archive sha after ={after}")
@@ -408,7 +408,7 @@ class RunFlowTests(unittest.TestCase):
                                              "2026-08-10T22:27:00Z")])
         before = sha256_file(self.archive_path)
         rc = self.run_pipeline(self.collect_ok(n=3),
-                               lambda c: self.fail("select must not run"))
+                               lambda c, **kw: self.fail("select must not run"))
         after = sha256_file(self.archive_path)
         print(f"\n[evidence] too-few-candidates: sha before={before}")
         print(f"[evidence] too-few-candidates: sha after ={after}")
@@ -418,7 +418,7 @@ class RunFlowTests(unittest.TestCase):
     def test_missing_archive_fails_before_api(self):
         rc = self.run_pipeline(
             lambda: self.fail("collect must not run before archive load"),
-            lambda c: self.fail("select must not run"))
+            lambda c, **kw: self.fail("select must not run"))
         self.assertEqual(rc, 2)
         self.assertFalse(os.path.exists(self.archive_path))
 
@@ -427,7 +427,7 @@ class RunFlowTests(unittest.TestCase):
             fh.write("{not json")
         before = sha256_file(self.archive_path)
         rc = self.run_pipeline(lambda: self.fail("collect must not run"),
-                               lambda c: self.fail("select must not run"))
+                               lambda c, **kw: self.fail("select must not run"))
         after = sha256_file(self.archive_path)
         print(f"\n[evidence] corrupt-archive: sha before={before}")
         print(f"[evidence] corrupt-archive: sha after ={after}")
@@ -439,7 +439,7 @@ class RunFlowTests(unittest.TestCase):
             json.dump({"schema_version": 99, "days": []}, fh)
         before = sha256_file(self.archive_path)
         rc = self.run_pipeline(lambda: self.fail("no collect"),
-                               lambda c: self.fail("no select"))
+                               lambda c, **kw: self.fail("no select"))
         self.assertEqual(rc, 2)
         self.assertEqual(before, sha256_file(self.archive_path))
 
@@ -511,7 +511,7 @@ class FeedFailureTests(unittest.TestCase):
         with contextlib.redirect_stderr(err):
             rc = update_news.run(
                 [], collect_fn=collect,
-                select_fn=lambda c: self.fail("select must not be called"),
+                select_fn=lambda c, **kw: self.fail("select must not be called"),
                 now_fn=lambda: utc("2026-08-11T22:27:41Z"),
                 repo_root=self.tmp)
         after = sha256_file(self.archive_path)
@@ -573,7 +573,7 @@ class SingleWriteFaultInjectionTests(unittest.TestCase):
         cands = mk_candidates(6)
         return update_news.run(
             [], collect_fn=lambda: (cands, mk_feed_stats(6), []),
-            select_fn=lambda c: ([mk_item(0), mk_item(1)], None),
+            select_fn=lambda c, **kw: ([mk_item(0), mk_item(1)], None),
             now_fn=lambda: utc("2026-08-11T22:27:41Z"),
             repo_root=self.tmp)
 
@@ -581,7 +581,7 @@ class SingleWriteFaultInjectionTests(unittest.TestCase):
         cands = mk_candidates(6)
         return update_news.run(
             [], collect_fn=lambda: (cands, mk_feed_stats(6), []),
-            select_fn=lambda c: ([], None),
+            select_fn=lambda c, **kw: ([], None),
             now_fn=lambda: utc("2026-08-11T22:27:41Z"),
             repo_root=self.tmp)
 
@@ -640,6 +640,193 @@ class SingleWriteFaultInjectionTests(unittest.TestCase):
                      "_write_temp_bytes"):
             self.assertFalse(hasattr(update_news, name),
                              f"{name} should have been removed in N4")
+
+
+class ResearchAndFollowsTests(unittest.TestCase):
+    """2026-12-12: 相關研究 (research list index) and 後續 (prior-item index)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="linkstest.")
+        os.makedirs(os.path.join(self.tmp, "assets"))
+        self.archive_path = os.path.join(self.tmp, "assets", "news_archive.json")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def prior(self):
+        days = [mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 2),
+                mk_published_day("2026-08-10", "2026-08-09T22:27:00Z", 1)]
+        return update_news.prior_items(days, "2026-08-12")
+
+    # ---- context builders
+    def test_research_list_paths_and_payload(self):
+        payload = update_news.research_payload()
+        self.assertEqual(len(payload), len(update_news.RESEARCH_LINKS))
+        self.assertEqual(set(payload[0]), {"rid", "title", "topic"})
+        for path, title, topic in update_news.RESEARCH_LINKS:
+            self.assertTrue(path.startswith("/") and path.endswith("/"), path)
+            self.assertNotIn("capex-money-map", path)
+            self.assertTrue(title and topic)
+            # every listed page must exist in the built site
+            built = os.path.join(update_news._repo_root(), "docs",
+                                 path.strip("/"), "index.html")
+            self.assertTrue(os.path.exists(built), built)
+
+    def test_prior_items_newest_first_excludes_same_day_and_empty(self):
+        days = [mk_published_day("2026-08-12", "2026-08-11T22:27:00Z", 3),
+                mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 2),
+                update_news.build_day("2026-08-10", "2026-08-09T22:27:00Z",
+                                      "empty", 9, None, [], [])]
+        rows = update_news.prior_items(days, "2026-08-12")
+        self.assertEqual([r["date"] for r in rows], ["2026-08-11"] * 2)
+        self.assertEqual([r["pid"] for r in rows], [0, 1])
+
+    def test_prior_items_cap(self):
+        days = [mk_published_day(f"2026-08-{d:02d}", f"2026-08-{d-1:02d}T22:27:00Z", 5)
+                for d in range(11, 5, -1)]
+        with mock.patch.object(update_news, "MAX_PRIOR_ITEMS", 7):
+            rows = update_news.prior_items(days, "2026-08-12")
+        self.assertEqual(len(rows), 7)
+
+    # ---- assembly
+    def test_assemble_attaches_research_and_follows(self):
+        prior = self.prior()
+        by_id = {c["id"]: c for c in mk_candidates(3)}
+        item = dict(mk_item(0), research_ids=[2], follows=[1, 0, 1])
+        cats, dropped = update_news.assemble_categories(
+            [item], by_id, {p["pid"]: p for p in prior})
+        row = cats[0]["items"][0]
+        path, title, _ = update_news.RESEARCH_LINKS[2]
+        self.assertEqual(row["research"],
+                         {"title": title, "url": "https://sinclairhuang.org" + path})
+        self.assertEqual([r["url"] for r in row["follows"]],
+                         [prior[1]["url"], prior[0]["url"]])  # dedup, order kept
+        self.assertEqual(set(row["follows"][0]), {"date", "title_zh", "source", "url"})
+        self.assertEqual(dropped, [])
+
+    def test_assemble_bad_link_ids_drop_link_not_item(self):
+        by_id = {c["id"]: c for c in mk_candidates(2)}
+        item = dict(mk_item(0), research_ids=[999, -1, True], follows=[5, "x"])
+        cats, dropped = update_news.assemble_categories([item], by_id, {})
+        row = cats[0]["items"][0]
+        self.assertNotIn("research", row)
+        self.assertNotIn("follows", row)
+        self.assertEqual(len(dropped), 5)
+
+    def test_assemble_follows_capped(self):
+        days = [mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 5)]
+        prior = update_news.prior_items(days, "2026-08-12")
+        by_id = {c["id"]: c for c in mk_candidates(1)}
+        item = dict(mk_item(0), research_ids=[], follows=[0, 1, 2, 3, 4])
+        cats, dropped = update_news.assemble_categories(
+            [item], by_id, {p["pid"]: p for p in prior})
+        self.assertEqual(len(cats[0]["items"][0]["follows"]), update_news.MAX_FOLLOWS)
+        self.assertTrue(any("beyond" in d for d in dropped))
+
+    def test_legacy_items_without_link_fields_still_assemble(self):
+        by_id = {c["id"]: c for c in mk_candidates(1)}
+        cats, dropped = update_news.assemble_categories([mk_item(0)], by_id)
+        self.assertEqual(dropped, [])
+        self.assertNotIn("research", cats[0]["items"][0])
+
+    # ---- validation
+    def day_with(self, **extra):
+        day = mk_published_day("2026-08-12", "2026-08-11T22:27:00Z", 1)
+        day["categories"][0]["items"][0].update(extra)
+        return day
+
+    def good_ref(self, **kw):
+        ref = {"date": "2026-08-11", "title_zh": "前情", "source": "The Verge",
+               "url": "https://www.theverge.com/x"}
+        ref.update(kw)
+        return ref
+
+    def test_valid_links_pass(self):
+        update_news.validate_day(self.day_with(
+            research={"title": "T", "url": "https://sinclairhuang.org/research/semiconductors/"},
+            follows=[self.good_ref()]))
+
+    def test_research_link_rejections(self):
+        bad = [
+            {"title": "T", "url": "https://evil.example/research/"},
+            {"title": "T", "url": "https://lab.sinclairhuang.org/x/"},
+            {"title": "T", "url": "http://sinclairhuang.org/x/"},
+            {"title": "T", "url": "javascript:alert(1)"},
+            {"title": "", "url": "https://sinclairhuang.org/x/"},
+            {"title": "T", "url": "https://sinclairhuang.org/x/", "extra": 1},
+            "https://sinclairhuang.org/x/",
+        ]
+        for r in bad:
+            with self.subTest(r=r), self.assertRaises(update_news.ArchiveError):
+                update_news.validate_day(self.day_with(research=r))
+
+    def test_research_link_survives_list_edit(self):
+        """Removing a page from RESEARCH_LINKS must not break archived days."""
+        day = self.day_with(research={"title": "Gone",
+                                      "url": "https://sinclairhuang.org/blog/removed/"})
+        with mock.patch.object(update_news, "RESEARCH_LINKS", []):
+            update_news.validate_day(day)
+
+    def test_follows_rejections(self):
+        bad = [
+            [],
+            [self.good_ref()] * 4,
+            [self.good_ref(date="2026-08-12")],            # same day
+            [self.good_ref(date="2026-08-13")],            # future
+            [self.good_ref(url="https://evil.example/x")],  # wrong host for source
+            [self.good_ref(url="http://www.theverge.com/x")],
+            [self.good_ref(title_zh="")],
+            [dict(self.good_ref(), extra=1)],
+            [self.good_ref(source="Gone Feed", url="javascript:alert(1)")],
+        ]
+        for refs in bad:
+            with self.subTest(refs=refs), self.assertRaises(update_news.ArchiveError):
+                update_news.validate_day(self.day_with(follows=refs))
+
+    def test_follows_with_unknown_source_tolerated_if_https(self):
+        update_news.validate_day(self.day_with(follows=[
+            self.good_ref(source="Gone Feed", url="https://gone.example/a")]))
+
+    # ---- end to end
+    def test_run_passes_context_and_writes_links(self):
+        update_news.write_archive_atomic(self.archive_path, {
+            "schema_version": 1,
+            "days": [mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 2)]})
+        seen = {}
+
+        def select(c, research=None, prior=None):
+            seen["research"], seen["prior"] = research, prior
+            return [dict(mk_item(0), research_ids=[0], follows=[1]),
+                    dict(mk_item(1), research_ids=[], follows=[])], None
+
+        cands = mk_candidates(6)
+        rc = update_news.run([], collect_fn=lambda: (cands, mk_feed_stats(6), []),
+                             select_fn=select, now_fn=lambda: utc("2026-08-11T22:27:41Z"),
+                             repo_root=self.tmp)
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(seen["research"]), len(update_news.RESEARCH_LINKS))
+        self.assertEqual([p["date"] for p in seen["prior"]], ["2026-08-11"] * 2)
+        items = jload(self.archive_path)["days"][0]["categories"][0]["items"]
+        self.assertEqual(items[0]["research"]["url"],
+                         "https://sinclairhuang.org" + update_news.RESEARCH_LINKS[0][0])
+        self.assertEqual(items[0]["follows"][0]["url"],
+                         "https://www.theverge.com/2026-08-11-1")
+        self.assertNotIn("research", items[1])
+        self.assertNotIn("follows", items[1])
+
+    def test_follows_survive_window_trim(self):
+        """A day whose follows point at a day trimmed out of the window
+        must still validate (references are self-contained copies)."""
+        days = [mk_published_day(f"2026-08-{d:02d}", f"2026-08-{d-1:02d}T22:27:00Z", 1)
+                for d in range(18, 11, -1)]
+        days[-1]["categories"][0]["items"][0]["follows"] = [
+            self.good_ref(date="2026-08-05", url="https://www.theverge.com/old")]
+        update_news.validate_archive({"schema_version": 1, "days": days})
+
+    def test_schema_requires_link_fields(self):
+        props = update_news.OUTPUT_SCHEMA["properties"]["items"]["items"]
+        self.assertIn("research_ids", props["required"])
+        self.assertIn("follows", props["required"])
 
 
 class SeedTests(unittest.TestCase):

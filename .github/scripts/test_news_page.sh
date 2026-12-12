@@ -384,6 +384,42 @@ else
 fi
 verdict "$F0" "T12"
 
+# ---------------------------------------------------------------- T13 links
+# 2026-12-12: 相關研究 (same-site https only) and 後續 threads (in-page anchor
+# when the referenced item is shown, else the original https URL), plus the
+# reverse 後續發展 line on the earlier card. Hostile values stay inert.
+say ""; say "=== T13 相關研究 + 後續 threads ==="
+F0=$FAIL
+REF_B="{'date':'2026-08-11','title_zh':'標題-b','source':'The Verge','url':'https://www.theverge.com/b'}"
+REF_OLD="{'date':'2026-08-01','title_zh':'標題-old','source':'The Verge','url':'https://www.theverge.com/old'}"
+fixture "[pub('2026-08-12','2026-08-11T22:27:39Z',[
+            item('a', research={'title':'研究-A','url':'https://sinclairhuang.org/research/semiconductors/'},
+                      follows=[$REF_B, $REF_OLD]),
+            item('x1', research={'title':'研究-EVIL','url':'https://evil.example/r/'}),
+            item('x2', research={'title':'研究-JS','url':'javascript:alert(1)'}),
+            item('x3', research={'title':'研究-SUB','url':'https://lab.sinclairhuang.org/r/'}),
+            item('x4', research='https://sinclairhuang.org/r/', follows='nope'),
+            item('x5', follows=[{'date':'2026-08-10','title_zh':'<img src=y onerror=alert(2)>','source':'Z','url':'javascript:alert(3)'}])]),
+          pub('2026-08-11','2026-08-10T22:22:48Z',[item('b')])]"
+dump "$ROOT/t13.html"
+not_contains "$ROOT/t13.html" "$ERROR_TEXT" "links never break rendering"
+contains "$ROOT/t13.html" 'href="https://sinclairhuang.org/research/semiconductors/"' "same-site research link rendered"
+contains "$ROOT/t13.html" '研究-A' "research title rendered"
+count_is "$ROOT/t13.html" 'class="nw-res"' 1 "only the valid research link renders"
+not_contains "$ROOT/t13.html" 'evil.example' "off-site research url dropped"
+not_contains "$ROOT/t13.html" 'href="https://lab.sinclairhuang.org/r/"' "subdomain research url dropped"
+not_contains "$ROOT/t13.html" 'javascript:' "no javascript: hrefs anywhere"
+not_contains "$ROOT/t13.html" '<img src=y' "hostile follow title not parsed as HTML"
+count_is "$ROOT/t13.html" 'class="nw-follow"' 2 "後續 tag on items with object follows (a, x5)"
+contains "$ROOT/t13.html" 'id="nw-2026-08-11-0"' "earlier card carries an anchor id"
+contains "$ROOT/t13.html" 'href="#nw-2026-08-11-0"' "follow to a shown item is an in-page anchor"
+contains "$ROOT/t13.html" 'href="https://www.theverge.com/old"' "follow outside the window links the original"
+contains "$ROOT/t13.html" '後續發展' "reverse thread line on the earlier card"
+contains "$ROOT/t13.html" 'href="#nw-2026-08-12-0"' "reverse line points back to the later card"
+shot "shot-desktop-links.png" "1440,1600"
+shot "shot-mobile-links.png" "390,844"
+verdict "$F0" "T13"
+
 # ---------------------------------------------------------------- summary
 say ""
 say "================================================================"

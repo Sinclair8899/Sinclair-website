@@ -112,6 +112,76 @@ CATEGORIES = [
 CATEGORY_KEYS = {key for key, _ in CATEGORIES}
 CATEGORY_NAMES = dict(CATEGORIES)
 
+# "相關研究" links (2026-12-12). A hand-curated list of the site's own live
+# research pages. The model may only return an index into this list -- never
+# a URL -- and the published link is built from SITE_ORIGIN + path here.
+# Each path was checked to exist in docs/ on 2026-12-12. Archived items are
+# validated structurally (same-site https), not against this list, so removing
+# an entry later never invalidates days already in the 7-day archive.
+SITE_ORIGIN = "https://sinclairhuang.org"
+SITE_HOST = "sinclairhuang.org"
+RESEARCH_LINKS = [
+    ("/research/ai-infrastructure/", "AI Infrastructure 研究總覽",
+     "AI 基礎設施:算力供應鏈、部署限制、資本支出何時變成利潤"),
+    ("/research/semiconductors/", "Semiconductors 研究總覽",
+     "半導體競爭優勢:HBM、CoWoS、先進封裝、良率與客戶驗證"),
+    ("/blog/cowos-hbm-abf-explainer/",
+     "What Are CoWoS, HBM, and ABF — And Why Do They Matter So Much in the AI Era?",
+     "CoWoS / HBM / ABF 是什麼(入門解說)"),
+    ("/blog/bottleneck-nobody-is-pricing-in/",
+     "The Bottleneck Nobody Is Pricing In: Where AI Compute Really Breaks",
+     "CoWoS、HBM、ABF 載板產能瓶頸"),
+    ("/blog/2026-04-01-article-2-the-real-ai-supply-chain-a-power-map-beyond-the-gp/",
+     "The Real AI Supply Chain: A Power Map Beyond the GPU",
+     "AI 算力供應鏈的定價權地圖:TSMC、SK Hynix、Ajinomoto 等"),
+    ("/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/",
+     "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
+     "TSMC、SK Hynix、Micron 的財報護城河:預付款、HBM 毛利、資本密集度"),
+    ("/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/",
+     "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+     "AI 供應鏈護城河的四種威脅:演算法壓縮、需求反轉、地緣政治集中、新材料"),
+    ("/blog/2026-05-07-copper-is-running-out-of-room-but-light-has-a-manufacturing/",
+     "Copper Is Running Out of Room. But Light Has a Manufacturing Problem.",
+     "共同封裝光學(CPO)、矽光子、銅互連極限"),
+    ("/blog/2026-07-21-everyone-is-counting-tokens-watch-the-bandwidth-that-gets-pa/",
+     "Everyone Is Counting Tokens. Watch the Bandwidth That Gets Paid",
+     "記憶體與互連頻寬、推論成本下降後誰仍有毛利"),
+    ("/blog/2026-05-23-ai-infrastructure-is-not-one-trade/",
+     "AI Infrastructure Is Not One Trade",
+     "AI 基礎設施的不同曝險:產品、製程控制、基礎設施"),
+    ("/blog/2026-06-06-ai-needs-a-place-to-land/",
+     "AI Needs a Place to Land",
+     "台灣供應鏈從零組件到系統部署(COMPUTEX 觀察)、資料中心落地"),
+    ("/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/",
+     "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
+     "電力、散熱、實體瓶頸"),
+    ("/insights/research-brief-mid-2026-semiconductor-correction/",
+     "Research Brief: The Mid-2026 Semiconductor Correction",
+     "2026 年中半導體股修正:總經金融重新定價 vs AI 需求"),
+    ("/insights/infrastructure-led-indicators/",
+     "Infrastructure-Led Leading Indicators in Technology Investment Cycles",
+     "半導體投資週期的基礎設施領先指標"),
+    ("/blog/ai-drug-discovery-speed/",
+     "AI Drug Discovery Is Not Just About Speed",
+     "AI 藥物發現"),
+    ("/blog/2026-03-29-from-structure-to-behaviour-why-protein-ai-is-entering-the-d/",
+     "From Structure to Behaviour: Why Protein AI Is Entering the Dynamics Era",
+     "蛋白質 AI、AlphaFold 之後的蛋白質動態"),
+    ("/blog/2026-10-01-how-ai-gains-experience-zh/",
+     "AI 的經驗如何在真實世界養成",
+     "物理 AI、機器人如何在真實環境中學習"),
+    ("/blog/2026-07-11-ai-leaves-the-screen-zh/",
+     "AI 離開螢幕之後:人類會先需要一個工人、照護者,還是一個陪伴者?",
+     "人形機器人、照護與陪伴機器人"),
+]
+
+# "後續" links (2026-12-12): an item may point back to up to MAX_FOLLOWS
+# earlier items (from the archive's previous days) that cover the SAME event.
+# The model returns indices into the prior-items list it was shown; the
+# stored reference copies date/title_zh/source/url from the archive itself.
+MAX_FOLLOWS = 3
+MAX_PRIOR_ITEMS = 150
+
 SYSTEM_PROMPT = """\
 你是 sinclairhuang.org 的研究新聞編輯。這個網站的作者發表 AI 基礎設施、半導體與 HBM、\
 機器人與自主系統、生技×AI 領域的研究論文,網站上另有一份每日市場簡報。
@@ -126,7 +196,13 @@ SYSTEM_PROMPT = """\
 3. 同一事件多個來源報導時只選一則(選資訊最完整的)。
 4. relevance 欄位用一句話說明它與哪個研究主題相關,只做「對應」不做「判讀」,\
 例如「HBM 供給——記憶體約束主題」。
-5. title_zh 是翻譯,不是改寫;專有名詞(公司名、產品名、技術名)保留原文。"""
+5. title_zh 是翻譯,不是改寫;專有名詞(公司名、產品名、技術名)保留原文。
+6. research_ids:從「本站研究清單」中,挑出這則新聞的主題剛好是該篇研究所討論的對象者,\
+填其 rid(最多 1 個)。只有主題直接對應時才填,例如新聞談 HBM 產能而研究正是在談 HBM 瓶頸;\
+只是同屬廣義 AI 或科技領域的不算。不確定就給空陣列。
+7. follows:對照「前幾日已發布的條目」,只有當這則新聞是同一件具體事件的新進展時\
+(例如同一項出口管制規定、同一家公司同一座廠的產能消息、同一筆交易或訴訟),填入那些條目的 pid\
+(最多 3 個)。只是主題相近、同產業或同公司的不同事件,一律不算。不確定就給空陣列。"""
 
 OUTPUT_SCHEMA = {
     "type": "object",
@@ -144,8 +220,11 @@ OUTPUT_SCHEMA = {
                     "title_zh": {"type": "string"},
                     "summary_zh": {"type": "string"},
                     "relevance": {"type": "string"},
+                    "research_ids": {"type": "array", "items": {"type": "integer"}},
+                    "follows": {"type": "array", "items": {"type": "integer"}},
                 },
-                "required": ["id", "category", "title_zh", "summary_zh", "relevance"],
+                "required": ["id", "category", "title_zh", "summary_zh", "relevance",
+                             "research_ids", "follows"],
                 "additionalProperties": False,
             },
         }
@@ -308,14 +387,53 @@ def collect_candidates(now_epoch: float | None = None, parse_fn=None):
 # Model call (unchanged from pre-N1 behavior)
 # --------------------------------------------------------------------------
 
-def select_and_summarize(candidates):
-    """One synchronous API call: select, categorize, translate, summarize."""
+def research_payload():
+    """The research list as shown to the model: rid + title + topic only."""
+    return [{"rid": i, "title": title, "topic": topic}
+            for i, (_path, title, topic) in enumerate(RESEARCH_LINKS)]
+
+
+def prior_items(days, digest_date):
+    """Flatten published items from days strictly before digest_date.
+
+    Returns a newest-first list capped at MAX_PRIOR_ITEMS, each row carrying
+    a `pid` (its index) plus the archived date/category/title_zh/source/url.
+    A same-day rerun therefore never sees its own earlier output.
+    """
+    rows = []
+    for day in sorted(days, key=lambda d: d["date"], reverse=True):
+        if day["date"] >= digest_date or day.get("status") != "published":
+            continue
+        for cat in day.get("categories", []):
+            for it in cat.get("items", []):
+                rows.append({
+                    "pid": len(rows),
+                    "date": day["date"],
+                    "category": cat.get("name"),
+                    "title_zh": it["title_zh"],
+                    "source": it["source"],
+                    "url": it["url"],
+                })
+                if len(rows) >= MAX_PRIOR_ITEMS:
+                    return rows
+    return rows
+
+
+def select_and_summarize(candidates, research=None, prior=None):
+    """One synchronous API call: select, categorize, translate, summarize,
+    and match each pick to the research list and to earlier archive items."""
     import anthropic
 
     client = anthropic.Anthropic()
+    prior_view = [{k: p[k] for k in ("pid", "date", "category", "title_zh", "source")}
+                  for p in (prior or [])]
     user_content = (
         "以下是過去 24 小時的候選新聞(JSON)。依系統指示挑選、分類、翻譯、摘要。\n\n"
         + json.dumps(candidates, ensure_ascii=False)
+        + "\n\n本站研究清單(research_ids 只能填這裡的 rid):\n"
+        + json.dumps(research or [], ensure_ascii=False)
+        + "\n\n前幾日已發布的條目(follows 只能填這裡的 pid;清單為空則一律給空陣列):\n"
+        + json.dumps(prior_view, ensure_ascii=False)
     )
     with client.messages.stream(
         model=MODEL,
@@ -336,12 +454,43 @@ def select_and_summarize(candidates):
 # Assembly (first-valid-wins, logged drops)
 # --------------------------------------------------------------------------
 
-def assemble_categories(items, by_id):
+def _research_link(item, iid, dropped):
+    """First valid research rid -> {"title", "url"}; bad rids are logged."""
+    for rid in item.get("research_ids") or []:
+        if isinstance(rid, int) and not isinstance(rid, bool) \
+                and 0 <= rid < len(RESEARCH_LINKS):
+            path, title, _topic = RESEARCH_LINKS[rid]
+            return {"title": title, "url": SITE_ORIGIN + path}
+        dropped.append(f"id {iid!r}: invalid research id {rid!r} ignored")
+    return None
+
+
+def _follow_refs(item, iid, prior_by_pid, dropped):
+    """Valid, de-duplicated prior pids -> archived references (<= MAX_FOLLOWS)."""
+    refs, seen = [], set()
+    for pid in item.get("follows") or []:
+        p = prior_by_pid.get(pid) if isinstance(pid, int) and not isinstance(pid, bool) else None
+        if p is None:
+            dropped.append(f"id {iid!r}: invalid follows id {pid!r} ignored")
+            continue
+        if p["url"] in seen:
+            continue
+        if len(refs) >= MAX_FOLLOWS:
+            dropped.append(f"id {iid!r}: follows beyond {MAX_FOLLOWS} ignored")
+            break
+        seen.add(p["url"])
+        refs.append({k: p[k] for k in ("date", "title_zh", "source", "url")})
+    return refs
+
+
+def assemble_categories(items, by_id, prior_by_pid=None):
     """Map model selections to archive category rows.
 
     Invalid ids, duplicate ids and unknown categories are dropped
-    first-valid-wins with a log line each. Returns (categories, dropped).
+    first-valid-wins with a log line each. Invalid research/follows ids only
+    drop that link, never the item. Returns (categories, dropped).
     """
+    prior_by_pid = prior_by_pid or {}
     rows_by_cat = {key: [] for key, _ in CATEGORIES}
     dropped = []
     seen_ids: set = set()
@@ -362,7 +511,7 @@ def assemble_categories(items, by_id):
             dropped.append(f"id {iid!r}: category {cat} full, dropped")
             continue
         seen_ids.add(iid)
-        rows_by_cat[cat].append({
+        row = {
             "title_zh": item["title_zh"],
             "summary_zh": item["summary_zh"],
             "relevance": item["relevance"],
@@ -370,7 +519,14 @@ def assemble_categories(items, by_id):
             "source": src["source"],
             "url": src["url"],
             "published": src["published"],
-        })
+        }
+        research = _research_link(item, iid, dropped)
+        if research:
+            row["research"] = research
+        follows = _follow_refs(item, iid, prior_by_pid, dropped)
+        if follows:
+            row["follows"] = follows
+        rows_by_cat[cat].append(row)
     categories = [
         {"key": key, "name": name, "items": rows_by_cat[key]}
         for key, name in CATEGORIES
@@ -393,6 +549,52 @@ def _parse_date(s: str) -> date_cls:
         return date_cls.fromisoformat(s)
     except ValueError as exc:
         raise ArchiveError(f"bad date {s!r}: {exc}") from None
+
+
+def _validate_research(date: str, r) -> None:
+    """Optional item.research: exactly {title, url}, url same-site https.
+
+    Checked structurally rather than against RESEARCH_LINKS so that editing
+    the list never invalidates days already in the archive.
+    """
+    if not isinstance(r, dict) or set(r) != {"title", "url"}:
+        raise ArchiveError(f"day {date}: bad research link {r!r}")
+    if not isinstance(r["title"], str) or not r["title"]:
+        raise ArchiveError(f"day {date}: research link without title")
+    ok, reason = candidate_url_ok(r["url"], SITE_HOST) if isinstance(r["url"], str) \
+        else (False, "url not a string")
+    if not ok or urllib.parse.urlsplit(r["url"]).hostname != SITE_HOST:
+        raise ArchiveError(f"day {date}: research url rejected ({reason or 'not site host'})")
+
+
+def _validate_follows(date: str, refs) -> None:
+    """Optional item.follows: 1..MAX_FOLLOWS earlier-dated references.
+
+    Each url must be absolute https; when the source is still known
+    (approved or retired) its domain is checked too. An unknown source is
+    tolerated here because a referenced item can outlive its feed's
+    RETIRED_DOMAINS entry, and failing the whole archive for it would
+    repeat the 2026-12-11 incident.
+    """
+    if not isinstance(refs, list) or not (1 <= len(refs) <= MAX_FOLLOWS):
+        raise ArchiveError(f"day {date}: follows must have 1..{MAX_FOLLOWS} refs")
+    day_d = _parse_date(date)
+    for ref in refs:
+        if not isinstance(ref, dict) or set(ref) != {"date", "title_zh", "source", "url"}:
+            raise ArchiveError(f"day {date}: bad follows ref {ref!r}")
+        if _parse_date(ref["date"]) >= day_d:
+            raise ArchiveError(f"day {date}: follows ref not earlier ({ref['date']})")
+        for field in ("title_zh", "source", "url"):
+            if not isinstance(ref[field], str) or not ref[field]:
+                raise ArchiveError(f"day {date}: follows ref missing {field!r}")
+        approved = APPROVED_DOMAINS.get(ref["source"]) or RETIRED_DOMAINS.get(ref["source"])
+        if approved:
+            ok, reason = candidate_url_ok(ref["url"], approved)
+        else:
+            host = urllib.parse.urlsplit(ref["url"]).hostname or ""
+            ok, reason = candidate_url_ok(ref["url"], host) if host else (False, "no host")
+        if not ok:
+            raise ArchiveError(f"day {date}: follows url rejected ({reason})")
 
 
 def validate_day(day) -> None:
@@ -465,6 +667,10 @@ def validate_day(day) -> None:
             pub = it.get("published")
             if pub is not None and not isinstance(pub, str):
                 raise ArchiveError(f"day {day['date']}: bad published {pub!r}")
+            if "research" in it:
+                _validate_research(day["date"], it["research"])
+            if "follows" in it:
+                _validate_follows(day["date"], it["follows"])
         total += len(items)
     if total < 1:
         raise ArchiveError(f"day {day['date']}: published day with zero items")
@@ -639,8 +845,10 @@ def run(argv=None, *, collect_fn=None, select_fn=None, now_fn=None,
               file=sys.stderr)
         return 1
 
+    prior = prior_items(archive["days"], digest_date)
+    print(f"context: {len(RESEARCH_LINKS)} research links, {len(prior)} prior items")
     select = select_fn or select_and_summarize
-    items, usage = select(candidates)
+    items, usage = select(candidates, research=research_payload(), prior=prior)
 
     if not items:
         # Legitimate model-judged empty day: feeds, API and schema all
@@ -659,10 +867,14 @@ def run(argv=None, *, collect_fn=None, select_fn=None, now_fn=None,
         return 0
 
     by_id = {c["id"]: c for c in candidates}
-    categories, dropped = assemble_categories(items, by_id)
+    categories, dropped = assemble_categories(
+        items, by_id, {p["pid"]: p for p in prior})
     for msg in dropped:
         print(f"  drop: {msg}")
     total = sum(len(c["items"]) for c in categories)
+    n_res = sum(1 for c in categories for it in c["items"] if "research" in it)
+    n_fol = sum(1 for c in categories for it in c["items"] if "follows" in it)
+    print(f"links: {n_res} items with 相關研究, {n_fol} items marked 後續")
     if total == 0:
         print("ERROR: non-empty selection produced zero valid rows "
               "(all ids invalid/duplicate); archive untouched", file=sys.stderr)

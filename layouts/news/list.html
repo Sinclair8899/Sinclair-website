@@ -30,6 +30,18 @@
   .nw-rel{color:var(--secondary);font-size:.84rem;margin:.25rem 0 0}
   .nw-orig{color:var(--secondary);font-size:.78rem;margin:.15rem 0 0;font-style:italic;
     word-break:break-word}
+  .nw-card{scroll-margin-top:5rem}
+  .nw-card:target{background:var(--code-bg);box-shadow:0 0 0 .6rem var(--code-bg);border-radius:2px}
+  .nw-follow{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.06em;
+    color:var(--primary);border:1px solid var(--primary);border-radius:3px;padding:0 .35rem;
+    margin-right:.45rem;vertical-align:.12em;line-height:1.5}
+  .nw-res{font-size:.84rem;margin:.45rem 0 0;padding-left:.6rem;border-left:2px solid var(--primary);
+    word-break:break-word}
+  .nw-res .lbl,.nw-thread .lbl{color:var(--secondary);margin-right:.3rem}
+  .nw-res a{color:var(--primary)}
+  .nw-thread{font-size:.8rem;margin:.3rem 0 0;color:var(--secondary);word-break:break-word}
+  .nw-thread a{color:var(--secondary)}
+  .nw-thread .d{font-variant-numeric:tabular-nums;margin-right:.3rem}
   .nw-empty{color:var(--secondary);font-style:italic;margin:.6rem 0 0}
   .nw-state{color:var(--secondary);margin:1.2rem 0}
   .nw-foot{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--border);
@@ -71,6 +83,8 @@
     <p class="nw-foot">
       本頁每日由自動管線生成:標題與連結屬原出版者所有,中文標題為翻譯,摘要為 AI 依來源標題與摘要生成的事實性概述,
       不轉載內文、不加入未見於來源的推論。「相關領域」僅標注與本站研究主題的對應,不構成投資建議。
+      「相關研究」連到本站既有的研究文章;「後續」表示該則與前幾日的報導屬於同一事件的新進展。
+      兩者皆由模型對照本站研究清單與近七日紀錄判斷,可能有遺漏或誤配。
       選題由模型依研究相關性判斷,可能有遺漏;完整報導請點連結閱讀原文。
       頁面顯示最近七個台北日曆日的紀錄;標示為無新聞的日子代表管線正常執行但未選出符合條件的條目。
     </p>
@@ -126,9 +140,62 @@
     return null;
   }
 
+  /* 相關研究 links must stay on this site: https + exact host only. */
+  var SITE_HOST = "sinclairhuang.org";
+  function safeSiteHref(u) {
+    var p;
+    if (typeof u !== "string") { return null; }
+    try { p = new URL(u); } catch (e) { return null; }
+    if (p.protocol === "https:" && p.hostname === SITE_HOST) { return p.href; }
+    return null;
+  }
+
+  /* Thread state for 後續 links, rebuilt by render() for each archive:
+     ANCHOR[url] -> card id of an item shown on this page; LATER[url] -> the
+     later items that declared a follow-up of it. Null-prototype maps, so
+     archive-supplied keys can never hit Object.prototype. */
+  var ANCHOR = Object.create(null);
+  var LATER = Object.create(null);
+  var CARD_ID = new Map();
+
+  function mmdd(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d.slice(5) : ""; }
+
+  /* One thread line: "MM-DD 標題", linking to the card on this page when the
+     referenced item is still in the 7-day window, else to the original URL. */
+  function threadLink(date, title, url, anchorId) {
+    var wrap = document.createElement("span");
+    wrap.appendChild(el("span", "d", mmdd(date)));
+    var href = anchorId ? "#" + anchorId : safeHref(url);
+    if (href) {
+      var a = el("a", null, title);
+      a.href = href;
+      if (!anchorId) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      wrap.appendChild(a);
+    } else {
+      wrap.appendChild(el("span", null, title));
+    }
+    return wrap;
+  }
+
+  function threadBlock(label, rows) {
+    var p = el("p", "nw-thread");
+    p.appendChild(el("span", "lbl", label));
+    rows.forEach(function (r, i) {
+      if (i) { p.appendChild(document.createTextNode("；")); }
+      p.appendChild(threadLink(r.date, r.title, r.url, r.anchor));
+    });
+    return p;
+  }
+
   function renderItem(it) {
     var card = el("div", "nw-card");
+    var cid = CARD_ID.get(it);
+    if (cid) { card.id = cid; }
     var title = el("div", "nw-title");
+    var follows = Array.isArray(it.follows) ? it.follows.filter(function (f) {
+      return isObj(f) && nes(f.title_zh) && typeof f.url === "string";
+    }) : [];
+    if (follows.length) { title.appendChild(el("span", "nw-follow", "後續")); }
     var href = safeHref(it.url);
     if (href) {
       var a = el("a", null, it.title_zh);
@@ -145,8 +212,54 @@
     card.appendChild(el("p", "nw-src", src));
     card.appendChild(el("p", "nw-sum", it.summary_zh));
     if (it.relevance) { card.appendChild(el("p", "nw-rel", "相關領域:" + it.relevance)); }
+    var res = isObj(it.research) && nes(it.research.title) ? safeSiteHref(it.research.url) : null;
+    if (res) {
+      var rp = el("p", "nw-res");
+      rp.appendChild(el("span", "lbl", "相關研究"));
+      var ra = el("a", null, it.research.title);
+      ra.href = res;
+      rp.appendChild(ra);
+      card.appendChild(rp);
+    }
+    if (follows.length) {
+      card.appendChild(threadBlock("前情", follows.map(function (f) {
+        return { date: f.date, title: f.title_zh, url: f.url, anchor: ANCHOR[f.url] };
+      })));
+    }
+    var later = typeof it.url === "string" ? LATER[it.url] : null;
+    if (later && later.length) { card.appendChild(threadBlock("後續發展", later)); }
     card.appendChild(el("p", "nw-orig", it.title));
     return card;
+  }
+
+  /* Index the shown days before any card is built: card ids, url -> card,
+     and the reverse 後續發展 lists (newest first). */
+  function indexThreads(days) {
+    ANCHOR = Object.create(null);
+    LATER = Object.create(null);
+    CARD_ID = new Map();
+    days.forEach(function (day) {
+      var n = 0;
+      (day.categories || []).forEach(function (cat) {
+        (cat.items || []).forEach(function (it) {
+          var id = "nw-" + day.date + "-" + (n++);
+          CARD_ID.set(it, id);
+          if (typeof it.url === "string" && !(it.url in ANCHOR)) { ANCHOR[it.url] = id; }
+        });
+      });
+    });
+    days.forEach(function (day) {
+      (day.categories || []).forEach(function (cat) {
+        (cat.items || []).forEach(function (it) {
+          if (!Array.isArray(it.follows)) { return; }
+          it.follows.forEach(function (f) {
+            if (!isObj(f) || typeof f.url !== "string" || !(f.url in ANCHOR)) { return; }
+            (LATER[f.url] = LATER[f.url] || []).push(
+              { date: day.date, title: it.title_zh, url: it.url, anchor: CARD_ID.get(it) });
+          });
+        });
+      });
+    });
   }
 
   function renderDay(day) {
@@ -250,6 +363,7 @@
     var days = archive.days.slice().sort(function (a, b) {
       return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
     }).slice(0, 7);
+    indexThreads(days);
     var frag = document.createDocumentFragment();
     if (days.length === 0) {
       frag.appendChild(el("p", "nw-state",
