@@ -68,8 +68,8 @@ def mk_feed_stats(kept: int):
 
 
 def mk_item(i: int, category: str = "ai_infra"):
-    return {"id": i, "category": category, "title_zh": f"標題{i}",
-            "summary_zh": f"摘要{i}", "relevance": "對應"}
+    return {"id": i, "source_title": f"Title {i}", "category": category,
+            "title_zh": f"標題{i}", "summary_zh": f"摘要{i}", "relevance": "對應"}
 
 
 def mk_published_day(date: str, gen: str, n_items: int = 1,
@@ -547,7 +547,8 @@ class FeedFailureTests(unittest.TestCase):
         with contextlib.redirect_stderr(err):
             rc = update_news.run(
                 [], collect_fn=collect,
-                select_fn=lambda c, **kw: ([mk_item(0)], None),
+                select_fn=lambda c, **kw: (
+                    [dict(mk_item(0), source_title=c[0]["title"])], None),
                 now_fn=lambda: utc("2026-08-11T22:27:41Z"), repo_root=self.tmp)
         return rc, err.getvalue()
 
@@ -1011,6 +1012,95 @@ class SeedTests(unittest.TestCase):
         with self.assertRaises(seed_news_archive.SeedError) as ctx:
             seed_news_archive.seed(self.repo, "2026-08-12", out)
         self.assertIn("missing field 'model'", str(ctx.exception))
+
+
+class IdAlignmentTests(unittest.TestCase):
+    """2026-12-12 incident: the model numbered its picks 0..n-1 instead of
+    echoing candidate ids, so correct summaries were paired with the wrong
+    title/url/source. Ids are now prefixed (c/r/p) and every pick must echo
+    its candidate's original title."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="aligntest.")
+        os.makedirs(os.path.join(self.tmp, "assets"))
+        self.archive_path = os.path.join(self.tmp, "assets", "news_archive.json")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_decode_prefixed_ids(self):
+        it = update_news.decode_model_item(
+            {"id": "c12", "research_ids": ["r3", "c1", "3"], "follows": ["p40", "r2"]})
+        self.assertEqual(it["id"], 12)
+        self.assertEqual(it["research_ids"], [3, "c1", "3"])
+        self.assertEqual(it["follows"], [40, "r2"])
+        for bad in ("12", "p12", "c", "c1x", 12, None):
+            self.assertEqual(update_news.decode_model_item({"id": bad})["id"], bad)
+
+    def test_wrong_prefix_research_and_follows_are_dropped_links_only(self):
+        cands = mk_candidates(2)
+        item = update_news.decode_model_item(
+            dict(mk_item(0), id="c0", research_ids=["p0"], follows=["r0"]))
+        cats, dropped = update_news.assemble_categories(
+            [item], {c["id"]: c for c in cands}, {0: {"date": "2026-08-11",
+            "title_zh": "x", "source": "The Verge", "url": "https://www.theverge.com/x"}})
+        row = cats[0]["items"][0]
+        self.assertNotIn("research", row)
+        self.assertNotIn("follows", row)
+        self.assertEqual(row["url"], "https://www.theverge.com/story-0")
+
+    def test_title_mismatch_dropped(self):
+        cands = mk_candidates(3)
+        items = [dict(mk_item(0), source_title="Title 2"),       # misaligned
+                 dict(mk_item(1), source_title="  title 1 "),    # loose match
+                 dict(mk_item(2), source_title="")]              # missing
+        cats, dropped = update_news.assemble_categories(items, {c["id"]: c for c in cands})
+        rows = [r for c in cats for r in c["items"]]
+        self.assertEqual([r["title"] for r in rows], ["Title 1"])
+        self.assertEqual(sum(m.startswith(update_news.TITLE_MISMATCH) for m in dropped), 2)
+
+    def test_curly_quotes_match(self):
+        k = update_news._title_key
+        self.assertEqual(k("Google\u2019s SynthID \u201cDetector\u201d"),
+                         k("Google's SynthID \"Detector\""))
+
+    def test_systematic_misalignment_fails_closed(self):
+        update_news.write_archive_atomic(self.archive_path, {
+            "schema_version": 1,
+            "days": [mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 1)]})
+        before = sha256_file(self.archive_path)
+        cands = mk_candidates(8)
+        # 2026-12-12 shape: summaries describe candidates 4..7, ids say 0..3.
+        picks = [dict(mk_item(i), source_title=f"Title {i + 4}") for i in range(4)]
+        rc = update_news.run([], collect_fn=lambda: (cands, mk_feed_stats(8), []),
+                             select_fn=lambda c, **kw: (picks, None),
+                             now_fn=lambda: utc("2026-08-12T22:27:41Z"),
+                             repo_root=self.tmp)
+        self.assertEqual(rc, 1)
+        self.assertEqual(sha256_file(self.archive_path), before)
+
+    def test_single_mismatch_publishes_the_rest(self):
+        update_news.write_archive_atomic(self.archive_path, {
+            "schema_version": 1,
+            "days": [mk_published_day("2026-08-11", "2026-08-10T22:27:00Z", 1)]})
+        cands = mk_candidates(8)
+        picks = [mk_item(i) for i in range(5)] + [dict(mk_item(5), source_title="Title 7")]
+        rc = update_news.run([], collect_fn=lambda: (cands, mk_feed_stats(8), []),
+                             select_fn=lambda c, **kw: (picks, None),
+                             now_fn=lambda: utc("2026-08-12T22:27:41Z"),
+                             repo_root=self.tmp)
+        self.assertEqual(rc, 0)
+        rows = [r for c in jload(self.archive_path)["days"][0]["categories"]
+                for r in c["items"]]
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(all(r["title"] == f"Title {i}" for i, r in enumerate(rows)))
+
+    def test_schema_uses_prefixed_string_ids_and_title_echo(self):
+        props = update_news.OUTPUT_SCHEMA["properties"]["items"]["items"]
+        self.assertEqual(props["properties"]["id"]["type"], "string")
+        self.assertIn("source_title", props["required"])
+        self.assertEqual(props["properties"]["follows"]["items"]["type"], "string")
+        self.assertIn("c 開頭", update_news.SYSTEM_PROMPT)
 
 
 if __name__ == "__main__":

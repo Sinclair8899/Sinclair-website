@@ -48,6 +48,7 @@ import re
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.parse
 from datetime import date as date_cls
 from datetime import datetime, timedelta, timezone
@@ -203,6 +204,7 @@ RESEARCH_LINKS = [
 # stored reference copies date/title_zh/source/url from the archive itself.
 MAX_FOLLOWS = 3
 MAX_PRIOR_ITEMS = 150
+TITLE_MISMATCH = "title mismatch:"
 
 SYSTEM_PROMPT = """\
 你是 sinclairhuang.org 的研究新聞編輯。這個網站的作者發表 AI 基礎設施、半導體與 HBM、\
@@ -226,7 +228,10 @@ SYSTEM_PROMPT = """\
 (例如同一項出口管制規定、同一家公司同一座廠的產能消息、同一筆交易或訴訟),填入那些條目的 pid\
 (最多 3 個)。只是主題相近、同產業或同公司的不同事件,一律不算。不確定就給空陣列。
 8. 來源為 Federal Register (BIS) 的是美國商務部的正式公告;與出口管制、實體清單、晶片或 AI \
-相關者歸入「宏觀與政策」,純行政或與研究領域無關者略過。"""
+相關者歸入「宏觀與政策」,純行政或與研究領域無關者略過。
+9. 三種編號各有字首,不可混用:id 只能填候選新聞的 id(c 開頭,例如 "c12"),\
+research_ids 只能填 r 開頭的 rid,follows 只能填 p 開頭的 pid。\
+source_title 必須原樣抄錄你所選那則候選新聞的 title 欄位(原文,不翻譯),用來核對 id 沒有填錯。"""
 
 OUTPUT_SCHEMA = {
     "type": "object",
@@ -236,7 +241,8 @@ OUTPUT_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "id": {"type": "integer"},
+                    "id": {"type": "string"},
+                    "source_title": {"type": "string"},
                     "category": {
                         "type": "string",
                         "enum": [key for key, _ in CATEGORIES],
@@ -244,10 +250,10 @@ OUTPUT_SCHEMA = {
                     "title_zh": {"type": "string"},
                     "summary_zh": {"type": "string"},
                     "relevance": {"type": "string"},
-                    "research_ids": {"type": "array", "items": {"type": "integer"}},
-                    "follows": {"type": "array", "items": {"type": "integer"}},
+                    "research_ids": {"type": "array", "items": {"type": "string"}},
+                    "follows": {"type": "array", "items": {"type": "string"}},
                 },
-                "required": ["id", "category", "title_zh", "summary_zh", "relevance",
+                "required": ["id", "source_title", "category", "title_zh", "summary_zh", "relevance",
                              "research_ids", "follows"],
                 "additionalProperties": False,
             },
@@ -482,13 +488,16 @@ def select_and_summarize(candidates, research=None, prior=None):
     import anthropic
 
     client = anthropic.Anthropic()
-    prior_view = [{k: p[k] for k in ("pid", "date", "category", "title_zh", "source")}
+    cand_view = [dict(c, id=f"c{c['id']}") for c in candidates]
+    research_view = [dict(r, rid=f"r{r['rid']}") for r in (research or [])]
+    prior_view = [dict({k: p[k] for k in ("date", "category", "title_zh", "source")},
+                       pid=f"p{p['pid']}")
                   for p in (prior or [])]
     user_content = (
         "以下是過去 24 小時的候選新聞(JSON)。依系統指示挑選、分類、翻譯、摘要。\n\n"
-        + json.dumps(candidates, ensure_ascii=False)
+        + json.dumps(cand_view, ensure_ascii=False)
         + "\n\n本站研究清單(research_ids 只能填這裡的 rid):\n"
-        + json.dumps(research or [], ensure_ascii=False)
+        + json.dumps(research_view, ensure_ascii=False)
         + "\n\n前幾日已發布的條目(follows 只能填這裡的 pid;清單為空則一律給空陣列):\n"
         + json.dumps(prior_view, ensure_ascii=False)
     )
@@ -504,7 +513,30 @@ def select_and_summarize(candidates, research=None, prior=None):
     if response.stop_reason != "end_turn":
         raise RuntimeError(f"API 未正常完成: stop_reason={response.stop_reason}")
     text = next(b.text for b in response.content if b.type == "text")
-    return json.loads(text)["items"], response.usage
+    return [decode_model_item(it) for it in json.loads(text)["items"]], response.usage
+
+
+def _decode_ref(value, prefix):
+    """'c12' -> 12 for the expected prefix; anything else is returned
+    unchanged so assembly logs and drops it as an invalid id."""
+    if isinstance(value, str) and re.fullmatch(prefix + r"\d{1,6}", value):
+        return int(value[len(prefix):])
+    return value
+
+
+def decode_model_item(item):
+    """Map the model's prefixed ids (c/r/p) back to integer indices."""
+    out = dict(item)
+    out["id"] = _decode_ref(item.get("id"), "c")
+    out["research_ids"] = [_decode_ref(v, "r") for v in item.get("research_ids") or []]
+    out["follows"] = [_decode_ref(v, "p") for v in item.get("follows") or []]
+    return out
+
+
+def _title_key(title):
+    """Loose comparison key: NFKC, casefold, punctuation and spaces removed,
+    so curly vs straight quotes or spacing never cause a false mismatch."""
+    return re.sub(r"\W+", "", unicodedata.normalize("NFKC", str(title or "")).casefold())
 
 
 # --------------------------------------------------------------------------
@@ -566,6 +598,11 @@ def assemble_categories(items, by_id, prior_by_pid=None):
             continue
         if len(rows_by_cat[cat]) >= MAX_PER_CATEGORY:
             dropped.append(f"id {iid!r}: category {cat} full, dropped")
+            continue
+        if not _title_key(item.get("source_title")) or \
+                _title_key(item.get("source_title")) != _title_key(src["title"]):
+            dropped.append(f"{TITLE_MISMATCH} id {iid!r}: model source_title "
+                           f"{str(item.get('source_title'))[:80]!r} != candidate title")
             continue
         seen_ids.add(iid)
         row = {
@@ -935,6 +972,12 @@ def run(argv=None, *, collect_fn=None, select_fn=None, now_fn=None,
         items, by_id, {p["pid"]: p for p in prior})
     for msg in dropped:
         print(f"  drop: {msg}")
+    mismatches = sum(1 for m in dropped if m.startswith(TITLE_MISMATCH))
+    if mismatches and mismatches >= max(2, len(items) // 4):
+        print(f"ERROR: {mismatches}/{len(items)} selections point at a "
+              "different candidate than the model described (id misalignment); "
+              "archive untouched", file=sys.stderr)
+        return 1
     total = sum(len(c["items"]) for c in categories)
     n_res = sum(1 for c in categories for it in c["items"] if "research" in it)
     n_fol = sum(1 for c in categories for it in c["items"] if "follows" in it)
