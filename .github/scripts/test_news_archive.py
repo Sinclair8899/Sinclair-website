@@ -541,6 +541,103 @@ class FeedFailureTests(unittest.TestCase):
         self.assert_gated(collect, "Ars Technica", "all-excluded")
 
 
+    # ---- 2026-12-12 two-tier gate
+    def run_continuing(self, collect):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc = update_news.run(
+                [], collect_fn=collect,
+                select_fn=lambda c, **kw: ([mk_item(0)], None),
+                now_fn=lambda: utc("2026-08-11T22:27:41Z"), repo_root=self.tmp)
+        return rc, err.getvalue()
+
+    def test_supplementary_feed_failure_does_not_gate(self):
+        for bad in sorted(update_news.SUPPLEMENTARY_FEEDS):
+            for override in (RuntimeError("403"), []):
+                with self.subTest(bad=bad, override=override):
+                    rc, err = self.run_continuing(self.collect_with_override(bad, override))
+                    self.assertEqual(rc, 0)
+                    self.assertIn("supplementary feed failure", err)
+                    day = jload(self.archive_path)["days"][0]
+                    stat = next(f for f in day["feeds"] if f["source"] == bad)
+                    self.assertFalse(stat["ok"])
+                    self.assertTrue(any(bad in w and "supplementary" in w
+                                        for w in day["warnings"]))
+
+    def test_core_feeds_are_the_original_eight(self):
+        core = [s for s, _ in update_news.FEEDS if s not in update_news.SUPPLEMENTARY_FEEDS]
+        self.assertEqual(len(core), 8)
+        self.assertTrue(update_news.SUPPLEMENTARY_FEEDS <= {s for s, _ in update_news.FEEDS})
+        for s, _ in update_news.FEEDS:
+            self.assertIn(s, update_news.APPROVED_DOMAINS)
+
+    def test_core_failure_still_gates_with_supplementary_ok(self):
+        collect = self.collect_with_override("STAT News", RuntimeError("boom"))
+        self.assert_gated(collect, "STAT News", "core-with-supplementary")
+
+    def test_new_feed_domains_label_boundary(self):
+        cases = [("Google DeepMind", "https://deepmind.google/discover/blog/x/", True),
+                 ("Google DeepMind", "https://evil-deepmind.google.example/x", False),
+                 ("Federal Register (BIS)",
+                  "https://www.federalregister.gov/documents/2026/12/10/x", True),
+                 ("Federal Register (BIS)", "https://federalregister.gov.evil.com/x", False),
+                 ("BioPharma Dive", "https://www.biopharmadive.com/news/x/", True),
+                 ("SemiEngineering", "https://semiengineering.com/x/", True),
+                 ("SemiEngineering", "https://notsemiengineering.com/x/", False)]
+        for src, url, want in cases:
+            with self.subTest(url=url):
+                ok, _ = update_news.candidate_url_ok(url, update_news.APPROVED_DOMAINS[src])
+                self.assertEqual(ok, want)
+
+
+class FairTrimTests(unittest.TestCase):
+    def cands(self, counts):
+        out = []
+        for src, n in counts:
+            out += [{"id": len(out), "source": src, "url": f"https://x/{src}/{i}"}
+                    for i in range(n)]
+        return out
+
+    def test_under_cap_untouched(self):
+        c = self.cands([("A", 3), ("B", 2)])
+        self.assertIs(update_news.fair_trim(c, 10), c)
+
+    def test_last_feed_not_starved(self):
+        c = self.cands([("A", 20), ("B", 20), ("C", 20), ("D", 20)])
+        out = update_news.fair_trim(c, 40)
+        counts = {s: sum(1 for x in out if x["source"] == s) for s in "ABCD"}
+        self.assertEqual(counts, {"A": 10, "B": 10, "C": 10, "D": 10})
+        self.assertEqual([x["id"] for x in out], list(range(40)))
+        self.assertEqual([x["source"] for x in out], sorted(x["source"] for x in out))
+        self.assertEqual([x["url"] for x in out if x["source"] == "D"],
+                         [f"https://x/D/{i}" for i in range(10)])  # newest-first kept
+
+    def test_small_feeds_give_slack_to_big_ones(self):
+        c = self.cands([("A", 2), ("B", 30), ("C", 30)])
+        out = update_news.fair_trim(c, 20)
+        counts = {s: sum(1 for x in out if x["source"] == s) for s in "ABC"}
+        self.assertEqual(counts, {"A": 2, "B": 9, "C": 9})
+
+    def test_collect_records_trimmed_and_ids_are_indices(self):
+        now = calendar.timegm(time.strptime("2026-08-11T22:00:00Z", "%Y-%m-%dT%H:%M:%SZ"))
+        fresh = time.gmtime(now - 3600)
+
+        def parse(url):
+            src = next(s for s, u in update_news.FEEDS if u == url)
+            dom = update_news.APPROVED_DOMAINS[src]
+            return SimpleNamespace(entries=[
+                {"link": f"https://www.{dom}/{i}", "title": "t", "summary": "s",
+                 "published_parsed": fresh} for i in range(20)])
+
+        cands, stats, warns = update_news.collect_candidates(now_epoch=now, parse_fn=parse)
+        self.assertEqual(len(cands), update_news.MAX_CANDIDATES)
+        self.assertEqual([c["id"] for c in cands], list(range(len(cands))))
+        self.assertTrue(all(s.get("trimmed", 0) > 0 for s in stats))
+        last = update_news.FEEDS[-1][0]
+        self.assertGreater(sum(1 for c in cands if c["source"] == last), 0)
+        self.assertTrue(any("trimmed by MAX_CANDIDATES" in w for w in warns))
+
+
 class SingleWriteFaultInjectionTests(unittest.TestCase):
     """N4 tests: the single-file archive write can never half-write.
     Injects os.replace failures on the archive target and proves the

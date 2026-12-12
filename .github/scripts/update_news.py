@@ -56,7 +56,9 @@ from zoneinfo import ZoneInfo
 MODEL = "claude-opus-5"
 WINDOW_HOURS = 26
 MAX_PER_FEED = 20
-MAX_CANDIDATES = 70
+# 2026-12-12: raised from 70 (a plain head-slice that silently starved the
+# last feed in FEEDS on busy days) and now trimmed round-robin across feeds.
+MAX_CANDIDATES = 100
 SNIPPET_CHARS = 400
 # Existing floor carried over from the pre-N1 script's literal
 # `if len(candidates) < 5` -- frozen here as a named constant (addendum A3).
@@ -78,7 +80,23 @@ FEEDS = [
     ("Nature News", "https://www.nature.com/nature.rss"),
     ("STAT News", "https://www.statnews.com/feed/"),
     ("TechNews 科技新報", "https://technews.tw/feed/"),
+    # Supplementary feeds (2026-12-12 survey; RSS fetched with feedparser,
+    # links on-domain, robots.txt allows these paths).
+    ("BioPharma Dive", "https://www.biopharmadive.com/feeds/news/"),
+    ("SemiEngineering", "https://semiengineering.com/feed/"),
+    ("Federal Register (BIS)",
+     "https://www.federalregister.gov/api/v1/documents.rss"
+     "?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau"),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
 ]
+
+# Two-tier feed gate (2026-12-12). A CORE feed failure still fails the whole
+# run before the model is called (addendum A3, unchanged). A SUPPLEMENTARY
+# feed failure is recorded in feeds[]/warnings and the run continues, so one
+# flaky extra source can no longer cost the whole day.
+SUPPLEMENTARY_FEEDS = {
+    "BioPharma Dive", "SemiEngineering", "Federal Register (BIS)", "Google DeepMind",
+}
 
 # Reviewer-approved per-feed hostname allowlist (2026-08-12, all eight rows;
 # 2026-12-11 Fierce Biotech -> STAT News: Fierce now serves a Cloudflare 403).
@@ -92,6 +110,10 @@ APPROVED_DOMAINS = {
     "Nature News": "nature.com",
     "STAT News": "statnews.com",
     "TechNews 科技新報": "technews.tw",
+    "BioPharma Dive": "biopharmadive.com",
+    "SemiEngineering": "semiengineering.com",
+    "Federal Register (BIS)": "federalregister.gov",
+    "Google DeepMind": "deepmind.google",
 }
 
 # Feeds no longer fetched whose items may still sit in the 7-day archive.
@@ -202,7 +224,9 @@ SYSTEM_PROMPT = """\
 只是同屬廣義 AI 或科技領域的不算。不確定就給空陣列。
 7. follows:對照「前幾日已發布的條目」,只有當這則新聞是同一件具體事件的新進展時\
 (例如同一項出口管制規定、同一家公司同一座廠的產能消息、同一筆交易或訴訟),填入那些條目的 pid\
-(最多 3 個)。只是主題相近、同產業或同公司的不同事件,一律不算。不確定就給空陣列。"""
+(最多 3 個)。只是主題相近、同產業或同公司的不同事件,一律不算。不確定就給空陣列。
+8. 來源為 Federal Register (BIS) 的是美國商務部的正式公告;與出口管制、實體清單、晶片或 AI \
+相關者歸入「宏觀與政策」,純行政或與研究領域無關者略過。"""
 
 OUTPUT_SCHEMA = {
     "type": "object",
@@ -380,7 +404,40 @@ def collect_candidates(now_epoch: float | None = None, parse_fn=None):
             warnings.append(
                 f"{source}: all {stat['entries']} entries excluded by allowlist")
         feed_stats.append(stat)
-    return candidates[:MAX_CANDIDATES], feed_stats, warnings
+    candidates = fair_trim(candidates, MAX_CANDIDATES)
+    final = {}
+    for c in candidates:
+        final[c["source"]] = final.get(c["source"], 0) + 1
+    for stat in feed_stats:
+        cut = stat["kept"] - final.get(stat["source"], 0)
+        if cut > 0:
+            stat["trimmed"] = cut
+            warnings.append(f"{stat['source']}: {cut} candidates trimmed by MAX_CANDIDATES")
+    return candidates, feed_stats, warnings
+
+
+def fair_trim(candidates, cap):
+    """Keep at most `cap` candidates, taking feeds round-robin so no feed is
+    starved by its position in FEEDS. Feed order and each feed's own order
+    are preserved; ids are renumbered 0..n-1 so they stay list indices."""
+    if len(candidates) <= cap:
+        return candidates
+    queues = {}
+    for c in candidates:
+        queues.setdefault(c["source"], []).append(c)
+    picked = set()
+    while len(picked) < cap:
+        progressed = False
+        for q in queues.values():
+            if q and len(picked) < cap:
+                picked.add(id(q.pop(0)))
+                progressed = True
+        if not progressed:
+            break
+    out = [c for c in candidates if id(c) in picked]
+    for i, c in enumerate(out):
+        c["id"] = i
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -827,10 +884,17 @@ def run(argv=None, *, collect_fn=None, select_fn=None, now_fn=None,
             print(f"  [{c['source']}] {c['title'][:70]}")
         return 0
 
-    # Feed-level failure gate (addendum A3, 2026-08-12 review): ANY
-    # configured feed with ok=False fails the run before the model is
-    # called, regardless of how many candidates the other feeds supplied.
-    failed_feeds = [s for s in feed_stats if not s["ok"]]
+    # Feed-level failure gate (addendum A3, 2026-08-12 review): any CORE
+    # feed with ok=False fails the run before the model is called,
+    # regardless of how many candidates the other feeds supplied.
+    # Two-tier since 2026-12-12: SUPPLEMENTARY feed failures only warn.
+    for s in feed_stats:
+        if not s["ok"] and s["source"] in SUPPLEMENTARY_FEEDS:
+            print(f"WARNING: supplementary feed failure (run continues): "
+                  f"{s['source']}: {s['error']}", file=sys.stderr)
+            warnings.append(f"supplementary feed skipped: {s['source']}: {s['error']}")
+    failed_feeds = [s for s in feed_stats
+                    if not s["ok"] and s["source"] not in SUPPLEMENTARY_FEEDS]
     if failed_feeds:
         for s in failed_feeds:
             print(f"ERROR: feed failure: {s['source']}: {s['error']}",
