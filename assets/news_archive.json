@@ -2,6 +2,521 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-15",
+      "generated_utc": "2026-12-15T15:48:05Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 100,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 10,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 17,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0,
+          "trimmed": 3
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 2,
+          "excluded": 2
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 3,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 9,
+          "excluded": 0
+        },
+        {
+          "source": "STAT News",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 20,
+          "excluded": 0,
+          "trimmed": 4
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0,
+          "trimmed": 4
+        },
+        {
+          "source": "BioPharma Dive",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 4,
+          "excluded": 0
+        },
+        {
+          "source": "SemiEngineering",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 4,
+          "excluded": 0
+        },
+        {
+          "source": "Federal Register (BIS)",
+          "ok": true,
+          "error": null,
+          "entries": 14,
+          "kept": 2,
+          "excluded": 0
+        },
+        {
+          "source": "Google DeepMind",
+          "ok": true,
+          "error": null,
+          "entries": 100,
+          "kept": 0,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "傳 Nvidia 對中銷售策略急轉彎，多款合規 AI 晶片出貨喊卡",
+              "summary_zh": "兩名知情人士指出，Nvidia 已通知中國客戶，將暫停出貨多款符合美國出口管制規定的 AI 晶片。報導指出，這些晶片在現行美國出口管制法規下技術上仍可銷售。",
+              "relevance": "AI 晶片對中出貨與出口管制——算力供應鏈地緣政治集中主題",
+              "title": "傳輝達對中銷售策略急轉彎，多款合規 AI 晶片出貨喊卡",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/15/nvidia-china-sales-strategy-shift-halts-ai-chip-shipments/",
+              "published": "2026-12-15T08:30:47Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-08",
+                  "title_zh": "Nvidia 與北京監管機構的祕密協議助中國 AI 實驗室追趕",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+                },
+                {
+                  "date": "2026-12-11",
+                  "title_zh": "黃仁勳表示 Nvidia 將「保留所有權」以打擊晶片走私",
+                  "source": "The Verge",
+                  "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
+                }
+              ]
+            },
+            {
+              "title_zh": "Amazon 獲「一年免付」條件！Nvidia 放寬付款期限，助雲端巨頭分攤 AI 晶片成本",
+              "summary_zh": "《金融時報》引述多位知情人士報導，Nvidia 給予 Amazon 最長一年時間支付價值數百億美元的 AI 晶片款項。",
+              "relevance": "AI 晶片採購融資條件——資本支出何時變成利潤主題",
+              "title": "亞馬遜拿到「一年免付」特權！輝達放寬付款條件，助雲端巨頭分攤 AI 晶片成本",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/15/nvidia-tells-amazon-it-can-delay-chip-payments-for-up-to-a-year/",
+              "published": "2026-12-15T08:50:07Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "AI 晶片融資激增＋抵押品折舊快，FT：景氣反轉不妙",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/14/rapid-ai-chip-depreciation-could-leave-borrowers-struggling-to-repay-debt/"
+                }
+              ]
+            },
+            {
+              "title_zh": "Oracle 回擊 AI 空頭，稱其 AI 建置資金「已完全到位」至 2030 年",
+              "summary_zh": "Oracle 表示其 AI 基礎建設擴張所需資金在 2030 年前已完全到位。報導同時指出，其剩餘履約義務顯示資本支出與營收之間仍存在落差。",
+              "relevance": "資料中心資本支出與營收落差——AI 基礎設施資本回收主題",
+              "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+              "published": "2026-12-15T00:46:47Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              }
+            },
+            {
+              "title_zh": "Oracle 稱已立即轉售 Microsoft 棄用的 GPU",
+              "summary_zh": "Oracle 於週一證實，Microsoft 結束了一份使用 Oracle 雲端的大型合約，並表示相關 GPU 已隨即以獲利方式售出。",
+              "relevance": "GPU 雲端租賃合約與產能轉手——算力部署限制主題",
+              "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
+              "published": "2026-12-15T01:06:42Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              }
+            },
+            {
+              "title_zh": "Neuralwatt 稱可在不新建電廠的情況下讓推論容量翻倍",
+              "summary_zh": "Neuralwatt 表示其開發的軟體可讓現有資料中心在不增加電力供應的前提下，處理兩倍的推論工作量。",
+              "relevance": "資料中心電力與推論容量——電力、散熱等實體瓶頸主題",
+              "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
+              "published": "2026-12-15T12:00:00Z",
+              "research": {
+                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
+                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "用於 2.5D chiplet 架構節能 LLM 推論的 Gain-Cell 記憶體（USC、Stanford、Yale）",
+              "summary_zh": "USC、Stanford 與 Yale 研究團隊發表「Let2Gain: Efficient LLM Inference on 2.5D Chiplet Architecture using 2T Gain-Cell Memory」。摘要指出，隨著 AI 工作負載的運算與記憶體需求成長，2.5D 加速器為低良率單體晶粒提供可擴展的替代方案。",
+              "relevance": "2.5D 封裝與記憶體架構——HBM 與先進封裝瓶頸主題",
+              "title": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)",
+              "source": "SemiEngineering",
+              "url": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
+              "published": "2026-12-14T21:36:42Z",
+              "research": {
+                "title": "The Bottleneck Nobody Is Pricing In: Where AI Compute Really Breaks",
+                "url": "https://sinclairhuang.org/blog/bottleneck-nobody-is-pricing-in/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "將 HBF 整合進 GPU 記憶體系統以支援 MoE 推論（牛津大學）",
+                  "source": "SemiEngineering",
+                  "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/"
+                }
+              ]
+            },
+            {
+              "title_zh": "晶片產業技術論文彙整：12 月 15 日",
+              "summary_zh": "本期收錄 2.5D AI 加速器的 gain-cell 記憶體、low-k 氮化硼介電材料、晶圓級 RTL 模擬、用於 LLM 推論的 HBF、更快的 Processing-Using-DRAM、microLED chiplet 自組裝與 GPU 硬體側通道等研究。",
+              "relevance": "記憶體與先進封裝技術研究彙整——HBM/chiplet 主題",
+              "title": "Chip Industry Technical Paper Roundup: Dec. 15",
+              "source": "SemiEngineering",
+              "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/",
+              "published": "2026-12-15T08:01:52Z",
+              "research": {
+                "title": "Semiconductors 研究總覽",
+                "url": "https://sinclairhuang.org/research/semiconductors/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "以動態數值表示選擇加速 Processing-Using-DRAM（ETH Zurich、NYU）",
+                  "source": "SemiEngineering",
+                  "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/"
+                }
+              ]
+            },
+            {
+              "title_zh": "AXI 橋接之後是什麼",
+              "summary_zh": "文章討論如何簡化並加速多晶粒（multi-die）封裝中的資料搬移。",
+              "relevance": "多晶粒互連與資料搬移——先進封裝與頻寬主題",
+              "title": "What Comes After AXI Bridges",
+              "source": "SemiEngineering",
+              "url": "https://semiengineering.com/what-comes-after-axi-bridges/",
+              "published": "2026-12-15T08:15:33Z",
+              "research": {
+                "title": "Everyone Is Counting Tokens. Watch the Bandwidth That Gets Paid",
+                "url": "https://sinclairhuang.org/blog/2026-07-21-everyone-is-counting-tokens-watch-the-bandwidth-that-gets-pa/"
+              }
+            },
+            {
+              "title_zh": "搶台積電 226 億美元建廠案，德州規劃全力解決晶圓廠用水問題",
+              "summary_zh": "據德州當地媒體報導，針對台積電規劃在德州 Wellborn 附近興建、總投資額 226 億美元的晶圓廠，當地正規劃解決晶圓廠用水問題。",
+              "relevance": "晶圓廠擴產與水電等基礎條件——先進製程產能主題",
+              "title": "搶台積電 226 億美元投資建廠案，德州規劃全力解決晶圓廠用水問題",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/15/vying-for-tsmcs-22-6-billion-investment-and-plant-construction-project/",
+              "published": "2026-12-15T09:00:18Z",
+              "research": {
+                "title": "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
+                "url": "https://sinclairhuang.org/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/"
+              }
+            },
+            {
+              "title_zh": "研調：AI 驅動全球半導體連六季創高，2026 年總營收衝 1.9 兆美元",
+              "summary_zh": "市場研究機構 Omdia 預估 2026 年全球半導體營收將達 1.9 兆美元，2026 年第三季營收再創新高，為連續第六季創高。",
+              "relevance": "半導體營收週期——投資週期領先指標主題",
+              "title": "研調：AI 驅動全球半導體連六季創高，2026 年總營收衝 1.9 兆美元",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/15/global-semiconductor-market-1-9-trillion-2026/",
+              "published": "2026-12-15T09:00:52Z",
+              "research": {
+                "title": "Infrastructure-Led Leading Indicators in Technology Investment Cycles",
+                "url": "https://sinclairhuang.org/insights/infrastructure-led-indicators/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "Kodiak 在德州啟動每日無人駕駛貨運",
+              "summary_zh": "Kodiak AI 已將安全駕駛員撤出其長途聯結車，在公共高速公路上為 Ikea 展開達拉斯至休士頓間的每日無人駕駛貨運，首趟於 12 月 5 日執行。此前雙方已進行四年監督測試，累積 80 萬英里與近 1,400 趟載運。",
+              "relevance": "自駕卡車商業化部署——自主系統真實環境運作主題",
+              "title": "Kodiak launches daily driverless freight runs in Texas",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+              "published": "2026-12-14T22:00:00Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            },
+            {
+              "title_zh": "Tesla 獲准在歐洲推出 FSD",
+              "summary_zh": "Tesla 的輔助駕駛系統取得歐盟支持，歐盟成員國投票大致通過該輔助駕駛技術。Tesla 在 X 上宣布軟體「已就緒」，將在正式程序完成後開始推送。",
+              "relevance": "自駕系統法規核准——自主系統部署主題",
+              "title": "Tesla gets the green light for FSD rollout in Europe",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/transportation/1056326/tesla-assisted-driving-fsd-eu-approval-rollout",
+              "published": "2026-12-15T14:57:35Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            },
+            {
+              "title_zh": "AI 教會機器人思考，現在它們得學會移動",
+              "summary_zh": "MIT CSAIL Improbable AI Lab 主任 Pulkit Agrawal 撰文指出，現今機器人擅長規劃，但無法可靠或夠快地執行。他主張語意理解、網路資料或人類操作影片都無法解決此問題，每項任務必須在機器人自身的身體上實際練習。",
+              "relevance": "機器人動作學習——物理 AI 在真實環境中養成經驗主題",
+              "title": "AI taught robots to think. Now they need to learn to move.",
+              "source": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+              "published": "2026-12-15T08:24:23Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            },
+            {
+              "title_zh": "TARSBOT 如何把具身 AI 從展示帶進工廠產線",
+              "summary_zh": "這篇由 TARSBOT 贊助的文章指出，具身 AI 過去多以人形機器人表演、靈巧手操作等高曝光展示被討論，而更具實質意義的轉變正發生在真實生產線上。",
+              "relevance": "具身 AI 工廠落地——物理 AI 真實環境應用主題",
+              "title": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
+              "source": "IEEE Spectrum",
+              "url": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
+              "published": "2026-12-15T09:00:02Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "研究偵探用 AI 掃描百萬篇論文，諾貝爾獎得主的研究受質疑",
+              "summary_zh": "研究人員以 AI 檢視上百萬篇論文，指出數百篇同儕審查論文含有以亂數產生器製造、卻被呈現為真實實驗結果的數據，諾貝爾獎得主 David Baker 的論文亦在質疑之列。",
+              "relevance": "蛋白質設計研究與 AI 文獻查核——蛋白質 AI 主題",
+              "title": "STAT+: Sleuths sicced AI on a million papers. Now, a Nobel laureate’s work is in question",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/?utm_campaign=rss",
+              "published": "2026-12-15T03:52:00Z",
+              "research": {
+                "title": "From Structure to Behaviour: Why Protein AI Is Entering the Dynamics Era",
+                "url": "https://sinclairhuang.org/blog/2026-03-29-from-structure-to-behaviour-why-protein-ai-is-entering-the-d/"
+              }
+            },
+            {
+              "title_zh": "CRISPR 原本要改變醫學，是什麼在拖住它？",
+              "summary_zh": "Nature 報導指出，研究人員相信基因編輯療法的新時代即將到來，但仍有數項障礙橫亙在前。",
+              "relevance": "基因編輯療法進展——生技研究主題",
+              "title": "CRISPR was meant to transform medicine. What’s holding it back?",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-04036-5",
+              "published": "2026-12-15T00:00:00Z",
+              "follows": [
+                {
+                  "date": "2026-12-13",
+                  "title_zh": "Beam Therapeutics 的鐮刀型紅血球疾病 CRISPR 療法繳出強勁結果",
+                  "source": "STAT News",
+                  "url": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease/?utm_campaign=rss"
+                }
+              ]
+            },
+            {
+              "title_zh": "AstraZeneca 以 101 億美元預付款收購 Rhythm Pharmaceuticals",
+              "summary_zh": "AstraZeneca 同意以 101 億美元收購罕見型肥胖症藥物廠商 Rhythm Pharmaceuticals，擴充其罕見疾病產品組合。",
+              "relevance": "生技併購——藥物開發產業結構主題",
+              "title": "STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront",
+              "source": "STAT News",
+              "url": "https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss",
+              "published": "2026-12-15T08:39:46Z"
+            },
+            {
+              "title_zh": "疫情爆發時，誰能取得前沿 AI 的信任級存取權？",
+              "summary_zh": "Nature 刊出評論，討論在疾病爆發期間前沿 AI 模型的受信任存取權應如何分配。",
+              "relevance": "前沿 AI 於生醫場景的存取治理——生技×AI 主題",
+              "title": "Who gets trusted access to frontier AI during a disease outbreak?",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-04086-9",
+              "published": "2026-12-15T00:00:00Z",
+              "research": {
+                "title": "AI Drug Discovery Is Not Just About Speed",
+                "url": "https://sinclairhuang.org/blog/ai-drug-discovery-speed/"
+              }
+            },
+            {
+              "title_zh": "我如何用 AI 幫助生物學家重新發明研究發現",
+              "summary_zh": "作者說明一套整合的人工智慧工具如何讓研究人員發掘突破、建立假說，並跨子學科工作。",
+              "relevance": "AI 驅動的生物研究流程——AI 藥物發現主題",
+              "title": "How I’m using AI to help biologists reinvent discovery",
+              "source": "Nature News",
+              "url": "https://www.nature.com/articles/d41586-026-04040-9",
+              "published": "2026-12-15T00:00:00Z",
+              "research": {
+                "title": "AI Drug Discovery Is Not Just About Speed",
+                "url": "https://sinclairhuang.org/blog/ai-drug-discovery-speed/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "對特定關鍵量子與半導體技術實施管制",
+              "summary_zh": "美國商務部工業與安全局（BIS）對若干被認定攸關美國國家安全的量子與半導體商品、軟體與技術實施全球性許可要求，項目包括大型氦製冷系統、低溫電子設計自動化（Cryo-ECAD）軟體、超穩定共振腔，以及背面供電相關技術。",
+              "relevance": "半導體技術出口管制——地緣政治與供應鏈管制主題",
+              "title": "Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies",
+              "source": "Federal Register (BIS)",
+              "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies",
+              "published": "2026-12-15T05:00:00Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              }
+            },
+            {
+              "title_zh": "Bloomberg：阿里巴巴高層旗下公司曾是 Megaspeed 關聯企業客戶",
+              "summary_zh": "Bloomberg 報導，中國阿里巴巴集團高層蔣江偉掌控的上海公司，曾是 Megaspeed 關聯企業的客戶。",
+              "relevance": "Megaspeed 晶片流向調查——出口管制執法主題",
+              "title": "彭博：阿里巴巴高層旗下公司，曾是 Megaspeed 關聯企業客戶",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/15/bloomberg-alibaba-executive-company-megaspeed-customer/",
+              "published": "2026-12-15T09:40:09Z",
+              "follows": [
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "協助揭開 Megaspeed 案的低調華府組織稱這「只是冰山一角」",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/"
+                },
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "美擬推「一毫秒點名」防堵輝達晶片外流，公開數據揭中國 AI 大廠疑早在用 Blackwell",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/14/us-investigates-nvidia-chips-flow-china/"
+                }
+              ]
+            },
+            {
+              "title_zh": "英國 CMA 要求 WhatsApp 在封鎖 Instinct 後開放其他 AI 代理人",
+              "summary_zh": "英國競爭與市場管理局（CMA）表示，在調查進行期間，Meta 必須允許競爭對手的 AI 代理人在 WhatsApp 上運作。",
+              "relevance": "AI 代理人平台競爭監管——AI 政策主題",
+              "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+              "published": "2026-12-15T12:41:58Z",
+              "follows": [
+                {
+                  "date": "2026-12-08",
+                  "title_zh": "Instinct 與 DoorDash 合作推動代理人主導的配送",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
+                }
+              ]
+            },
+            {
+              "title_zh": "紐約市立法禁止 AI 個人化定價，新法明年底生效",
+              "summary_zh": "美國紐約市於 14 日正式立法禁止零售業使用 AI 個人化定價，新法將於明年底生效。",
+              "relevance": "AI 應用監管立法——AI 政策主題",
+              "title": "紐約市立法禁止 AI 個人化定價  新法明年底生效",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/15/new-york-city-bans-ai-personalized-pricing/",
+              "published": "2026-12-15T08:10:06Z"
+            },
+            {
+              "title_zh": "AI 電力需求持續上升，Antares Nuclear 不到 5 個月募得 9.35 億美元",
+              "summary_zh": "核分裂新創 Antares Nuclear 宣布完成 4.65 億美元 D 輪募資，資金將用於為美軍建造小型模組化反應爐，使其近五個月內累計募得 9.35 億美元。",
+              "relevance": "資料中心電力供給與核能投資——電力瓶頸主題",
+              "title": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/",
+              "published": "2026-12-14T19:13:47Z",
+              "research": {
+                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
+                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-12",
+                  "title_zh": "德州砸 3.45 億美元加速核能發展，X-energy 等 14 項專案獲補助",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/12/texas-345m-nuclear-energy-x-energy-grants/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
+        "TechCrunch: 3 candidates trimmed by MAX_CANDIDATES",
+        "STAT News: 4 candidates trimmed by MAX_CANDIDATES",
+        "TechNews 科技新報: 4 candidates trimmed by MAX_CANDIDATES"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "generated_utc": "2026-12-14T09:43:04Z",
       "status": "published",
@@ -1228,279 +1743,6 @@
               "source": "MIT Technology Review",
               "url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
               "published": "2026-12-11T10:00:00Z"
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain/"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "generated_utc": "2026-12-08T07:18:12Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 70,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 10,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 13,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 17,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 4
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Fierce Biotech",
-          "ok": true,
-          "error": null,
-          "entries": 25,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "Nvidia 與北京監管機構的祕密協議助中國 AI 實驗室追趕",
-              "summary_zh": "TechCrunch 報導，Nvidia 與中國政府之間存在一項祕密協議。DeepSeek 表示，其於 2024 年訓練一個前沿大型語言模型時，使用了受該協議規範的技術。",
-              "relevance": "AI 算力出口管制與中國模型訓練——AI 基礎設施供應鏈主題",
-              "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-              "published": "2026-12-07T21:23:35Z"
-            },
-            {
-              "title_zh": "OpenAI 首席科學家：「我們必須設定一個停止點」",
-              "summary_zh": "OpenAI 首席科學家 Jakub Pachocki 在受訪時表示，他最擔心的情境是進入 AI 軍備競賽，並憂心不受節制的開發會導致特定類型的系統出現。",
-              "relevance": "前沿模型開發節奏與治理——AI 基礎設施主題",
-              "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
-              "published": "2026-12-07T11:21:08Z"
-            },
-            {
-              "title_zh": "Cohere 更新其開源轉錄模型，並推出 nano 版本",
-              "summary_zh": "Cohere 更新了旗下 Transcription 轉錄模型並發表 nano 版本。該模型具備語音清理模式，適用於口述聽寫場景。",
-              "relevance": "開源模型與小型化推論——AI 基礎設施主題",
-              "title": "Cohere updates its open source transcription model, launches a nano version",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-              "published": "2026-12-07T14:00:00Z"
-            },
-            {
-              "title_zh": "貝佐斯的 Blue Origin 募得 100 億美元，矽谷與華爾街名單齊聚",
-              "summary_zh": "Blue Origin 完成首輪外部募資，由 Jeff Bezos 與 Coatue 領投，投資人包括 Nvidia、OpenAI，以及多家大型投資銀行與創投。",
-              "relevance": "Nvidia、OpenAI 的資本佈局——AI 基礎設施資金流主題",
-              "title": "Bezos’ Blue Origin raises $10B from a who’s who of Silicon Valley and Wall Street",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
-              "published": "2026-12-07T18:37:57Z"
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "群聯 11 月營收月減 4.2%",
-              "summary_zh": "群聯（8299）公布 11 月合併營收為新台幣 302.16 億元，較 10 月減少 4.2%。",
-              "relevance": "NAND／儲存控制晶片營收——記憶體供需主題",
-              "title": "群聯11月營收月減4.2%",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/08/phison-8299-202611-financial-report/",
-              "published": "2026-12-08T07:10:03Z"
-            },
-            {
-              "title_zh": "LG 電池業務遭網攻後恢復部分生產",
-              "summary_zh": "LG Energy Solution 在一場迫使全球生產停擺的網路攻擊後，已重啟 15 座製造廠中的 7 座。",
-              "relevance": "製造業資安事件與產能中斷——供應鏈風險主題",
-              "title": "LG’s battery business resumes partial production after cyberattack",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/",
-              "published": "2026-12-07T14:18:44Z"
-            },
-            {
-              "title_zh": "訊芯-KY 11 月營收月增 21.6%",
-              "summary_zh": "訊芯-KY（6451）公布 11 月合併營收為新台幣 9.72 億元，較 10 月成長 21.6%。",
-              "relevance": "封裝測試供應鏈營收——半導體產業鏈主題",
-              "title": "訊芯-KY11月營收月增21.6%",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/08/shunsin-6451-202611-financial-report/",
-              "published": "2026-12-08T07:00:10Z"
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "Wing 與 DoorDash 擴大合作，無人機配送邁向主流",
-              "summary_zh": "Alphabet 旗下 Wing 與 DoorDash 再度擴大無人機配送合作，宣布計畫於 2027 年在美國 10 大都會區、50 個社區啟動服務。",
-              "relevance": "自主飛行載具商業化部署——機器人與自主系統主題",
-              "title": "Wing and DoorDash ramp up as drone delivery goes mainstream",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/",
-              "published": "2026-12-07T18:39:09Z"
-            },
-            {
-              "title_zh": "伊朗宣稱在荷莫茲海峽附近擄獲曾救援 F-16 飛行員的美國無人艇",
-              "summary_zh": "伊朗發布照片與影片，顯示一艘擱淺的美國 Saronic Corsair 無人艇，並宣稱已將其擄獲。該艇先前曾參與救援一名 F-16 飛行員。",
-              "relevance": "海上自主載具實戰部署——自主系統主題",
-              "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
-              "published": "2026-12-07T19:02:43Z"
-            },
-            {
-              "title_zh": "Instinct 與 DoorDash 合作推動代理人主導的配送",
-              "summary_zh": "Instinct 與 DoorDash 宣布合作，將 AI 代理人導入餐飲外送流程，提升自動化程度。",
-              "relevance": "AI 代理人與實體配送系統整合——自主系統主題",
-              "title": "Instinct and DoorDash team up for agent-led deliveries",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
-              "published": "2026-12-07T23:21:34Z"
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "禮來三重激動劑 retatrutide 於第三期頭對頭試驗中勝過暢銷藥 Zepbound",
-              "summary_zh": "Eli Lilly 最新第三期減重數據顯示，三重荷爾蒙受體激動劑 retatrutide 表現優於自家肥胖症暢銷藥 Zepbound。另有報導指出 retatrutide 組減重幅度最高達 29%，tirzepatide 組最高 23.5%。",
-              "relevance": "代謝疾病藥物開發與臨床數據——生技主題",
-              "title": "Lilly's triple-G agonist retatrutide bests blockbuster Zepbound in phase 3 weight loss head-to-head",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/lillys-retatrutide-bests-zepbound-weight-loss-late-stage-head-head",
-              "published": null
-            },
-            {
-              "title_zh": "NCI 推出逾 2,000 個病患衍生腫瘤模型資料庫，為腫瘤學研究「升級」",
-              "summary_zh": "美國國家癌症研究所（NCI）發表收錄逾 2,000 個病患衍生癌症模型的資料庫，這些模型高度模擬人類腫瘤，可供研究者在進入臨床試驗前測試實驗性療法。",
-              "relevance": "大規模生物資料集建置——生技×AI 資料基礎主題",
-              "title": "NCI debuts repository of over 2,000 patient-derived tumor models in ‘step up’ for oncology research",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/research/national-cancer-institute-debuts-repository-over-2000-patient-derived-tumor-models",
-              "published": null
-            },
-            {
-              "title_zh": "認識量子鑽石顯微鏡——它或將能窺視你的大腦內部",
-              "summary_zh": "Lucid Matter 正在開發一款量子鑽石顯微鏡，宣稱能以前所未有的速度偵測大腦內部的電訊號。",
-              "relevance": "神經訊號量測儀器——生技感測與量子技術主題",
-              "title": "Meet the quantum diamond microscope — it could soon peer inside your brain",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/07/meet-the-quantum-diamond-microscope-it-could-soon-peer-inside-your-brain/",
-              "published": "2026-12-07T19:56:22Z"
-            },
-            {
-              "title_zh": "Denali 酵素替代療法通過 Sanfilippo 關鍵試驗，更接近 FDA 申請",
-              "summary_zh": "Denali Therapeutics 針對 A 型 Sanfilippo 症候群候選藥物的關鍵性研究達成主要終點，公司維持明年向 FDA 申請核准的進度。",
-              "relevance": "罕見疾病療法臨床進展——生技主題",
-              "title": "Denali's enzyme replacement therapy scales pivotal Sanfilippo test to climb closer to FDA filing",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/denali-scales-pivotal-sanfilippo-test-climb-closer-fda-filing",
-              "published": null
-            },
-            {
-              "title_zh": "中國邁威生物 Nectin-4 ADC 取得兩項第三期試驗成功，挑戰輝瑞 Padcev",
-              "summary_zh": "Mabwell 兩項針對其 Nectin-4 抗體藥物複合體（ADC）的第三期試驗均達成主要終點，使該中國生技公司得以推進其對標 Astellas 與 Pfizer 的 Padcev 的產品。",
-              "relevance": "ADC 新藥競爭格局——生技主題",
-              "title": "China’s Mabwell racks up pair of phase 3 cancer wins for ADC rival to Pfizer’s Padcev",
-              "source": "Fierce Biotech",
-              "url": "https://www.fiercebiotech.com/biotech/mabwell-racks-phase-3-wins-adc-rival-pfizers-padcev",
-              "published": null
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "民主黨尚未接掌國會，已盯上馬斯克與資料中心",
-              "summary_zh": "報導指出，美國民主黨尚未正式接掌下屆國會，已將 Elon Musk 及其資料中心建設列為調查對象。",
-              "relevance": "資料中心建設的政策與監管環境——AI 基礎設施總體主題",
-              "title": "民主黨尚未接掌國會  已盯上馬斯克、資料中心",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/08/us-democrats-turn-their-attention-to-musk-and-data-centers/",
-              "published": "2026-12-08T07:10:38Z"
-            },
-            {
-              "title_zh": "SpaceX 與 Tesla 放棄合併，雙方無法就 Tesla 估值達成共識",
-              "summary_zh": "SpaceX 與 Tesla 取消合併計畫，原因為對 Tesla 估值認知分歧；Tesla 同時解散為處理此案成立的特別委員會。Musk 表示合併「會是個好主意」。",
-              "relevance": "大型科技企業資本結構變動——總體市場主題",
-              "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
-              "source": "Ars Technica",
-              "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
-              "published": "2026-12-07T13:20:40Z"
-            },
-            {
-              "title_zh": "AI 的密碼學恐慌暴露出一個不會消失的溝通問題",
-              "summary_zh": "MIT Technology Review 指出，上週圍繞 AI 是否威脅密碼學的討論成為焦點，突顯相關技術訊息傳達上的問題。",
-              "relevance": "AI 能力評估與公眾溝通——AI 風險論述主題",
-              "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
-              "source": "MIT Technology Review",
-              "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
-              "published": "2026-12-07T18:28:21Z"
             }
           ]
         }
