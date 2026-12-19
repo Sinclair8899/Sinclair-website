@@ -216,6 +216,45 @@ class CompletedSessionTests(unittest.TestCase):
                 for p in schedule['meta']['tradingPeriods']: p[0]['end'] += 86400
             self.assertEqual(select(daily, schedule, now).dates[-1], '2026-10-29')
 
+    def test_appended_twd_snapshot_keeps_friday_close_and_rejects_unverified_bars(self):
+        daily, schedule = fixture(
+            ['2026-12-17', '2026-12-18'], zone='Europe/London', opening='00:00', closing='23:59')
+        last = schedule['meta']['tradingPeriods'][-1][0]
+        snapshot = ts('2026-12-19T01:13:47Z')
+        for item in (daily, schedule):
+            item['meta'].update(symbol='TWD=X', instrumentType='CURRENCY',
+                                regularMarketTime=snapshot, regularMarketPrice=33.071,
+                                currentTradingPeriod={'regular': last})
+        daily['timestamp'].append(snapshot)
+        quote(daily)['open'] = [100, 101]
+        for field in ('open', 'high', 'low', 'close'):
+            quote(daily)[field].append(33.07099914550781)
+        now = '2026-12-19T10:59:46Z'
+        result = select(daily, schedule, now)
+        self.assertEqual(result.closes, [100, 101])
+        self.assertEqual(result.provenance()['source_date'], '2026-12-18')
+        self.assertEqual(result.provenance()['session_end_utc'], '2026-12-18T23:59:00Z')
+
+        for invalid in ('timestamp', 'price', 'ohlc', 'different_symbol', 'period'):
+            with self.subTest(invalid=invalid):
+                bars, sessions = copy.deepcopy((daily, schedule))
+                if invalid == 'timestamp':
+                    sessions['meta']['regularMarketTime'] -= 1
+                elif invalid == 'price':
+                    sessions['meta']['regularMarketPrice'] += 1
+                elif invalid == 'ohlc':
+                    quote(bars)['high'][-1] = 34
+                elif invalid == 'different_symbol':
+                    bars['meta']['symbol'] = sessions['meta']['symbol'] = 'OTHER=X'
+                else:
+                    sessions['meta']['currentTradingPeriod']['regular'] = {'start': 1, 'end': 2}
+                with self.assertRaisesRegex(ValueError, 'coverage'):
+                    select(bars, sessions, now)
+
+        quote(daily)['close'][-2] = None
+        with self.assertRaisesRegex(ValueError, 'no recent verified'):
+            select(daily, schedule, now)
+
     def test_unknown_recent_bar_fails(self):
         self.schedule['meta']['tradingPeriods'].pop(-2)
         with self.assertRaisesRegex(ValueError, 'coverage'): select(self.daily, self.schedule)
