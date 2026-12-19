@@ -75,6 +75,30 @@ def finite_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def is_appended_twd_quote(daily_meta, schedule_meta, quote, index, stamp, last_period):
+    """Recognize Yahoo's trailing USD/TWD snapshot outside the final listed session."""
+    if daily_meta["symbol"] != "TWD=X" or index != len(quote["close"]) - 1:
+        return False
+    for meta in (daily_meta, schedule_meta):
+        regular = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+        if (meta.get("instrumentType") != "CURRENCY"
+                or meta.get("regularMarketTime") != stamp
+                or (regular.get("start"), regular.get("end")) != last_period[:2]):
+            return False
+    price = daily_meta.get("regularMarketPrice")
+    schedule_price = schedule_meta.get("regularMarketPrice")
+    if not all(finite_number(p) and p > 0 for p in (price, schedule_price)):
+        return False
+    if not math.isclose(schedule_price, price, rel_tol=1e-7):
+        return False
+    for field in ("open", "high", "low", "close"):
+        values = quote.get(field) or []
+        if index >= len(values) or not finite_number(values[index]) or not math.isclose(
+                values[index], price, rel_tol=1e-7):
+            return False
+    return True
+
+
 def completed_series(daily, schedule, now):
     """Filter aligned daily bars against Yahoo's per-date regular sessions.
 
@@ -149,6 +173,9 @@ def completed_series(daily, schedule, now):
             if close is None and all(
                     i >= len(quote.get(k) or []) or (quote.get(k) or [])[i] is None
                     for k in ("open", "high", "low", "volume")):
+                continue
+            if (date > periods[-1][2] and now >= periods[-1][1] + CLOSE_DELAY
+                    and is_appended_twd_quote(meta, schedule["meta"], quote, i, stamp, periods[-1])):
                 continue
             raise ValueError("daily bar outside verified session coverage")
         # Preserve holes in aligned history: metrics crossing a missing close
