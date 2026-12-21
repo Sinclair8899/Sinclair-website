@@ -2,6 +2,310 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2026-12-21",
+      "generated_utc": "2026-12-21T00:46:21Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 33,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 4,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 6,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 0,
+          "excluded": 1
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "STAT News",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "BioPharma Dive",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "SemiEngineering",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Federal Register (BIS)",
+          "ok": true,
+          "error": null,
+          "entries": 15,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "Google DeepMind",
+          "ok": true,
+          "error": null,
+          "entries": 100,
+          "kept": 0,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "憂 OpenAI 信用　傳晶片融資收緊、恐波及 CoreWeave",
+              "summary_zh": "報導指 OpenAI 的信用狀況引發疑慮，債權人開始提出更嚴苛的融資條件，要求將晶片擔保融資的期限從通常的五年縮短。市場關注此一變化是否波及 CoreWeave。",
+              "relevance": "AI 算力的晶片擔保融資條件——資本支出與融資循環主題",
+              "title": "憂 OpenAI 信用  傳晶片融資收緊、恐波及 CoreWeave",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/21/openai-faces-harsher-demands-from-lenders-as-doubts-about-its-future-grow/",
+              "published": "2026-12-21T00:40:15Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-14",
+                  "title_zh": "AI 晶片融資激增＋抵押品折舊快，FT：景氣反轉不妙",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/14/rapid-ai-chip-depreciation-could-leave-borrowers-struggling-to-repay-debt/"
+                },
+                {
+                  "date": "2026-12-17",
+                  "title_zh": "融資循環成形？Anthropic 傳籌資買 GPU、輝達擔保",
+                  "source": "TechNews 科技新報",
+                  "url": "https://finance.technews.tw/2026/12/17/anthropic-in-talks-for-17-billion-financing-to-buy-nvidia-chips/"
+                }
+              ]
+            },
+            {
+              "title_zh": "Meta 從 2027 年 1 月起為員工設每月 AI Token 預算，依五類職能分配額度",
+              "summary_zh": "Meta 據報將於 2027 年 1 月起為全職員工推出每月 AI Token 預算，以控制內部 AI 成本，額度依五類職能分配。",
+              "relevance": "token 使用與推論成本管控——推論經濟性主題",
+              "title": "Meta 從 2027 年 1 月起為員工設每月 AI Token 預算，依五類職能分配額度",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/21/meta-sets-monthly-ai-token-budgets-for-employees/",
+              "published": "2026-12-20T23:10:49Z",
+              "research": {
+                "title": "Everyone Is Counting Tokens. Watch the Bandwidth That Gets Paid",
+                "url": "https://sinclairhuang.org/blog/2026-07-21-everyone-is-counting-tokens-watch-the-bandwidth-that-gets-pa/"
+              }
+            },
+            {
+              "title_zh": "AI 趨勢不可逆，施崇棠揭華碩兩大因應策略",
+              "summary_zh": "華碩董事長施崇棠受訪表示，儘管 AI 產業面臨投資回報、融資循環、地緣政治及零組件價格波動等多重挑戰，AI 趨勢仍不可逆，並說明華碩的兩大因應策略。",
+              "relevance": "台灣系統廠對 AI 部署與零組件價格的因應——台灣供應鏈落地主題",
+              "title": "AI 趨勢不可逆，施崇棠揭華碩兩大因應策略",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/20/asus-jonney-shih-ai/",
+              "published": "2026-12-20T10:01:29Z",
+              "research": {
+                "title": "AI Needs a Place to Land",
+                "url": "https://sinclairhuang.org/blog/2026-06-06-ai-needs-a-place-to-land/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "高通將裁員　手機晶片需求軟、AI 熱潮反成逆風",
+              "summary_zh": "高通（Qualcomm）證實正在全球展開裁員。報導指出記憶體價格飆漲衝擊消費性電子買氣，加上來自蘋果等方面的壓力。",
+              "relevance": "記憶體漲價外溢至消費性晶片需求——DRAM 供需與記憶體約束主題",
+              "title": "高通將裁員  手機晶片需求軟、AI 熱潮反成逆風",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/21/qualcomm-layoffs-are-the-least-of-the-stocks-worries/",
+              "published": "2026-12-21T00:25:19Z",
+              "research": {
+                "title": "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
+                "url": "https://sinclairhuang.org/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-16",
+                  "title_zh": "DRAM 價格「意外逆轉」　通用型飆漲、高於 HBM",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/16/conventional-dram-prices-surpass-hbm/"
+                }
+              ]
+            },
+            {
+              "title_zh": "華立聯手華宏砸 8.8 億元入主錦德，拿下台灣七成標準氣體市占、補齊半導體配氣拼圖",
+              "summary_zh": "年營收近 800 億元的華立去年底聯手華宏，斥資 8.8 億元入主錦德，補上配氣環節，並取得台灣約七成標準氣體市占。",
+              "relevance": "半導體特用氣體與材料供應環節——供應鏈定價權地圖主題",
+              "title": "華立聯手華宏砸 8.8 億元入主錦德，拿下台灣七成標準氣體市占、補齊半導體配氣拼圖",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/21/wah-lee-and-wah-hong-join-forces-to-acquire-jd-gas/",
+              "published": "2026-12-20T23:30:52Z",
+              "research": {
+                "title": "The Real AI Supply Chain: A Power Map Beyond the GPU",
+                "url": "https://sinclairhuang.org/blog/2026-04-01-article-2-the-real-ai-supply-chain-a-power-map-beyond-the-gp/"
+              }
+            },
+            {
+              "title_zh": "麥基爾團隊打造「細菌活體電腦」，顛覆晶片架構開啟生物運算新可能",
+              "summary_zh": "加拿大麥基爾大學領銜的國際研究團隊開發出一種非傳統的「活體電腦」，以細菌取代矽晶片作為運算核心。",
+              "relevance": "新運算材料與架構——供應鏈護城河的新材料威脅主題",
+              "title": "麥基爾團隊打造「細菌活體電腦」，顛覆晶片架構開啟生物運算新可能",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/21/mcgill-university-living-computer-bacteria-replaces-silicon-chips/",
+              "published": "2026-12-21T00:10:53Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "美國參議院通過新的晶片出口管制法案",
+              "summary_zh": "美國參議院通過新的晶片出口管制法案，眾議院可能於週一處理該法案。",
+              "relevance": "美國晶片出口管制立法——地緣政治與出口管制主題",
+              "title": "US Senate passes new chip export controls",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+              "published": "2026-12-20T21:05:06Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-18",
+                  "title_zh": "貝森特：輝達 H200 是美國銷中最先進晶片，未來門檻將提高",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/18/nvidias-h200-is-most-advanced-chip-us-will-sell-to-china-but-limit-will-rise/"
+                },
+                {
+                  "date": "2026-12-18",
+                  "title_zh": "Lutnick 稱將要求業者「鎖死」走私至中國的晶片與 GPU",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+                }
+              ]
+            },
+            {
+              "title_zh": "AI 伺服器走私疑雲延燒，施崇棠：主動暫停東南亞部分出貨",
+              "summary_zh": "AI 伺服器流入中國的疑雲持續延燒，台灣供應鏈的出口管控措施受到關注。華碩董事長施崇棠於尾牙表示已主動暫停東南亞部分出貨。",
+              "relevance": "AI 伺服器轉運與出口管控——晶片走私與出口管制主題",
+              "title": "AI 伺服器走私疑雲延燒，施崇棠：主動暫停東南亞部分出貨",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/20/asus-jonney-shih/",
+              "published": "2026-12-20T09:48:41Z",
+              "follows": [
+                {
+                  "date": "2026-12-18",
+                  "title_zh": "Lutnick 稱將要求業者「鎖死」走私至中國的晶片與 GPU",
+                  "source": "TechCrunch",
+                  "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+                },
+                {
+                  "date": "2026-12-19",
+                  "title_zh": "黃循財重申續調查 Megaspeed 案，確保新加坡經商信譽",
+                  "source": "TechNews 科技新報",
+                  "url": "https://finance.technews.tw/2026/12/18/megaspeed-investigation-singapore-business-reputation/"
+                }
+              ]
+            },
+            {
+              "title_zh": "民主黨將掌控美國會　定調「嚴管 AI」列優先法案",
+              "summary_zh": "美國民主黨正醞釀推出一系列 AI 監管法案，即將出任參議院多數黨領袖者將「為 AI 設護欄」列為新國會的優先議程。",
+              "relevance": "美國 AI 監管立法走向——AI 政策環境主題",
+              "title": "民主黨將掌控美國會  定調「嚴管 AI」列優先法案",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/21/schumer-says-putting-guardrails-on-ai-will-top-democrats-agenda-in-new-congress/",
+              "published": "2026-12-21T00:35:23Z"
+            },
+            {
+              "title_zh": "出口管理條例：綜合太空改革（CSR）",
+              "summary_zh": "美國商務部 BIS 發布臨時最終規則，為放寬管制的行政行動，依據 2026 年 8 月 20 日《國家太空運輸政策》指示，現代化太空部門的出口規則。",
+              "relevance": "BIS 出口管理條例修訂——出口管制政策主題",
+              "title": "Export Administration Regulations: Combined Space Reform (CSR)",
+              "source": "Federal Register (BIS)",
+              "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr",
+              "published": "2026-12-21T05:00:00Z",
+              "follows": [
+                {
+                  "date": "2026-12-20",
+                  "title_zh": "出口管理條例：綜合太空改革（CSR）",
+                  "source": "Federal Register (BIS)",
+                  "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/"
+      ]
+    },
+    {
       "date": "2026-12-20",
       "generated_utc": "2026-12-20T00:10:51Z",
       "status": "published",
@@ -2704,317 +3008,6 @@
         "TechCrunch: 3 candidates trimmed by MAX_CANDIDATES",
         "STAT News: 4 candidates trimmed by MAX_CANDIDATES",
         "TechNews 科技新報: 4 candidates trimmed by MAX_CANDIDATES"
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "generated_utc": "2026-12-14T09:43:04Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 49,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 7,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 1,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 7,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 0,
-          "excluded": 3
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "STAT News",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 5,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "BioPharma Dive",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "SemiEngineering",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 6,
-          "excluded": 0
-        },
-        {
-          "source": "Federal Register (BIS)",
-          "ok": true,
-          "error": null,
-          "entries": 12,
-          "kept": 3,
-          "excluded": 0
-        },
-        {
-          "source": "Google DeepMind",
-          "ok": true,
-          "error": null,
-          "entries": 100,
-          "kept": 0,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "昇騰晶片出貨量已逾百萬顆！華為徐直軍：今年營收有望首破 1 兆人民幣",
-              "summary_zh": "華為預期旗下昇騰（Ascend）AI 晶片出貨量在 2026 年突破 100 萬顆，未來五年還將持續成長。華為同時表示今年營收有望首次突破 1 兆人民幣。",
-              "relevance": "中國自研 AI 加速器出貨規模——算力供應鏈與地緣政治集中主題",
-              "title": "昇騰晶片出貨量已逾百萬顆！華為徐直軍：今年營收有望首破 1 兆人民幣",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/14/huawei-ascend-ai-chip-shipments/",
-              "published": "2026-12-14T08:39:43Z",
-              "research": {
-                "title": "The Real AI Supply Chain: A Power Map Beyond the GPU",
-                "url": "https://sinclairhuang.org/blog/2026-04-01-article-2-the-real-ai-supply-chain-a-power-map-beyond-the-gp/"
-              }
-            },
-            {
-              "title_zh": "AI 晶片融資激增＋抵押品折舊快，FT：景氣反轉不妙",
-              "summary_zh": "AI 開發商與新興 AI 雲端服務商（Neocloud）紛紛舉債籌措晶片採購資金，以 AI 晶片作抵押的融資規模快速增加。《金融時報》指出晶片抵押品折舊速度快，景氣反轉時借款人恐面臨還款壓力。",
-              "relevance": "AI 資本支出的融資結構與折舊——資本支出何時變成利潤主題",
-              "title": "AI 晶片融資激增＋抵押品折舊快  FT：景氣反轉不妙",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/14/rapid-ai-chip-depreciation-could-leave-borrowers-struggling-to-repay-debt/",
-              "published": "2026-12-14T08:10:30Z",
-              "research": {
-                "title": "AI Infrastructure 研究總覽",
-                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
-              }
-            },
-            {
-              "title_zh": "光寶科加碼高雄廠 6.8 億元投資，擴大全球 AI 電源產能",
-              "summary_zh": "因應 AI 資料中心高功率電源需求成長，光寶科董事會通過高雄廠 6.8 億元投資案。公司持續擴大台灣與海外生產布局。",
-              "relevance": "資料中心電源供應鏈擴產——電力與實體瓶頸主題",
-              "title": "光寶科加碼高雄廠 6.8 億元投資，擴大全球 AI 電源產能",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/14/lite-on-kaohsiung-power-upgrade-capex-growth/",
-              "published": "2026-12-14T09:06:58Z",
-              "research": {
-                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
-                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
-              }
-            },
-            {
-              "title_zh": "AI 資料中心成綠電金主？美國地方政府擬推綠能補助新制",
-              "summary_zh": "AI 資料中心快速擴張，電力成本由誰承擔成為美國各地政府的課題。美國密蘇里州聖路易市正研擬綠能補助新制度。",
-              "relevance": "資料中心用電與地方電價政策——電力瓶頸主題",
-              "title": "AI 資料中心成綠電金主？美國地方政府擬推綠能補助新制",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/14/ai-data-centers-green-energy-st-louis-tax-household-storage/",
-              "published": "2026-12-14T07:36:19Z",
-              "research": {
-                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
-                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "將 HBF 整合進 GPU 記憶體系統以支援 MoE 推論（牛津大學）",
-              "summary_zh": "牛津大學研究者發表「Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU」。摘要指出，近期 Mixture-of-Experts 模型所需記憶體容量可達最先進 GPU 的 5.8 倍。",
-              "relevance": "高頻寬記憶體與 Flash 容量限制——記憶體與互連頻寬主題",
-              "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
-              "source": "SemiEngineering",
-              "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
-              "published": "2026-12-13T23:45:18Z",
-              "research": {
-                "title": "Everyone Is Counting Tokens. Watch the Bandwidth That Gets Paid",
-                "url": "https://sinclairhuang.org/blog/2026-07-21-everyone-is-counting-tokens-watch-the-bandwidth-that-gets-pa/"
-              }
-            },
-            {
-              "title_zh": "以動態數值表示選擇加速 Processing-Using-DRAM（ETH Zurich、NYU）",
-              "summary_zh": "ETH Zurich 與紐約大學研究者發表「PolyPUM: High Performance Processing-Using-DRAM via Dynamic Number Representation Selection」。摘要指出 Processing-using-DRAM 利用 DRAM 類比運作執行大規模平行邏輯運算，而既有多數 PUD 架構採用單一靜態數值表示。",
-              "relevance": "DRAM 內運算架構——記憶體頻寬與約束主題",
-              "title": "Accelerating Processing-Using-DRAM Through Dynamic Number Representation Selection (ETH Zurich, NYU)",
-              "source": "SemiEngineering",
-              "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
-              "published": "2026-12-14T00:02:00Z",
-              "research": {
-                "title": "Everyone Is Counting Tokens. Watch the Bandwidth That Gets Paid",
-                "url": "https://sinclairhuang.org/blog/2026-07-21-everyone-is-counting-tokens-watch-the-bandwidth-that-gets-pa/"
-              }
-            },
-            {
-              "title_zh": "新方法為大眾市場 chiplet 打開大門",
-              "summary_zh": "標準化介面、封裝技術進展，以及對多晶粒系統更好的可視性，正讓可重複使用的 chiplet 在商業上更可行。",
-              "relevance": "先進封裝與多晶粒整合——CoWoS/先進封裝主題",
-              "title": "New Approaches Open The Door To Mass-Market Chiplets",
-              "source": "SemiEngineering",
-              "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
-              "published": "2026-12-14T08:01:03Z",
-              "research": {
-                "title": "What Are CoWoS, HBM, and ABF — And Why Do They Matter So Much in the AI Era?",
-                "url": "https://sinclairhuang.org/blog/cowos-hbm-abf-explainer/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "TechCrunch Mobility：Rivian 的自駕大賭注開始見效",
-              "summary_zh": "TechCrunch Mobility 本期聚焦交通運輸的未來，以及 AI 在其中扮演的角色。內容包括 Rivian 在自主駕駛上的投入開始顯現成果。",
-              "relevance": "自駕與自主系統部署——機器人與自主系統主題",
-              "title": "TechCrunch Mobility: Rivian’s big autonomy bet is starting to pay off",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/13/techcrunch-mobility-rivians-big-autonomy-bet-is-starting-to-pay-off/",
-              "published": "2026-12-13T17:05:00Z",
-              "research": {
-                "title": "AI 的經驗如何在真實世界養成",
-                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "AI 可能在安全網醫院帶來最大影響，但它們能安全導入嗎？",
-              "summary_zh": "報導指出 AI 可能為資源有限的安全網醫院（safety-net hospitals）帶來助益。文中探討這些機構在資源較少的情況下能否安全導入 AI 工具，並引用 Parkland Health 的經驗。",
-              "relevance": "醫療場域的 AI 部署——生技×AI 主題",
-              "title": "AI could make the biggest impact at safety-net hospitals. Can they implement it safely?",
-              "source": "STAT News",
-              "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/?utm_campaign=rss",
-              "published": "2026-12-14T09:30:00Z"
-            },
-            {
-              "title_zh": "糞菌膠囊可能降低血液癌症治療併發症風險",
-              "summary_zh": "在 ASH 年會發表的數據顯示，服用糞菌叢膠囊一週的血液細胞移植病患，發生嚴重移植物抗宿主疾病（GvHD）的案例較少。",
-              "relevance": "血液腫瘤臨床數據——生技研究追蹤",
-              "title": "STAT+: Fecal microbiota capsules may cut risk of complications in blood cancer treatment",
-              "source": "STAT News",
-              "url": "https://www.statnews.com/2026/12/13/blood-cancer-fecal-microbiota-capsules-graft-v-host-ash-meeting/?utm_campaign=rss",
-              "published": "2026-12-13T12:00:00Z"
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "美擬推「一毫秒點名」防堵輝達晶片外流，公開數據揭中國 AI 大廠疑早在用 Blackwell",
-              "summary_zh": "美國國會正加速研擬更嚴格的晶片追蹤機制，試圖堵住 Nvidia 高階 AI 晶片流向中國的漏洞。最新構想包含對晶片進行毫秒級的位置查核。",
-              "relevance": "AI 晶片出口管制與追蹤機制——地緣政治集中主題",
-              "title": "美擬推「一毫秒點名」防堵輝達晶片外流，公開數據揭中國 AI 大廠疑早在用 Blackwell",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/14/us-investigates-nvidia-chips-flow-china/",
-              "published": "2026-12-14T08:30:41Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-11",
-                  "title_zh": "黃仁勳表示 Nvidia 將「保留所有權」以打擊晶片走私",
-                  "source": "The Verge",
-                  "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
-                }
-              ]
-            },
-            {
-              "title_zh": "協助揭開 Megaspeed 案的低調華府組織稱這「只是冰山一角」",
-              "summary_zh": "一個 60 人的華府團體協助揭開 Megaspeed 案，其負責人以新創方式經營該組織。他表示晶片走私問題的規模遠比外界認知的更大。",
-              "relevance": "晶片走私與出口管制執法——地緣政治集中主題",
-              "title": "The quiet DC outfit that helped crack open Megaspeed says it’s ‘just the tip of the iceberg’",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/",
-              "published": "2026-12-13T18:46:34Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              }
-            },
-            {
-              "title_zh": "美中科技交鋒加劇，中國學者：2027 年恐開打新一輪科技戰",
-              "summary_zh": "今年第四次「川習會」將隨 G20 邁阿密峰會同時登場，美中貿易領域較趨緩和但科技領域交鋒加劇。中國學者認為 2027 年可能爆發新一輪科技戰。",
-              "relevance": "美中科技競爭——地緣政治集中風險主題",
-              "title": "美中科技交鋒加劇，中國學者：2027 年恐開打新一輪科技戰",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/14/us-china-tech-clash-intensifies-chinese-scholar-warns-new-tech-war-2027/",
-              "published": "2026-12-14T07:50:43Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              }
-            }
-          ]
-        }
-      ],
-      "warnings": [
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/",
-        "IEEE Spectrum: excluded url (host 'content.knowledgehub.wiley.com' not under approved domain 'spectrum.ieee.org'): https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
-        "IEEE Spectrum: excluded url (host 'event.on24.com' not under approved domain 'spectrum.ieee.org'): https://event.on24.com/wcc/mr/7058967/655F0A675F5C3415546D597247025DA8?utm_source=evident122&utm_medium=IEEE&utm_campaig"
       ]
     }
   ]
