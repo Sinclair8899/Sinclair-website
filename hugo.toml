@@ -1,10 +1,12 @@
 publishDir = "docs"
 baseURL = "https://sinclairhuang.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Sinclair Huang"
 theme = "PaperMod"
 
 [params]
+    # Shared by redirects, RSS and Open Graph across Hugo language API versions.
+    siteLocale = "en-us"
     env = "production"
     title = "Sinclair Huang"
     description = "Industry executive and independent researcher focused on product competitiveness, technology innovation, strategic investment and industrial change."
@@ -54,13 +56,13 @@ theme = "PaperMod"
 [[cascade]]
   [cascade.sitemap]
     disable = true
-  [cascade._target]
+  [cascade.target]
     kind = "taxonomy"
 
 [[cascade]]
   [cascade.sitemap]
     disable = true
-  [cascade._target]
+  [cascade.target]
     kind = "term"
 
 [markup.goldmark.renderer]

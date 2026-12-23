@@ -64,7 +64,7 @@ For the past two years, most people experienced AI through text boxes, copilots,
 
 That phase is not over, but the centre of gravity is moving.
 
-The COMPUTEX 2026 schedule makes this visible. On June 2, the forum opens with sessions such as **“Physical AI at Scale: From Simulation to Real-World Robots,” “Growth with Industrial &amp; Physical AI at the Edge,” “Industrial-Grade Physical AI for Robotics,”** and **“Scaling intelligence: the power of right-sized AI at the edge.”** [[COMPUTEX Event Schedule](https://www.computex.biz/EventForum.aspx?type=organizer&amp;year=2026)]
+The COMPUTEX 2026 schedule makes this visible. On June 2, the forum opens with sessions such as **“Physical AI at Scale: From Simulation to Real-World Robots,” “Growth with Industrial &amp; Physical AI at the Edge,” “Industrial-Grade Physical AI for Robotics,”** and **“Scaling intelligence: the power of right-sized AI at the edge.”** [[COMPUTEX Event Schedule](https://www.computex.biz/EventForum.aspx?type=organizer&year=2026)]
 
 That sequence matters. It says AI is no longer only a cloud service or a model interface. It is moving into robots, machines, factories, industrial edge devices, sensors, and physical environments.
 
@@ -80,7 +80,7 @@ Physical AI asks: Can the system survive the real world?
 
 Then the agenda turns heavier.
 
-On June 4, the language of COMPUTEX changes almost completely: **Extreme Co-Design: Building the AI Factory; Infineon powering AI from grid to core to physical AI; Reinventing Storage for AI at Scale; Reimagining AI data center power design; AI DC Infrastructure for an Accelerating World; Path towards 10kW xPU Power Delivery; Cooling AI-generation data centres; The Race to Scale AI Data Centers; Smarter Power: The Key to Scalable AI; Quality Innovation Across the AI Chip-to-Rack Stack.** [[COMPUTEX Event Schedule](https://www.computex.biz/EventForum.aspx?type=organizer&amp;year=2026)]
+On June 4, the language of COMPUTEX changes almost completely: **Extreme Co-Design: Building the AI Factory; Infineon powering AI from grid to core to physical AI; Reinventing Storage for AI at Scale; Reimagining AI data center power design; AI DC Infrastructure for an Accelerating World; Path towards 10kW xPU Power Delivery; Cooling AI-generation data centres; The Race to Scale AI Data Centers; Smarter Power: The Key to Scalable AI; Quality Innovation Across the AI Chip-to-Rack Stack.** [[COMPUTEX Event Schedule](https://www.computex.biz/EventForum.aspx?type=organizer&year=2026)]
 
 This is not just a conference schedule. It is an engineering checklist.
 
@@ -348,7 +348,7 @@ The core public-facing argument remains: **AI does not only need more compute. I
 
 2. COMPUTEX, **Event Schedule 2026**.
 
-[https://www.computex.biz/EventForum.aspx?type=organizer&amp;year=2026](https://www.computex.biz/EventForum.aspx?type=organizer&amp;year=2026)
+[https://www.computex.biz/EventForum.aspx?type=organizer&amp;year=2026](https://www.computex.biz/EventForum.aspx?type=organizer&year=2026)
 
 3. Taiwan News, **Taiwan stock index pulls back after record streak**, June 2026.
 

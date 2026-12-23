@@ -346,7 +346,7 @@ Research topics span process R&amp;D, advanced packaging, and quantitative resea
 
 [4] Taiwan DGBAS — **GDP: Preliminary Estimate for 2025Q4, and Outlook for 2026**
 
-[https://eng.stat.gov.tw/News_Content.aspx?n=2337&amp;s=235721](https://eng.stat.gov.tw/News_Content.aspx?n=2337&amp;s=235721)
+[https://eng.stat.gov.tw/News_Content.aspx?n=2337&amp;s=235721](https://eng.stat.gov.tw/News_Content.aspx?n=2337&s=235721)
 
 [5] Taiwan Ministry of Finance — **Annual External Trade Report in 2025**
 
