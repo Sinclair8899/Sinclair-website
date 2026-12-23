@@ -338,6 +338,74 @@ class PipelineTests(unittest.TestCase):
         with mock.patch.object(m, 'fetch_series', side_effect=fetch):
             return m.main(str(self.root), ts('2026-10-30T21:00:00Z'))
 
+    def test_status_failure_then_recovery(self):
+        status = self.path.with_name("market_brief_status.json")
+        with mock.patch.object(m.time, "time", return_value=ts("2026-12-23T01:39:27Z")):
+            self.assertEqual(self.run_main(lambda *a, **kw: None), 1)
+        self.assertEqual(json.loads(status.read_text()), {
+            "state": "retained", "checked_utc": "2026-12-23T01:39:27Z"})
+        self.assertEqual(self.path.read_bytes(), b"previous dated brief\n")
+        self.assertEqual(self.run_main(lambda *a, **kw: self.series), 0)
+        self.assertEqual(json.loads(status.read_text())["state"], "verified")
+        self.assertIn("indices", json.loads(self.path.read_text()))
+
+    def test_workflow_marker_only_on_handled_rejection(self):
+        output = self.root / "outputs"
+        with mock.patch.dict(m.os.environ, {"GITHUB_OUTPUT": str(output)}):
+            with mock.patch.object(m, "main", side_effect=OSError("write failed")):
+                with self.assertRaises(OSError):
+                    m.cli()
+            with mock.patch.object(m, "main", return_value=0):
+                self.assertEqual(m.cli(), 0)
+            self.assertFalse(output.exists())
+            with mock.patch.object(m, "main", return_value=1):
+                self.assertEqual(m.cli(), 1)
+            self.assertEqual(output.read_text(), "retained=true\n")
+
+    def test_close_diagnostics_distinguish_holes(self):
+        for reason in ("missing_daily_bar", "null_close", "no_completed_session", "insufficient_history"):
+            daily, schedule = fixture()
+            if reason == "missing_daily_bar":
+                daily["timestamp"].pop(-2)
+                for values in quote(daily).values():
+                    values.pop(-2)
+            elif reason == "null_close":
+                quote(daily)["close"][-2] = None
+            elif reason == "no_completed_session":
+                schedule["meta"]["tradingPeriods"] = schedule["meta"]["tradingPeriods"][-1:]
+            else:
+                daily, schedule = fixture(["2026-10-29", "2026-10-30"])
+            with self.subTest(reason=reason), self.assertRaises(m.CloseVerificationError) as exc:
+                select(daily, schedule)
+            details = exc.exception.details
+            self.assertEqual(details["reason"], reason)
+            self.assertEqual(details["last_daily_date"], "2026-10-30")
+            if reason in ("missing_daily_bar", "null_close"):
+                self.assertEqual(details["last_valid_date"], "2026-10-28")
+                self.assertEqual(details["expected_end_utc"], "2026-10-29T20:00:00Z")
+
+    def test_structured_retry_log_and_recovery(self):
+        def payload(data):
+            return io.BytesIO(json.dumps({"chart": {"result": [data]}}).encode())
+
+        bad = copy.deepcopy(self.daily)
+        quote(bad)["close"][-2] = None
+        attempts = [OSError("private response"), payload(bad), payload(self.schedule),
+                    payload(self.daily), payload(self.schedule)]
+        log = io.StringIO()
+        with mock.patch.object(m.urllib.request, "urlopen", side_effect=attempts), \
+                mock.patch.object(m.time, "sleep"), contextlib.redirect_stderr(log):
+            self.assertIsNotNone(m.fetch_series("TEST", now=ts("2026-10-30T14:00:00Z")))
+        self.assertNotIn("private response", log.getvalue())
+        rows = [json.loads(line) for line in log.getvalue().splitlines()]
+        self.assertEqual([r["attempt"] for r in rows], [1, 2, 3])
+        self.assertEqual(rows[0]["stage"], "daily")
+        self.assertEqual(rows[1]["reason"], "null_close")
+        self.assertEqual(rows[1]["symbol"], "TEST")
+        self.assertEqual(rows[1]["cutoff_utc"], "2026-10-30T14:00:00Z")
+        self.assertEqual(rows[1]["exchange_timezone"], "America/New_York")
+        self.assertEqual(rows[2]["outcome"], "recovered")
+
     def test_one_failure_preserves_old_bytes(self):
         self.assertEqual(self.run_main(lambda symbol, **_: None if symbol == 'KR' else self.series), 1)
         self.assertEqual(self.path.read_text(), 'previous dated brief\n')

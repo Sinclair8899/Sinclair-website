@@ -4,7 +4,8 @@
 Pulls end-of-day index levels and research-basket constituents from Yahoo
 Finance, computes 1D/1W moves, and writes two files:
 
-  assets/market_brief.json  -> consumed by the /market-brief/ page template
+  assets/market_brief.json  -> last complete brief
+  assets/market_brief_status.json -> outcome of the latest check
 
 Note: this lives in assets/, not data/, because the repo's daily_crawl workflow
 writes a Markdown file into data/ which makes Hugo's data loader fail outright.
@@ -98,6 +99,13 @@ def is_appended_twd_quote(daily_meta, schedule_meta, quote, index, stamp, last_p
                 values[index], price, rel_tol=1e-7):
             return False
     return True
+
+
+class CloseVerificationError(ValueError):
+    """Structured evidence for the run log only, never the public status."""
+    def __init__(self, reason, **details):
+        super().__init__(f"no recent verified completed close: {reason}")
+        self.details = dict(reason=reason, **details)
 
 
 def completed_series(daily, schedule, now):
@@ -201,9 +209,29 @@ def completed_series(daily, schedule, now):
         if date not in present:
             selected.append((date, start, None, None, None))
     selected.sort(key=lambda row: row[0])
+    # Keep the original four rejection conditions. A missing expected bar
+    # was padded with None above, so use present to distinguish it from null.
     if (len(selected) < 2 or not expected or selected[-1][0] != expected[-1][2]
             or selected[-1][2] is None):
-        raise ValueError("no recent verified completed close")
+        if not expected:
+            reason = "no_completed_session"
+        elif selected and selected[-1][0] != expected[-1][2]:
+            reason = "date_mismatch"
+        elif expected[-1][2] not in present:
+            reason = "missing_daily_bar"
+        elif selected and selected[-1][2] is None:
+            reason = "null_close"
+        else:
+            reason = "insufficient_history"
+        raise CloseVerificationError(
+            reason, exchange_timezone=timezone_name,
+            expected_date=expected[-1][2] if expected else None,
+            expected_end_utc=iso_utc(expected[-1][1]) if expected else None,
+            latest_session_end_utc=iso_utc(periods[-1][1]),
+            last_daily_date=datetime.fromtimestamp(timestamps[-1], tz).date().isoformat(),
+            last_matched_date=max(present, default=None),
+            last_valid_date=next((row[0] for row in reversed(selected) if row[2] is not None), None),
+            selected_count=len(selected), buffer_seconds=CLOSE_DELAY)
     dates = [x[0] for x in selected]
     if any(a >= b for a, b in zip(dates, dates[1:])):
         raise ValueError("duplicate or unordered daily dates")
@@ -315,18 +343,33 @@ def fetch_series(symbol: str, retries: int = 3, *, now=None):
         now = time.time()
     sym = urllib.parse.quote(symbol, safe="")
     for attempt in range(retries):
+        record = dict(symbol=symbol, attempt=attempt + 1, max_attempts=retries,
+                      cutoff_utc=iso_utc(now), attempt_utc=iso_utc(time.time()))
         try:
             results = []
             for url in (CHART.format(sym=sym), PERIODS.format(sym=sym)):
+                record["stage"] = "schedule" if results else "daily"
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=15) as resp:
                     results.append(json.load(resp)["chart"]["result"][0])
+            record["stage"] = "validation"
             if any(result["meta"]["symbol"] != symbol for result in results):
                 raise ValueError("unexpected provider symbol")
-            return completed_series(*results, now)
+            series = completed_series(*results, now)
+            if attempt:
+                print(json.dumps(dict(record, outcome="recovered", source_date=series.dates[-1])), file=sys.stderr)
+            return series
         except Exception as exc:
+            # Do not log response bodies, request URLs or raw network errors.
+            record.update(outcome="failed", error_type=type(exc).__name__)
+            if isinstance(exc, CloseVerificationError):
+                record.update(exc.details)
+            elif record["stage"] == "validation" and type(exc) is ValueError:
+                record["reason"] = str(exc)[:100]
+            elif hasattr(exc, "code"):
+                record["http_status"] = exc.code
+            print(json.dumps(record), file=sys.stderr)
             if attempt == retries - 1:
-                print(f"ERROR {symbol}: {type(exc).__name__}: {exc}", file=sys.stderr)
                 return None
             time.sleep(1.5 * (attempt + 1))
     return None
@@ -568,6 +611,26 @@ def build_summary(indices, baskets, warnings):
     return {"facts": facts, "lens": lens, "warnings": warnings}
 
 
+def write_json(data_path, out):
+    os.makedirs(os.path.dirname(data_path), exist_ok=True)
+    temporary = data_path + ".tmp"
+    try:
+        with open(temporary, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, ensure_ascii=False, indent=2, allow_nan=False)
+            fh.write("\n")
+        os.replace(temporary, data_path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def write_status(repo, state):
+    write_json(os.path.join(repo, "assets", "market_brief_status.json"), {
+        "state": state,
+        "checked_utc": iso_utc(time.time()),
+    })
+
+
 def main(repo=None, now=None) -> int:
     if repo is None:
         repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -674,6 +737,7 @@ def main(repo=None, now=None) -> int:
         print("ERROR: incomplete/unverified market data; leaving previous dated brief in place", file=sys.stderr)
         for warning in warnings:
             print(f"  {warning}", file=sys.stderr)
+        write_status(repo, "retained")
         return 1
 
     # Missing historical metrics are explicitly qualified, not a failed/latest
@@ -729,16 +793,8 @@ def main(repo=None, now=None) -> int:
     }
 
     data_path = os.path.join(repo, "assets", "market_brief.json")
-    os.makedirs(os.path.dirname(data_path), exist_ok=True)
-    temporary = data_path + ".tmp"
-    try:
-        with open(temporary, "w", encoding="utf-8") as fh:
-            json.dump(out, fh, ensure_ascii=False, indent=2, allow_nan=False)
-            fh.write("\n")
-        os.replace(temporary, data_path)
-    finally:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
+    write_json(data_path, out)
+    write_status(repo, "verified")
 
     print(f"wrote {data_path}: {len(indices)} indices, {len(macro)} macro, "
           f"{len(baskets)} baskets, {len(warnings)} warnings")
@@ -747,5 +803,15 @@ def main(repo=None, now=None) -> int:
     return 0
 
 
+def cli():
+    result = main()
+    # Only a handled rejection with a successfully written status may
+    # proceed to the status-only build. Unexpected exceptions stop the job.
+    if result == 1 and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            print("retained=true", file=output)
+    return result
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(cli())

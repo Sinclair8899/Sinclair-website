@@ -8,6 +8,10 @@
 {{- with resources.Get "indicators.json" }}{{ $ind = . | transform.Unmarshal }}{{ end }}
 
 <style>
+  .mb-status{padding:.75rem 1rem;border-left:4px solid var(--secondary);background:var(--code-bg);
+    font-size:.9rem;line-height:1.6;margin-bottom:1rem}
+  .mb-status-retained{border-color:#d89424}
+  .mb-status time{display:block;font-size:.84rem;color:var(--secondary)}
   .mb-meta{color:var(--secondary);font-size:.82rem;margin:-.4rem 0 1.6rem}
   .mb-meta .sep{margin:0 .4rem}
   .mb-tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
@@ -78,6 +82,20 @@
   </header>
 
   {{- if $d }}
+  {{- with resources.Get "market_brief_status.json" }}
+    {{- $check := . | transform.Unmarshal }}
+    {{- if ge $check.checked_utc $d.generated_utc }}
+    <div class="mb-status mb-status-{{ $check.state }}" role="status">
+      {{- if eq $check.state "retained" }}
+      <strong>本次更新未通過驗證</strong><br>
+      部分市場資料尚無法確認，以下保留 {{ $d.date }} 的完整日報。
+      {{- else if eq $check.state "verified" }}
+      <strong>收盤資料已通過驗證</strong> · {{ $d.date }} 日報
+      {{- else }}{{ errorf "Unknown Market Brief status: %s" $check.state }}{{ end }}
+      <time datetime="{{ $check.checked_utc }}">最後檢查時間 {{ ((time.AsTime $check.checked_utc).Add (time.ParseDuration "8h")).Format "2006-01-02 15:04:05" }}（台北時間）</time>
+    </div>
+    {{- end }}
+  {{- end }}
   <p class="mb-meta">
     產生時間 {{ $d.generated_utc }}<span class="sep">·</span>已完成時段資料<span class="mb-tag">auto</span>
   </p>
