@@ -9,10 +9,17 @@ from pathlib import Path
 import socket
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 import update_market_brief as m
+from update_indicators import format_indicator_series
+
+
+def setUpModule():
+    patch = mock.patch.object(socket, 'socket', side_effect=AssertionError('network forbidden in offline tests'))
+    patch.start()
+    unittest.addModuleCleanup(patch.stop)
 
 
 def ts(value):
@@ -288,7 +295,12 @@ class CompletedSessionTests(unittest.TestCase):
         closes = list(range(1, 261))
         closes[-10] = None
         self.assertIsNotNone(m.move(closes)['w1'])
-        for key, value in m.moving_averages(closes).items(): self.assertIsNone(value, key)
+        averages = m.moving_averages(closes)
+        for key in ('ma20', 'ma60', 'ma120', 'ma240'):
+            self.assertIsNone(averages[key], key)
+            self.assertEqual(averages[f'{key}_text'], '—')
+            self.assertIsNone(averages[f'{key}_gap'])
+            self.assertEqual(averages[f'{key}_gap_text'], '—')
         self.assertIsNone(m.drawdown_52w(closes))
         closes[-10] = 251
         self.assertIsNotNone(m.drawdown_52w(closes))
@@ -359,9 +371,34 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(b['count'], 2)
         self.assertEqual(b['return_covered'], 1)
         self.assertIsNone(b['d1']); self.assertIsNone(b['w1'])
+        self.assertEqual((b['d1_text'], b['w1_text']), ('—', '—'))
         self.assertEqual(b['dd52_covered'], 0)
         self.assertEqual(data['fcn']['tracked'], 2)
         self.assertEqual(data['fcn']['assessed'], 0)
+
+    def test_indices_and_basket_returns_use_unrounded_closes(self):
+        self.series.closes[-2:] = [100.0, 113.9499]
+        self.assertEqual(self.run_main(lambda *a, **kw: self.series), 0)
+        data = json.loads(self.path.read_text())
+        basket = data['baskets'][0]
+        for row in [data['indices'][0], basket, *basket['members']]:
+            self.assertEqual(row['d1'], 13.95)
+            self.assertEqual(row['d1_text'], '+13.9%')
+        self.assertIn('+13.9%', data['summary']['facts'][-1])
+
+    def test_fcn_whole_percent_uses_the_original_drawdown(self):
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        days = [start + timedelta(days=i) for i in range(252)]
+        dates = [day.date().isoformat() for day in days]
+        times = [day.timestamp() for day in days]
+        closes = [100.0] * 251 + [52.5001]
+        series = m.Series(closes, dates, times, closes, closes, dict(zip(dates, times)), 'UTC')
+        self.assertEqual(self.run_main(lambda *a, **kw: series), 0)
+        data = json.loads(self.path.read_text())
+        member = data['baskets'][0]['members'][0]
+        stressed = data['fcn']['stressed'][0]
+        self.assertEqual((member['dd52'], member['dd52_text']), (-47.5, '-47.5%'))
+        self.assertEqual((stressed['dd52'], stressed['dd52_text']), (-47.5, '-47%'))
 
     def test_atomic_replace_failure_preserves_old_bytes(self):
         with mock.patch.object(m.os, 'replace', side_effect=OSError('injected')):
@@ -388,8 +425,9 @@ class PipelineTests(unittest.TestCase):
 
 class NarrativeTests(unittest.TestCase):
     def baskets(self):
-        return [dict(key='ai_infra', zh_short='AI', d1=2, source_date='2026-10-29', d1_start_date='2026-10-28'),
-                dict(key='semis_hbm', zh_short='Semis', d1=1, source_date='2026-10-29', d1_start_date='2026-10-28')]
+        return [dict(key=key, zh_short=name, source_date='2026-10-29', d1_start_date='2026-10-28',
+                     **m.percent_fields('d1', value))
+                for key, name, value in [('ai_infra', 'AI', 2), ('semis_hbm', 'Semis', 1)]]
 
     def test_matching_basket_intervals_can_compare(self):
         result = m.build_summary([], self.baskets(), [])
@@ -411,14 +449,58 @@ class NarrativeTests(unittest.TestCase):
         self.assertFalse(any(f.startswith('研究籃子全數') for f in result['facts']))
 
     def test_unknown_asia_and_ma_coverage_are_explicit(self):
-        indices = [dict(code='TAIEX', name='Taiwan', d1=-1, ma20_gap=-1, last=100),
-                   dict(code='N225', name='Japan', d1=-1, ma20_gap=-1, last=100),
+        indices = [dict(code='TAIEX', name='Taiwan', ma20_gap=-1, last=100, **m.percent_fields('d1', -1)),
+                   dict(code='N225', name='Japan', ma20_gap=-1, last=100, **m.percent_fields('d1', -1)),
                    dict(code='KS11', name='Korea', d1=None, ma20_gap=None, last=100)]
         result = m.build_summary(indices, [], [])
         self.assertTrue(any('可計算日變動的亞洲市場全面收低' in f for f in result['facts']))
         self.assertTrue(any('有完整月線資料的 2 個指數' in f for f in result['facts']))
 
 
+class DisplayTests(unittest.TestCase):
+    def test_percentages_round_original_values_once(self):
+        for value, expected in [(13.9501, '+14.0%'), (13.9449, '+13.9%'), (13.9499, '+13.9%'),
+                                (-48.1499, '-48.1%'), (-48.15, '-48.2%'), (-48.1501, '-48.2%'),
+                                (0.45, '+0.5%'), (0.05, '+0.1%'), (-0.05, '-0.1%')]:
+            with self.subTest(value=value):
+                self.assertEqual(m.percent_text(value), expected)
+
+    def test_flat_and_missing_use_neutral_color_and_distinct_prose(self):
+        for value, expected, prose in [(-0.04, '0.0%', '持平'), (0.04, '0.0%', '持平'),
+                                       (-0.0499, '0.0%', '持平'), (0.0499, '0.0%', '持平'),
+                                       (None, '—', '資料未取得')]:
+            with self.subTest(value=value):
+                fields = m.percent_fields('d1', value)
+                self.assertEqual(fields['d1_text'], expected)
+                self.assertEqual(fields['d1_sign'], 0)  # Template's mb-flat class
+                self.assertEqual(m.describe(fields['d1_text']), prose)
+        macro = m.macro_row('FX', 'FX', 'price', [100, 99.96])
+        self.assertEqual((macro['d1'], macro['sign']), ('0.0%', 0))
+
+    def test_summary_uses_the_display_string_for_each_index(self):
+        date = dict(source_date='2026-10-29', d1_start_date='2026-10-28', last=100)
+        sox = dict(code='SOX', **date, **m.percent_fields('d1', 13.9501))
+        nasdaq = dict(code='IXIC', **date, **m.percent_fields('d1', -48.15))
+        facts = m.build_summary([sox, nasdaq], [], [])['facts'][0]
+        self.assertIn(f"上漲 {sox['d1_text']}", facts)
+        self.assertIn(f"下跌 {nasdaq['d1_text']}", facts)
+
+    def test_integer_levels_have_separators_and_round_once(self):
+        self.assertEqual(m.integer_text(24311.5), '24,312')
+        self.assertEqual(m.integer_text(24311.4999), '24,311')
+        self.assertEqual(m.integer_text(None), '—')
+        self.assertEqual(m.move([24000, 24311.4999])['last_text'], '24,311')
+        self.assertEqual(m.moving_averages([24311.4999] * 20)['ma20_text'], '24,311')
+
+    def test_indicator_bar_labels_and_heights_are_strings(self):
+        series = [{'value': 100}, {'value': 101.25}, {'value': 102.5}]
+        format_indicator_series(series)
+        self.assertEqual([point['value_text'] for point in series], ['100', '101.25', '102.5'])
+        self.assertEqual([point['height_text'] for point in series], ['12%', '50%', '88%'])
+        single = [{'value': 1.0}]
+        format_indicator_series(single)
+        self.assertEqual((single[0]['value_text'], single[0]['height_text']), ('1', '12%'))
+
+
 if __name__ == '__main__':
-    with mock.patch.object(socket, 'socket', side_effect=AssertionError('network forbidden in offline tests')):
-        unittest.main(verbosity=2)
+    unittest.main(verbosity=2)

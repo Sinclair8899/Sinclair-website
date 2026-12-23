@@ -2,6 +2,7 @@
 {{/* Read from assets/, not data/: the daily_crawl workflow writes a .md into
      data/ which breaks Hugo's data loader for the whole site. */}}
 {{- $d := false }}
+{{- $changeClasses := slice "mb-down" "mb-flat" "mb-up" }}
 {{- with resources.Get "market_brief.json" }}{{ $d = . | transform.Unmarshal }}{{ end }}
 {{- $ind := false }}
 {{- with resources.Get "indicators.json" }}{{ $ind = . | transform.Unmarshal }}{{ end }}
@@ -100,25 +101,25 @@
           {{- range . }}
           <tr>
             <td>{{ .name }}<span class="mb-code">{{ .code }}</span><small class="mb-asof">資料日 {{ .source_date }}</small></td>
-            <td>{{ lang.FormatNumber 0 .last }}</td>
-            <td class="{{ if eq .d1 nil }}mb-flat{{ else if gt .d1 0.0 }}mb-up{{ else if lt .d1 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-              {{ if eq .d1 nil }}—{{ else }}{{ if gt .d1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .d1 }}%{{ end }}</td>
-            <td class="{{ if eq .w1 nil }}mb-flat{{ else if gt .w1 0.0 }}mb-up{{ else if lt .w1 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-              {{ if eq .w1 nil }}—{{ else }}{{ if gt .w1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .w1 }}%{{ end }}</td>
-            <td class="{{ if eq .ma20_gap nil }}mb-flat{{ else if gt .ma20_gap 0.0 }}mb-up{{ else if lt .ma20_gap 0.0 }}mb-down{{ else }}mb-flat{{ end }}"
-                {{ with .ma20 }}title="月線 {{ lang.FormatNumber 0 . }}"{{ end }}>
-              {{ if eq .ma20_gap nil }}—{{ else }}{{ if gt .ma20_gap 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .ma20_gap }}%{{ end }}</td>
-            <td class="{{ if eq .ma60_gap nil }}mb-flat{{ else if gt .ma60_gap 0.0 }}mb-up{{ else if lt .ma60_gap 0.0 }}mb-down{{ else }}mb-flat{{ end }}"
-                {{ with .ma60 }}title="季線 {{ lang.FormatNumber 0 . }}"{{ end }}>
-              {{ if eq .ma60_gap nil }}—{{ else }}{{ if gt .ma60_gap 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .ma60_gap }}%{{ end }}</td>
-            <td class="{{ if eq .ma120_gap nil }}mb-flat{{ else if gt .ma120_gap 0.0 }}mb-up{{ else if lt .ma120_gap 0.0 }}mb-down{{ else }}mb-flat{{ end }}"
-                {{ with .ma120 }}title="半年線 {{ lang.FormatNumber 0 . }}"{{ end }}>
-              {{ if eq .ma120_gap nil }}—{{ else }}{{ if gt .ma120_gap 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .ma120_gap }}%{{ end }}</td>
-            <td class="{{ if eq .ma240_gap nil }}mb-flat{{ else if gt .ma240_gap 0.0 }}mb-up{{ else if lt .ma240_gap 0.0 }}mb-down{{ else }}mb-flat{{ end }}"
-                {{ with .ma240 }}title="年線 {{ lang.FormatNumber 0 . }}"{{ end }}>
-              {{ if eq .ma240_gap nil }}—{{ else }}{{ if gt .ma240_gap 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .ma240_gap }}%{{ end }}</td>
-            <td class="{{ if eq .dd52 nil }}mb-flat{{ else if lt .dd52 0.0 }}mb-down{{ else }}mb-flat{{ end }}" title="距 52 週收盤高點">
-              {{ if eq .dd52 nil }}—{{ else }}{{ lang.FormatNumber 1 .dd52 }}%{{ end }}</td>
+            <td>{{ .last_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .d1_sign)) }}">
+              {{ .d1_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .w1_sign)) }}">
+              {{ .w1_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .ma20_gap_sign)) }}"
+                {{ if ne .ma20 nil }}title="月線 {{ .ma20_text }}"{{ end }}>
+              {{ .ma20_gap_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .ma60_gap_sign)) }}"
+                {{ if ne .ma60 nil }}title="季線 {{ .ma60_text }}"{{ end }}>
+              {{ .ma60_gap_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .ma120_gap_sign)) }}"
+                {{ if ne .ma120 nil }}title="半年線 {{ .ma120_text }}"{{ end }}>
+              {{ .ma120_gap_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .ma240_gap_sign)) }}"
+                {{ if ne .ma240 nil }}title="年線 {{ .ma240_text }}"{{ end }}>
+              {{ .ma240_gap_text }}</td>
+            <td class="{{ index $changeClasses (add 1 (int .dd52_sign)) }}" title="距 52 週收盤高點">
+              {{ .dd52_text }}</td>
           </tr>
           {{- end }}
         </tbody>
@@ -154,14 +155,14 @@
            drops to a secondary label. `or` keeps pre-zh_short JSON rendering. */}}
       {{- $primary := or .zh_short .name }}
       <span class="nm">{{ $primary }}{{ if ne $primary .name }}<span class="zh">{{ .name }}</span>{{ end }}</span>
-      <span class="chg {{ if eq .d1 nil }}mb-flat{{ else if gt .d1 0.0 }}mb-up{{ else if lt .d1 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-        {{ if eq .d1 nil }}—{{ else }}{{ if gt .d1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .d1 }}%{{ end }}</span>
+      <span class="chg {{ index $changeClasses (add 1 (int .d1_sign)) }}">
+        {{ .d1_text }}</span>
       <span class="note">
         {{- with .note }}{{ . }}<br>{{ end }}
         共同資料日 {{ .source_date }} · 1D 自 {{ .d1_start_date }} / 1W 自 {{ .w1_start_date }}<br>
         {{ .count }} 檔成分 · 可計算日變動 {{ .return_covered }} 檔 · 漲 {{ .advancers }} / 跌 {{ .decliners }}
         · 年線資料完整 {{ .ma240_covered }} 檔 / 回撤資料完整 {{ .dd52_covered }} 檔
-         · 1W {{ if eq .w1 nil }}—{{ else }}{{ if gt .w1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .w1 }}%{{ end }}
+         · 1W {{ .w1_text }}
         {{- with .below_ma240 }} · {{ . }} 檔位於年線之下{{ end }}
         {{- with .halved }} · {{ . }} 檔回撤逾 50%{{ end }}
         · 相關論述:<a href="{{ .thesis_url }}">{{ .thesis }}</a>
@@ -174,14 +175,14 @@
               {{- range . }}
               <tr>
                 <td>{{ .label }}<span class="mb-code">{{ .ticker }}</span><small class="mb-asof">資料日 {{ .source_date }}</small></td>
-                <td class="{{ if eq .d1 nil }}mb-flat{{ else if gt .d1 0.0 }}mb-up{{ else if lt .d1 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-                  {{ if eq .d1 nil }}—{{ else }}{{ if gt .d1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .d1 }}%{{ end }}</td>
-                <td class="{{ if eq .w1 nil }}mb-flat{{ else if gt .w1 0.0 }}mb-up{{ else if lt .w1 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-                  {{ if eq .w1 nil }}—{{ else }}{{ if gt .w1 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .w1 }}%{{ end }}</td>
-                <td class="{{ if eq .ma240_gap nil }}mb-flat{{ else if gt .ma240_gap 0.0 }}mb-up{{ else if lt .ma240_gap 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-                  {{ if eq .ma240_gap nil }}—{{ else }}{{ if gt .ma240_gap 0.0 }}+{{ end }}{{ lang.FormatNumber 1 .ma240_gap }}%{{ end }}</td>
-                <td class="{{ if eq .dd52 nil }}mb-flat{{ else if lt .dd52 0.0 }}mb-down{{ else }}mb-flat{{ end }}">
-                  {{ if eq .dd52 nil }}—{{ else }}{{ lang.FormatNumber 1 .dd52 }}%{{ end }}</td>
+                <td class="{{ index $changeClasses (add 1 (int .d1_sign)) }}">
+                  {{ .d1_text }}</td>
+                <td class="{{ index $changeClasses (add 1 (int .w1_sign)) }}">
+                  {{ .w1_text }}</td>
+                <td class="{{ index $changeClasses (add 1 (int .ma240_gap_sign)) }}">
+                  {{ .ma240_gap_text }}</td>
+                <td class="{{ index $changeClasses (add 1 (int .dd52_sign)) }}">
+                  {{ .dd52_text }}</td>
               </tr>
               {{- end }}
             </tbody>
@@ -201,7 +202,7 @@
     <div class="mb-eyebrow">深度回撤觀察 Deep Drawdown Watch<span class="mb-tag">代理指標</span></div>
     <p>
       追蹤 {{ .tracked }} 檔成分股,其中 {{ .assessed }} 檔回撤資料完整;在可計算者中,<strong>{{ .dd35 }}</strong> 檔距 52 週高點回撤逾 35%,{{ .dd45 }} 檔逾 45%,{{ .dd50 }} 檔逾 50%。
-      {{- with .stressed }}<br>回撤逾 35% 名單:{{ range $i, $s := . }}{{ if $i }}、{{ end }}{{ index (split $s.label " · ") 0 }}({{ lang.FormatNumber 0 $s.dd52 }}%){{ end }}。{{ end }}
+      {{- with .stressed }}<br>回撤逾 35% 名單:{{ range $i, $s := . }}{{ if $i }}、{{ end }}{{ index (split $s.label " · ") 0 }}({{ $s.dd52_text }}){{ end }}。{{ end }}
     </p>
     <p class="mb-indintro">註:此回撤區間正是典型 FCN 的 knock-in 障礙所在(多設於期初價的 55–65%;各合約期初點位為私有資訊,本欄為區間代理,非實際接股統計)。相關論述:<a href="/blog/">When Winning Streaks Mislead</a>——長期無接股紀錄不代表低風險,狀態轉換才是主要定價變數。</p>
     {{- end }}
@@ -217,14 +218,11 @@
         <span class="mb-ind-val">{{ .headline }}</span>
       </div>
       {{- with .series }}
-      {{- $max := -9e99 }}{{ $min := 9e99 }}
-      {{- range . }}{{ if gt .value $max }}{{ $max = .value }}{{ end }}{{ if lt .value $min }}{{ $min = .value }}{{ end }}{{ end }}
-      {{- $span := sub $max $min }}{{ if le $span 0.0 }}{{ $span = 1.0 }}{{ end }}
       <div class="mb-bars">
         {{- range . }}
         <div class="mb-bar{{ if .partial }} is-partial{{ end }}"
-             title="{{ .label }}: {{ .value }} {{ $ind_item.value_unit }}{{ if .partial }} (未完整){{ end }}">
-          <span class="mb-bar-fill" style="height:{{ math.Round (add 12.0 (mul (div (sub .value $min) $span) 76.0)) }}%"></span>
+             title="{{ .label }}: {{ .value_text }} {{ $ind_item.value_unit }}{{ if .partial }} (未完整){{ end }}">
+          <span class="mb-bar-fill" style="height:{{ .height_text }}"></span>
           <span class="mb-bar-lab">{{ .label }}{{ if .partial }}*{{ end }}</span>
         </div>
         {{- end }}

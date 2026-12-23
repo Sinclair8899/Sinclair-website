@@ -13,55 +13,73 @@
           "label": "2018",
           "value": 21.94,
           "count": 24,
-          "partial": false
+          "partial": false,
+          "value_text": "21.94",
+          "height_text": "12%"
         },
         {
           "label": "2019",
           "value": 23.03,
           "count": 38,
-          "partial": false
+          "partial": false,
+          "value_text": "23.03",
+          "height_text": "28%"
         },
         {
           "label": "2020",
           "value": 23.5,
           "count": 33,
-          "partial": false
+          "partial": false,
+          "value_text": "23.5",
+          "height_text": "36%"
         },
         {
           "label": "2021",
           "value": 24.31,
           "count": 62,
-          "partial": false
+          "partial": false,
+          "value_text": "24.31",
+          "height_text": "48%"
         },
         {
           "label": "2022",
           "value": 24.44,
           "count": 60,
-          "partial": false
+          "partial": false,
+          "value_text": "24.44",
+          "height_text": "50%"
         },
         {
           "label": "2023",
           "value": 25.7,
           "count": 65,
-          "partial": false
+          "partial": false,
+          "value_text": "25.7",
+          "height_text": "69%"
         },
         {
           "label": "2024",
           "value": 25.58,
           "count": 46,
-          "partial": false
+          "partial": false,
+          "value_text": "25.58",
+          "height_text": "67%"
         },
         {
           "label": "2025",
           "value": 26.7,
           "count": 41,
-          "partial": false
+          "partial": false,
+          "value_text": "26.7",
+          "height_text": "84%"
         },
         {
           "label": "2026",
           "value": 26.97,
           "count": 30,
-          "partial": true
+          "partial": true,
+          "value_text": "26.97",
+          "height_text": "88%"
         }
       ],
       "value_unit": "log₁₀ FLOP",
@@ -79,25 +97,33 @@
           "label": "2023",
           "value": 3,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "3",
+          "height_text": "12%"
         },
         {
           "label": "2024",
           "value": 6,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "6",
+          "height_text": "69%"
         },
         {
           "label": "2025",
           "value": 6,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "6",
+          "height_text": "69%"
         },
         {
           "label": "2026",
           "value": 7,
           "count": null,
-          "partial": true
+          "partial": true,
+          "value_text": "7",
+          "height_text": "88%"
         }
       ],
       "value_unit": "機構數",
@@ -115,73 +141,97 @@
           "label": "24/11",
           "value": 101.3,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "101.3",
+          "height_text": "51%"
         },
         {
           "label": "25/01",
           "value": 100.8,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "100.8",
+          "height_text": "45%"
         },
         {
           "label": "25/03",
           "value": 99.7,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "99.7",
+          "height_text": "31%"
         },
         {
           "label": "25/05",
           "value": 98.6,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "98.6",
+          "height_text": "17%"
         },
         {
           "label": "25/07",
           "value": 98.2,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "98.2",
+          "height_text": "12%"
         },
         {
           "label": "25/09",
           "value": 98.7,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "98.7",
+          "height_text": "18%"
         },
         {
           "label": "25/11",
           "value": 99.6,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "99.6",
+          "height_text": "30%"
         },
         {
           "label": "26/01",
           "value": 100.4,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "100.4",
+          "height_text": "40%"
         },
         {
           "label": "26/03",
           "value": 100.9,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "100.9",
+          "height_text": "46%"
         },
         {
           "label": "26/05",
           "value": 102.1,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "102.1",
+          "height_text": "61%"
         },
         {
           "label": "26/07",
           "value": 103.2,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "103.2",
+          "height_text": "75%"
         },
         {
           "label": "26/09",
           "value": 104.2,
           "count": null,
-          "partial": false
+          "partial": false,
+          "value_text": "104.2",
+          "height_text": "88%"
         }
       ],
       "value_unit": "指數(不含趨勢)",

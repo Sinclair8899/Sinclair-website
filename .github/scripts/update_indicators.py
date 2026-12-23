@@ -28,6 +28,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import os
 import sys
 import urllib.request
@@ -322,7 +323,6 @@ def frontier_compute(rows) -> dict | None:
 
 
 def _log10(x: float) -> float:
-    import math
     return math.log10(x)
 
 
@@ -394,6 +394,20 @@ def compute_efficiency(rows) -> dict | None:
         "note": ("達到 1e25 FLOP 訓練規模的機構數量,反映前沿能力的擴散速度。"
                  "擴散越快,該規模本身可收取的租金越薄。" + caveat),
     }
+
+
+def format_indicator_series(series):
+    """Add the labels and bar heights consumed by the Market Brief template."""
+    if not series:
+        return
+    low = min(point["value"] for point in series)
+    high = max(point["value"] for point in series)
+    span = high - low or 1.0
+    for point in series:
+        value = point["value"]
+        point["value_text"] = str(value).removesuffix(".0")
+        height = math.floor(12.0 + (value - low) / span * 76.0 + 0.5)
+        point["height_text"] = f"{height}%"
 
 
 def main() -> int:
@@ -485,6 +499,8 @@ def main() -> int:
         print("ERROR: no indicators produced; leaving previous file in place", file=sys.stderr)
         return 1
 
+    for indicator in indicators:
+        format_indicator_series(indicator["series"])
     out = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),

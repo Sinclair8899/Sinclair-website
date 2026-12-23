@@ -30,6 +30,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
+from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Sinclair-website-brief/1.0"
@@ -335,17 +336,57 @@ def pct(new: float, old: float):
     return None if not old else (new - old) / old * 100.0
 
 
-def move(closes):
-    """1-day and 1-week (5 sessions) percentage moves plus a sparkline series."""
+def percent_text(value, *, places=1):
+    """Round the original value once. At one decimal, |value| < 0.05 is flat."""
+    if value is None:
+        return "—"
+    step = Decimal(1).scaleb(-places)
+    rounded = Decimal(str(value)).quantize(step, rounding=ROUND_HALF_UP)
+    return f"{rounded:+f}%" if rounded else f"{abs(rounded):f}%"
+
+
+def percent_sign(text):
+    return 1 if text.startswith("+") else -1 if text.startswith("-") else 0
+
+
+def percent_fields(key, value):
+    text = percent_text(value)
+    return {key: None if value is None else round(value, 2),
+            f"{key}_text": text, f"{key}_sign": percent_sign(text)}
+
+
+def integer_text(value):
+    if value is None:
+        return "—"
+    return f"{Decimal(str(value)).quantize(Decimal(1), rounding=ROUND_HALF_UP):,f}"
+
+
+def returns(closes):
     last = closes[-1]
     d1 = pct(last, closes[-2]) if len(closes) >= 2 and closes[-2] is not None else None
     w1 = pct(last, closes[-6]) if len(closes) >= 6 and all(c is not None for c in closes[-6:]) else None
+    return d1, w1
+
+
+def move(closes):
+    """1-day and 1-week (5 sessions) percentage moves plus a sparkline series."""
+    last = closes[-1]
+    d1, w1 = returns(closes)
     return {
         "last": round(last, 2),
-        "d1": None if d1 is None else round(d1, 2),
-        "w1": None if w1 is None else round(w1, 2),
+        "last_text": integer_text(last),
+        **percent_fields("d1", d1),
+        **percent_fields("w1", w1),
         "spark": [None if c is None else round(c, 4) for c in closes[-15:]],
     }
+
+
+def moving_average(closes, window):
+    recent = closes[-window:]
+    if len(recent) < window or any(c is None for c in recent):
+        return None, None
+    avg = sum(recent) / window
+    return avg, pct(closes[-1], avg)
 
 
 def moving_averages(closes):
@@ -358,13 +399,10 @@ def moving_averages(closes):
     """
     out = {}
     for label, window in (("ma20", 20), ("ma60", 60), ("ma120", 120), ("ma240", 240)):
-        if len(closes) >= window and all(c is not None for c in closes[-window:]):
-            avg = sum(closes[-window:]) / window
-            out[label] = round(avg, 2)
-            out[label + "_gap"] = round((closes[-1] - avg) / avg * 100.0, 2)
-        else:
-            out[label] = None
-            out[label + "_gap"] = None
+        avg, gap = moving_average(closes, window)
+        out[label] = None if avg is None else round(avg, 2)
+        out[label + "_text"] = integer_text(avg)
+        out.update(percent_fields(label + "_gap", gap))
     return out
 
 
@@ -378,7 +416,7 @@ def drawdown_52w(closes):
     if len(closes) < 252 or any(c is None for c in closes[-252:]):
         return None
     high = max(closes[-252:])
-    return round((closes[-1] - high) / high * 100.0, 2)
+    return pct(closes[-1], high)
 
 
 def macro_row(name, code, kind, closes):
@@ -395,8 +433,10 @@ def macro_row(name, code, kind, closes):
         w1 = None if week is None else f"{last - week:+.1f}"
     else:
         value = f"{last:,.2f}"
-        d1 = None if prev is None else f"{pct(last, prev):+.1f}%"
-        w1 = None if week is None else f"{pct(last, week):+.1f}%"
+        d1 = None if prev is None else percent_text(pct(last, prev))
+        w1 = None if week is None else percent_text(pct(last, week))
+        return {"name": name, "code": code, "value": value, "d1": d1, "w1": w1,
+                "sign": percent_sign(d1 or ""), "wsign": percent_sign(w1 or "")}
     return {"name": name, "code": code, "value": value, "d1": d1, "w1": w1,
             "sign": 0 if prev is None else (1 if last > prev else (-1 if last < prev else 0)),
             "wsign": 0 if week is None else (1 if last > week else (-1 if last < week else 0))}
@@ -421,12 +461,13 @@ def intraday_ma_event(index):
     return None
 
 
-def describe(value, up="上漲", down="下跌", flat="持平", threshold=0.05):
-    if value is None:
+def describe(text):
+    if text == "—":
         return "資料未取得"
-    if abs(value) < threshold:
-        return flat
-    return f"{up} {abs(value):.1f}%" if value > 0 else f"{down} {abs(value):.1f}%"
+    sign = percent_sign(text)
+    if not sign:
+        return "持平"
+    return f"{'上漲' if sign > 0 else '下跌'} {text}"
 
 
 def build_summary(indices, baskets, warnings):
@@ -441,19 +482,19 @@ def build_summary(indices, baskets, warnings):
     facts = []
 
     if sox and sox["d1"] is not None:
-        line = f"費城半導體指數{describe(sox['d1'])}"
+        line = f"費城半導體指數{describe(sox['d1_text'])}"
         if (ixic and ixic["d1"] is not None
                 and (sox["source_date"], sox["d1_start_date"]) == (ixic["source_date"], ixic["d1_start_date"])):
             gap = sox["d1"] - ixic["d1"]
             rel = "領先" if gap > 0.15 else ("落後" if gap < -0.15 else "同步")
-            line += f",相對 Nasdaq({describe(ixic['d1'])}){rel}"
+            line += f",相對 Nasdaq({describe(ixic['d1_text'])}){rel}"
         facts.append(line + "。")
 
     asia = [by_code[c] for c in ("TAIEX", "N225", "KS11") if c in by_code and by_code[c]["d1"] is not None]
     if asia:
         facts.append("亞洲市場以下列各自最新已完成資料日為準。")
-        ups = [a for a in asia if a["d1"] > 0.05]
-        downs = [a for a in asia if a["d1"] < -0.05]
+        ups = [a for a in asia if a["d1_sign"] > 0]
+        downs = [a for a in asia if a["d1_sign"] < 0]
         # "全面" must mean every tracked market moved that way -- a flat index
         # is excluded from ups/downs, so guard on the full count.
         if ups and downs:
@@ -490,17 +531,18 @@ def build_summary(indices, baskets, warnings):
         facts.append("研究籃子的已完成資料區間不同,本次不直接比較強弱。")
     if ranked and comparable_baskets:
         top, bottom = ranked[0], ranked[-1]
+        top_text, bottom_text = describe(top["d1_text"]), describe(bottom["d1_text"])
         # Prose uses the Chinese short names; the English basket names stay in
         # the basket section where they render as secondary labels.
         if top["key"] == bottom["key"]:
-            facts.append(f"{top['zh_short']}{describe(top['d1'])}。")
-        elif top["d1"] < -0.05:
+            facts.append(f"{top['zh_short']}{top_text}。")
+        elif all(b["d1_sign"] < 0 for b in ranked):
             # Everything is down: rank by damage, not by "strength".
-            facts.append(f"{basket_scope}全數收低,{bottom['zh_short']}跌幅最大({describe(bottom['d1'])}),{top['zh_short']}跌幅最小({describe(top['d1'])})。")
-        elif bottom["d1"] > 0.05:
-            facts.append(f"{basket_scope}全數收高,{top['zh_short']}漲幅最大({describe(top['d1'])}),{bottom['zh_short']}漲幅最小({describe(bottom['d1'])})。")
+            facts.append(f"{basket_scope}全數收低,{bottom['zh_short']}跌幅最大({bottom_text}),{top['zh_short']}跌幅最小({top_text})。")
+        elif all(b["d1_sign"] > 0 for b in ranked):
+            facts.append(f"{basket_scope}全數收高,{top['zh_short']}漲幅最大({top_text}),{bottom['zh_short']}漲幅最小({bottom_text})。")
         else:
-            facts.append(f"{basket_scope}中,{top['zh_short']}表現最強({describe(top['d1'])}),{bottom['zh_short']}最弱({describe(bottom['d1'])})。")
+            facts.append(f"{basket_scope}中,{top['zh_short']}表現最強({top_text}),{bottom['zh_short']}最弱({bottom_text})。")
 
     lens = None
     infra = next((b for b in baskets if b["key"] == "ai_infra"), None)
@@ -510,7 +552,7 @@ def build_summary(indices, baskets, warnings):
         spread = infra["d1"] - semis["d1"]
         # "Relative" language must survive days when both legs fall, so phrase it
         # as outperformance/resilience rather than "strength".
-        both_down = infra["d1"] < -0.05 and semis["d1"] < -0.05
+        both_down = infra["d1_sign"] < 0 and semis["d1_sign"] < 0
         if spread > 0.3:
             lens = (("基礎設施籃子跌幅小於半導體籃子" if both_down else "基礎設施籃子相對半導體籃子走強")
                     + ",與《After Memory》所描述的方向一致:"
@@ -543,7 +585,7 @@ def main(repo=None, now=None) -> int:
         indices.append({"name": name, "code": code, **series.provenance(),
                         "day_high": None if day_high is None else round(day_high, 2),
                         "day_low": None if day_low is None else round(day_low, 2),
-                        "dd52": drawdown_52w(closes),
+                        **percent_fields("dd52", drawdown_52w(closes)),
                         **move(closes), **moving_averages(closes)})
 
     macro = []
@@ -555,8 +597,10 @@ def main(repo=None, now=None) -> int:
         macro.append({**macro_row(name, code, kind, series.closes), **series.provenance()})
 
     baskets = []
+    drawdowns = {}
     for spec in BASKETS:
-        moves, members, missing = [], [], []
+        raw_returns = {"d1": [], "w1": []}
+        members, missing = [], []
         fetched = []
         for ticker, label in spec["members"]:
             series = fetch_series(ticker, now=now)
@@ -580,36 +624,44 @@ def main(repo=None, now=None) -> int:
             if closes[-1] is None:
                 warnings.append(f"{spec['name']} {ticker} 共同資料日缺值")
                 continue
-            m = move([by_date[d] for d in common])
-            moves.append(m)
+            d1, w1 = returns([by_date[d] for d in common])
+            raw_returns["d1"].append(d1)
+            raw_returns["w1"].append(w1)
+            drawdown = drawdown_52w(closes)
+            drawdowns.setdefault(ticker, drawdown)
+            _, ma240_gap = moving_average(closes, 240)
             # Constituents are published so the basket number is auditable
             # rather than a black box the reader has to take on trust. The
             # per-member 年線 gap turns "many stocks broke their yearly line"
             # from an impression into a countable statement.
             members.append({"ticker": ticker, "label": label, **series.provenance(),
                             "d1_start_date": common[-2], "w1_start_date": common[-6],
-                            "d1": m["d1"], "w1": m["w1"],
-                            "dd52": drawdown_52w(closes),
-                            "ma240_gap": moving_averages(closes).get("ma240_gap")})
-        if not moves:
+                            **percent_fields("d1", d1), **percent_fields("w1", w1),
+                            **percent_fields("dd52", drawdown),
+                            **percent_fields("ma240_gap", ma240_gap)})
+        if not members:
             warnings.append(f"{spec['name']} 無可用成分,已略過")
             continue
-        d1_vals = [m["d1"] for m in moves if m["d1"] is not None]
-        d1 = sum(d1_vals) / len(moves) if len(d1_vals) == len(moves) else None
-        w1_vals = [m["w1"] for m in moves if m["w1"] is not None]
+        basket_returns = {}
+        for key, values in raw_returns.items():
+            complete = all(value is not None for value in values)
+            raw_mean = sum(values) / len(values) if complete else None
+            basket_returns.update(percent_fields(key, raw_mean))
+            # Keep the existing numeric aggregate for calculations and ranking.
+            if complete:
+                basket_returns[key] = round(sum(m[key] for m in members) / len(members), 2)
         members.sort(key=lambda x: x["d1"] if x["d1"] is not None else -math.inf, reverse=True)
         baskets.append({
             "key": spec["key"], "name": spec["name"],
             "zh_short": spec["zh_short"], "zh": spec["zh"],
             "note": spec.get("note", ""),
             "thesis": spec["thesis"], "thesis_url": spec["thesis_url"],
-            "count": len(moves),
+            "count": len(members),
             "source_date": common[-1], "d1_start_date": common[-2], "w1_start_date": common[-6],
-            "d1": None if d1 is None else round(d1, 2),
-            "w1": round(sum(w1_vals) / len(w1_vals), 2) if len(w1_vals) == len(moves) else None,
-            "return_covered": len(d1_vals),
-            "advancers": sum(1 for m in moves if m["d1"] is not None and m["d1"] > 0),
-            "decliners": sum(1 for m in moves if m["d1"] is not None and m["d1"] < 0),
+            **basket_returns,
+            "return_covered": sum(m["d1"] is not None for m in members),
+            "advancers": sum(1 for m in members if m["d1"] is not None and m["d1"] > 0),
+            "decliners": sum(1 for m in members if m["d1"] is not None and m["d1"] < 0),
             "ma240_covered": sum(mm["ma240_gap"] is not None for mm in members),
             "dd52_covered": sum(mm["dd52"] is not None for mm in members),
             "below_ma240": sum(1 for mm in members
@@ -658,7 +710,8 @@ def main(repo=None, now=None) -> int:
         "dd35": len(stressed),
         "dd45": sum(1 for mm in stressed if mm["dd52"] <= -45.0),
         "dd50": sum(1 for mm in stressed if mm["dd52"] <= -50.0),
-        "stressed": [{"ticker": mm["ticker"], "label": mm["label"], "dd52": mm["dd52"]}
+        "stressed": [{"ticker": mm["ticker"], "label": mm["label"], "dd52": mm["dd52"],
+                      "dd52_text": percent_text(drawdowns[mm["ticker"]], places=0)}
                      for mm in stressed],
     }
 
