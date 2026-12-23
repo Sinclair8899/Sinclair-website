@@ -1,24 +1,30 @@
 {{- define "main" }}
 {{/* Read from assets/, not data/: the daily_crawl workflow writes a .md into
      data/ which breaks Hugo's data loader for the whole site. */}}
+{{- $check := dict }}
+{{- with resources.Get "market_brief_status.json" }}{{ $check = . | transform.Unmarshal }}{{ end }}
+{{- $paused := eq $check.state "paused" }}
 {{- $d := false }}
 {{- $changeClasses := slice "mb-down" "mb-flat" "mb-up" }}
-{{- with resources.Get "market_brief.json" }}{{ $d = . | transform.Unmarshal }}{{ end }}
+{{- if not $paused }}
+  {{- with resources.Get "market_brief.json" }}{{ $d = . | transform.Unmarshal }}{{ end }}
+{{- end }}
 {{- $ind := false }}
 {{- with resources.Get "indicators.json" }}{{ $ind = . | transform.Unmarshal }}{{ end }}
 
 <style>
   .mb-status{padding:.75rem 1rem;border-left:4px solid var(--secondary);background:var(--code-bg);
     font-size:.9rem;line-height:1.6;margin-bottom:1rem}
-  .mb-status-retained{border-color:#d89424}
+  .mb-status-retained,.mb-status-paused{border-color:#d89424}
   .mb-status time{display:block;font-size:.84rem;color:var(--secondary)}
-  .mb-meta{color:var(--secondary);font-size:.82rem;margin:-.4rem 0 1.6rem}
-  .mb-meta .sep{margin:0 .4rem}
   .mb-tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
     color:var(--secondary);border:1px solid var(--border);border-radius:3px;padding:.03rem .4rem;
     vertical-align:middle;margin-left:.4rem}
   .mb-eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);
     margin:2.2rem 0 .7rem;font-weight:600}
+  {{- if $d }}
+  .mb-meta{color:var(--secondary);font-size:.82rem;margin:-.4rem 0 1.6rem}
+  .mb-meta .sep{margin:0 .4rem}
   .mb-brief{border-left:3px solid var(--border);padding:.1rem 0 .1rem 1.1rem;margin:0}
   .mb-brief p{margin:.6rem 0}
   .mb-lens{color:var(--secondary)}
@@ -52,6 +58,7 @@
   .mb-mtable td:first-child{text-align:left;padding-left:0;white-space:normal;color:var(--content)}
   .mb-mtable tr:last-child td{border-bottom:none}
   .mb-mnote{font-size:.72rem;color:var(--secondary);margin:.1rem 0 .2rem}
+  {{- end }}
   .mb-indintro{color:var(--secondary);font-size:.88rem;margin:0 0 1rem}
   .mb-ind{padding:1rem 0;border-bottom:1px solid var(--border)}
   .mb-ind-head{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;flex-wrap:wrap}
@@ -78,12 +85,19 @@
 <article class="post-single">
   <header class="post-header">
     <h1 class="post-title">{{ .Title }}</h1>
-    {{- with .Params.subtitle }}<p class="post-description">{{ . }}</p>{{ end }}
+    {{- if $paused }}
+    <div class="mb-status mb-status-paused" role="status">
+      <strong>Market Brief 暫停更新。</strong>我們正在重新審查市場資料來源的使用授權，確認合規後再恢復。<br>
+      <span lang="en">Market Brief updates are paused while we review our market data licenses.</span>
+      <time datetime="{{ $check.paused_utc }}">暫停於 {{ (time.AsTime $check.paused_utc | time.In "Asia/Taipei").Format "2006-01-02 15:04" }}（台北時間）</time>
+    </div>
+    {{- else }}
+      {{- with .Params.subtitle }}<p class="post-description">{{ . }}</p>{{ end }}
+    {{- end }}
   </header>
 
   {{- if $d }}
-  {{- with resources.Get "market_brief_status.json" }}
-    {{- $check := . | transform.Unmarshal }}
+  {{- with $check }}
     {{- if ge $check.checked_utc $d.generated_utc }}
     <div class="mb-status mb-status-{{ $check.state }}" role="status">
       {{- if eq $check.state "retained" }}
@@ -99,8 +113,10 @@
   <p class="mb-meta">
     產生時間 {{ $d.generated_utc }}<span class="sep">·</span>已完成時段資料<span class="mb-tag">auto</span>
   </p>
+  {{- end }}
 
   <div class="post-content">
+    {{- if $d }}
     {{ .Content }}
 
     <p class="mb-indintro">產生時間不是共同收盤日。行情採各市場已完成的資料時段,日期列於各項;本次涵蓋 {{ $d.source_date_min }} 至 {{ $d.source_date_max }}。籃子成分採共同資料日。</p>
@@ -225,9 +241,19 @@
     <p class="mb-indintro">註:此回撤區間正是典型 FCN 的 knock-in 障礙所在(多設於期初價的 55–65%;各合約期初點位為私有資訊,本欄為區間代理,非實際接股統計)。相關論述:<a href="/blog/">When Winning Streaks Mislead</a>——長期無接股紀錄不代表低風險,狀態轉換才是主要定價變數。</p>
     {{- end }}
 
+    {{- else if not $paused }}
+    {{ .Content }}
+    <p><em>市場資料尚未生成。管線首次執行後,此處會顯示當日摘要。</em></p>
+    {{- end }}
+
+    {{- if or $d $paused }}
     {{- with $ind }}{{ with .indicators }}
     <div class="mb-eyebrow">約束指標 Constraint Indicators<span class="mb-tag">緩慢變動</span></div>
+    {{- if $paused }}
+    <p class="mb-indintro">以下為 {{ (time.AsTime $ind.generated_utc).Format "2006-01-02" }} 留存的資料。各項指標的觀測年度或月份列於數值前，暫停期間不再更新。</p>
+    {{- else }}
     <p class="mb-indintro">價格每天動,約束不會。這一節追蹤的是論述真正依賴的變數——變化以年計,但決定其他一切。此區資料更新時間:{{ $ind.generated_utc }};各指標觀測期另列,不代表當日新值。</p>
+    {{- end }}
     {{- range . }}
     {{- $ind_item := . }}
     <div class="mb-ind">
@@ -251,8 +277,13 @@
       <p class="mb-ind-src">資料來源:<a href="{{ .source_url }}" rel="noopener">{{ .source }}</a></p>
     </div>
     {{- end }}
+    {{- if and $paused (in $ind.warnings "EIA 電力資料取得失敗") }}
+    <p class="mb-ind-src">美國能源資訊署（EIA）用電量資料在本次留存時未能取得，暫不列示。</p>
+    {{- end }}
     {{- end }}{{ end }}
+    {{- end }}
 
+    {{- if $d }}
     <p class="mb-foot">
       本頁由自動管線生成:數值由管線計算,「研究視角」段落僅以已發表論述之框架描述當日型態,不構成新的因果主張。
       內容為研究性質整理,<strong>不構成投資建議</strong>。資料來源為 Yahoo Finance 日線,依提供者的各日交易時段結束後另候 30 分鐘才採用;不是即時行情,也不保證期貨官方結算價或免於後續修訂。1D / 1W 分別比較前 1 / 5 個資料時段;各市場休市日不同。— 表示所需歷史資料不足或缺值,不以跨缺值的變化冒充單日變化;籃子有任一成分缺少所需歷史值時,該整體報酬亦留空。資料可能有延遲或誤差。
@@ -260,12 +291,7 @@
       <span class="mb-warn">資料警示:{{ delimit . ";" }}</span>
       {{- end }}
     </p>
+    {{- end }}
   </div>
-  {{- else }}
-  <div class="post-content">
-    {{ .Content }}
-    <p><em>市場資料尚未生成。管線首次執行後,此處會顯示當日摘要。</em></p>
-  </div>
-  {{- end }}
 </article>
 {{- end }}
