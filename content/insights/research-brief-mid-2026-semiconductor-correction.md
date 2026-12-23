@@ -2,7 +2,8 @@
 title: "Research Brief: The Mid-2026 Semiconductor Correction"
 date: 2026-08-02
 draft: false
-tags: ["Semiconductors", "HBM", "Micron", "ai-infrastructure"]
+tags: ["semiconductors", "hbm", "micron", "ai-infrastructure"]
+keywords: ["Semiconductors", "HBM", "Micron", "ai-infrastructure"]
 description: "A bilingual research brief of SSRN 7013899: why the mid-2026 semiconductor correction reads as macrofinancial repricing rather than AI demand collapse."
 primary_cluster: "ai-infrastructure"
 related_clusters: ["semiconductors", "capital-and-society"]

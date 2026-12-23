@@ -477,7 +477,7 @@ else
 fi
 
 # Baseline: the real content tree reports exactly the sealed counts.
-canon_direct canonical-baseline-25-22-0 pass "content" "25 canonicals / 22 Medium IDs / 0 duplicates"
+canon_direct canonical-baseline-26-23-0 pass "content" "26 canonicals / 23 Medium IDs / 0 duplicates"
 
 # The dispatcher's errorf contract is proven against REAL Hugo builds on
 # throwaway mini sites that use the actual partial.

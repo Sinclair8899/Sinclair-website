@@ -2,7 +2,8 @@
 title: "What Are CoWoS, HBM, and ABF - And Why Do They Matter So Much in the AI Era?"
 date: 2026-03-24
 description: "A plain-language walkthrough of CoWoS, HBM, and ABF — what they actually are, why they are always mentioned together, and how they map onto Taiwan's role in the global AI supply chain."
-tags: ["AI", "Semiconductors", "HBM", "CoWoS", "ABF", "Supply Chain", "Taiwan"]
+tags: ["ai", "semiconductors", "hbm", "cowos", "ABF", "supply-chain", "taiwan"]
+keywords: ["AI", "Semiconductors", "HBM", "CoWoS", "ABF", "Supply Chain", "Taiwan"]
 primary_cluster: "semiconductors"
 related_clusters: ["ai-infrastructure"]
 cta: "advisory"
