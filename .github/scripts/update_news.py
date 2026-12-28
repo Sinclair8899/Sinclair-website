@@ -95,7 +95,10 @@ FEEDS = [
 # run before the model is called (addendum A3, unchanged). A SUPPLEMENTARY
 # feed failure is recorded in feeds[]/warnings and the run continues, so one
 # flaky extra source can no longer cost the whole day.
+# Nature News moved here 2026-12-28: it returned zero entries on every run from
+# 2026-12-26 and blocked three digests.
 SUPPLEMENTARY_FEEDS = {
+    "Nature News",
     "BioPharma Dive", "SemiEngineering", "Federal Register (BIS)", "Google DeepMind",
 }
 
@@ -337,6 +340,16 @@ def strip_html(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", text or "")).strip()
 
 
+def feed_diagnostics(feed) -> str:
+    """HTTP status, content type and parse error of an empty feed response."""
+    headers = getattr(feed, "headers", None) or {}
+    parts = [("HTTP", getattr(feed, "status", None)),
+             ("content-type", headers.get("content-type")),
+             ("parse error", getattr(feed, "bozo_exception", None))]
+    known = [f"{k} {strip_html(str(v))[:120]}" for k, v in parts if v]
+    return f" ({'; '.join(known)})" if known else ""
+
+
 def collect_candidates(now_epoch: float | None = None, parse_fn=None):
     """Fetch feeds and keep entries from the last WINDOW_HOURS hours.
 
@@ -364,7 +377,7 @@ def collect_candidates(now_epoch: float | None = None, parse_fn=None):
             stat["entries"] = len(entries)
             if not entries:
                 stat["ok"] = False
-                stat["error"] = "no entries"
+                stat["error"] = "no entries" + feed_diagnostics(feed)
                 warnings.append(f"{source}: 無條目")
                 feed_stats.append(stat)
                 continue

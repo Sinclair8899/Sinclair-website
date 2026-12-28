@@ -529,8 +529,8 @@ class FeedFailureTests(unittest.TestCase):
         self.assert_gated(collect, "TechCrunch", "exception")
 
     def test_one_feed_zero_entries_gates_run(self):
-        collect = self.collect_with_override("Nature News", [])
-        self.assert_gated(collect, "Nature News", "zero-entries")
+        collect = self.collect_with_override("The Verge", [])
+        self.assert_gated(collect, "The Verge", "zero-entries")
 
     def test_one_feed_all_entries_excluded_gates_run(self):
         fresh = time.gmtime(self.NOW - 3600)
@@ -565,12 +565,24 @@ class FeedFailureTests(unittest.TestCase):
                     self.assertTrue(any(bad in w and "supplementary" in w
                                         for w in day["warnings"]))
 
-    def test_core_feeds_are_the_original_eight(self):
+    def test_core_feeds_are_the_original_eight_minus_nature(self):
         core = [s for s, _ in update_news.FEEDS if s not in update_news.SUPPLEMENTARY_FEEDS]
-        self.assertEqual(len(core), 8)
+        self.assertEqual(len(core), 7)
+        self.assertNotIn("Nature News", core)
         self.assertTrue(update_news.SUPPLEMENTARY_FEEDS <= {s for s, _ in update_news.FEEDS})
         for s, _ in update_news.FEEDS:
             self.assertIn(s, update_news.APPROVED_DOMAINS)
+
+    def test_empty_feed_error_records_http_diagnostics(self):
+        response = SimpleNamespace(
+            entries=[], status=403, headers={"content-type": "text/html"},
+            bozo_exception=ValueError("not well-formed"))
+        _, stats, _ = update_news.collect_candidates(
+            now_epoch=self.NOW, parse_fn=lambda url: response)
+        self.assertEqual(
+            stats[0]["error"],
+            "no entries (HTTP 403; content-type text/html; "
+            "parse error not well-formed)")
 
     def test_core_failure_still_gates_with_supplementary_ok(self):
         collect = self.collect_with_override("STAT News", RuntimeError("boom"))
