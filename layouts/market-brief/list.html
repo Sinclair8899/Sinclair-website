@@ -6,44 +6,139 @@
 {{- $paused := eq $check.state "paused" }}
 {{- if $paused }}
 <style>
-main.main:has(> #brief){max-width:none;padding:0;width:100%}
-#brief{max-width:1072px;padding:24px;margin:auto;--ink:#142f49;--mut:#53677b;--rule:#dae2e9;--sea:#076e71;color:var(--ink);font:16px/1.65 Arial,"Noto Sans CJK TC",sans-serif}
-[data-theme=dark] #brief{--ink:#eef5fc;--mut:#b4c4d5;--rule:#425061;--sea:#70d9ce}
-#brief .hero{background:linear-gradient(110deg,#0e253f 22%,#143d5f 72%,#125365);color:white;padding:29px 38px 30px;position:relative;overflow:hidden;border-radius:12px}
-#brief .wave{position:absolute;right:0;bottom:0;height:100%;width:60%;pointer-events:none}
-#brief .hero div{position:relative}
-#brief .k{color:#86e1d5;font:bold 12px Arial;letter-spacing:3px;display:flex;align-items:center;gap:12px}
-#brief .k:before{content:"";width:32px;height:2px;background:currentColor}
-#brief h1{color:white;font-size:42px;line-height:1.35;margin:12px 0 7px;letter-spacing:1px}
-#brief .hero p{color:#edf5fe;font-size:17px}
-#brief .stamp{margin-top:20px;color:#bcd4e6;font-size:13px;letter-spacing:1px}
-#brief h2{font-size:23px;margin:25px 0 15px;display:flex;align-items:center;gap:14px}
-#brief h2 small{font:14px Arial;color:var(--mut)}
-#brief h2:after{content:"";background:var(--rule);height:1px;flex:1}
-#brief section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-#brief article{background:var(--entry);border:1px solid var(--rule);border-radius:11px;padding:22px;min-width:0}
-#brief h3{font-size:19px;line-height:1.4}
-#brief .en{font-size:13px;color:var(--mut);margin:2px 0 15px}
-#brief .num{display:flex;align-items:baseline;gap:7px;font-size:14px;color:var(--sea);font-weight:bold}
-#brief .num b{font-size:36px;line-height:44px;letter-spacing:-1px}
-#brief .num sup{font-size:20px;vertical-align:top;line-height:26px}
-#brief .num time{margin-left:auto;color:var(--mut);font-size:13px;font-weight:400}
-#brief .plot{width:100%;display:block;max-height:150px;margin:9px 0 13px;color:var(--mut);font:11px Arial}
-#brief .obs{font-size:15px;line-height:1.8;min-height:81px;text-wrap:pretty}
-#brief summary{cursor:pointer;font-weight:bold;color:var(--sea);list-style:none;padding:13px 0 0;min-height:44px}
-#brief summary::-webkit-details-marker{display:none}
-#brief summary:after{content:"＋";float:right}
-#brief details[open] summary:after{content:"−"}
-#brief details{border-top:1px solid var(--rule);margin-top:14px;font-size:14px;color:var(--mut)}
-#brief details a{text-decoration:underline}
-#brief details p{margin:9px 0}
-#brief .end{font-size:13px;color:var(--mut);margin:24px 0 10px;line-height:1.8}
-@media(max-width:960px){#brief section{grid-template-columns:1fr}#brief{max-width:670px}#brief .obs{min-height:0}}
-@media(max-width:600px){#brief{padding:12px 16px}#brief .hero{padding:23px 20px}#brief .wave{height:48%;opacity:.58}#brief h1{font-size:clamp(26px,7.8vw,34px)}#brief .hero p{font-size:15px}#brief .stamp{font-size:12px}#brief h2{font-size:20px;margin:18px 0 12px;gap:10px}#brief h2 small{font-size:12px}#brief article{padding:19px}#brief .num{flex-wrap:wrap}}
+main.main:has(> #rm){max-width:none;padding:0}
+#rm{--n:#112e48;--t:#006d69;--e:#5a6d7d;--b:#d7e1e6;--p:#e8f4f2;--c:#a35428;max-width:1072px;margin:auto;padding:20px 24px 30px;color:var(--n);font:16px/1.65 Arial,"PingFang TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+[data-theme=dark] #rm{--n:#edf5ff;--e:#b8cad8;--t:#75e2d1;--p:#143e43;--b:#415366;--c:#ffbf95}
+#rm :is(h1,h2,h3,h4){color:inherit;line-height:1.42}
+#rm .hero{background:linear-gradient(110deg,#0c233e,#103656 62%,#10515e);border-radius:15px;position:relative;overflow:hidden;color:white;padding:32px 36px;display:grid;grid-template-columns:1.8fr 1fr;gap:30px;align-items:center}
+#rm .hero:before{content:"";position:absolute;inset:0;opacity:.17;background:repeating-radial-gradient(ellipse 50% 140% at 80% 165%,transparent 0 10px,#6ed6cc 11px,transparent 12px);mask-image:linear-gradient(110deg,transparent 23%,black)}
+#rm .hero>*{position:relative}
+#rm .eyebrow{font-size:12px;letter-spacing:2.5px;color:#85e7d8;font-weight:bold;display:flex;align-items:center;gap:12px}
+#rm .eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
+#rm h1{font-size:38px;margin:12px 0 10px}
+#rm .hero p{max-width:535px;font-size:16px;color:#e3f0fa;line-height:1.85}
+#rm .focus{border-left:1px solid #ffffff45;padding-left:32px;font-size:14px}
+#rm .focus b{display:block;font-size:54px;letter-spacing:-2px;line-height:1.25;color:#88ead6}
+#rm .focus small{display:block;color:#ceeaee;font-size:13px}
+#rm h2{margin:29px 0 14px;display:flex;align-items:center;gap:11px;font-size:23px}
+#rm h2 i{font: bold 13px Arial;color:var(--t);letter-spacing:1px;border-bottom:2px solid}
+#rm h2 small{font:14px Arial;color:var(--e)}
+#rm .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#rm .panel{background:var(--entry);border-radius:13px;border:1px solid var(--b);padding:21px 24px;min-width:0}
+#rm h3{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#rm h3 span{font:bold 12px Arial;color:var(--t);background:var(--p);border-radius:5px;padding:6px 8px}
+#rm h3 small{margin-left:auto;color:var(--e);font-size:12px;font-weight:400}
+#rm .line{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--b);font-size:15px}
+#rm .line b{text-align:right;font-size:21px;line-height:1.4}
+#rm .line small{display:block;font-size:12px;color:var(--e);font-weight:400}
+#rm .line svg{width:100%;max-width:105px;justify-self:center}
+#rm .line strong{font-weight:500}
+#rm .note{margin-top:14px;font-size:15px;line-height:1.8}
+#rm .sub{color:var(--e);font-size:13px;margin:8px 0}
+#rm .bar{display:grid;grid-template-columns:79px 1fr 68px;gap:9px;align-items:center;margin:14px 0;font-size:14px}
+#rm .bar b{text-align:right}
+#rm .track{height:11px;background:var(--p);border-radius:3px;overflow:hidden;position:relative}
+#rm .track div{height:100%;position:absolute;border-radius:3px}
+#rm button,#rm summary{font:inherit;cursor:pointer;color:var(--t)}
+#rm .switch{display:flex;gap:3px;border-radius:8px;background:var(--p);padding:4px;margin:15px 0}
+#rm button{padding:7px 4px;flex:1;font-size:14px;border-radius:6px}
+#rm button[aria-pressed=true]{background:#11665f;color:white}
+#rm .big{font-weight:bold;font-size:31px;color:var(--t)}
+#rm .call{border-radius:9px;background:var(--p);padding:16px 18px;margin:16px 0 6px}
+#rm .call b{color:var(--t);font-size:19px}
+#rm .case{padding:14px 0;border-bottom:1px solid var(--b);font-size:15px}
+#rm .case:last-child{border:0;padding-bottom:0}
+#rm .case b{display:block;color:var(--t);margin-bottom:5px}
+#rm input{accent-color:var(--t);width:100%;margin:14px 0}
+#rm label{display:flex;justify-content:space-between;margin-top:16px;font-size:15px}
+#rm summary{font-weight:bold;padding:9px 0}
+#rm details{font-size:14px;margin-top:16px;overflow-wrap:anywhere}
+#rm details a{color:var(--t);text-decoration:underline}
+#rm details p{margin:10px 0}
+#rm .fin{border-top:1px solid var(--b);margin-top:18px;padding-top:15px;color:var(--e);font-size:13px}
+@media(max-width:850px){#rm .hero,#rm .pair{grid-template-columns:1fr;gap:13px}#rm{max-width:660px}#rm .focus{border-left:0;border-top:1px solid #ffffff45;padding:12px 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}#rm .focus b{grid-row:1/3;grid-column:1;font-size:38px}#rm .focus small{grid-column:2}#rm .hero{padding:23px}#rm h1{font-size:30px}}
+@media(max-width:560px){#rm{padding:10px 14px 24px}#rm h2{font-size:20px;margin:22px 0 12px;gap:8px}#rm h2 small{font-size:12px}#rm .panel{padding:17px}#rm .hero{padding:20px}#rm .hero p{font-size:15px}#rm .focus{font-size:13px;column-gap:12px}#rm .focus b{font-size:33px}#rm .focus small{font-size:11px}#rm .line{grid-template-columns:1.25fr .8fr 1fr;font-size:14px;gap:5px}#rm .line b{font-size:18px}#rm .bar{grid-template-columns:71px 1fr 64px;gap:5px}#rm .line small{font-size:11px}#rm .eyebrow{font-size:11px}#rm h1{font-size:27px}}
+#rm .toc{display:none} @media(max-width:850px){#rm .toc{display:flex;justify-content:space-between;border-bottom:1px solid var(--b);font-size:clamp(12px,3.45vw,15px);font-weight:bold;color:var(--t)}#rm .toc a{padding:13px 2px;color:inherit}}
 </style>
-<div id="brief" lang="zh-Hant"><div class="hero"><svg class="wave" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true" fill="none"><defs><linearGradient id="w"><stop stop-color="#70e6da" stop-opacity="0"/><stop offset="1" stop-color="#73e0db" stop-opacity=".72"/></linearGradient></defs>
-<path stroke="url(#w)" stroke-width=".85" d="M0 173 C180 225 230 4 397 113 S560 16 650 -20"/><path stroke="url(#w)" stroke-width=".85" d="M0 175 C180 220 230 12 397 115 S560 21 650 -16"/><path stroke="url(#w)" stroke-width=".85" d="M0 177 C180 215 230 20 397 117 S560 26 650 -12"/><path stroke="url(#w)" stroke-width=".85" d="M0 179 C180 210 230 28 397 119 S560 31 650 -8"/><path stroke="url(#w)" stroke-width=".85" d="M0 181 C180 205 230 36 397 121 S560 36 650 -4"/><path stroke="url(#w)" stroke-width=".85" d="M0 183 C180 200 230 44 397 123 S560 41 650 0"/><path stroke="url(#w)" stroke-width=".85" d="M0 185 C180 195 230 52 397 125 S560 46 650 4"/><path stroke="url(#w)" stroke-width=".85" d="M0 187 C180 190 230 60 397 127 S560 51 650 8"/><path stroke="url(#w)" stroke-width=".85" d="M0 189 C180 185 230 68 397 129 S560 56 650 12"/><path stroke="url(#w)" stroke-width=".85" d="M0 191 C180 180 230 76 397 131 S560 61 650 16"/><path stroke="url(#w)" stroke-width=".85" d="M0 193 C180 175 230 84 397 133 S560 66 650 20"/><path stroke="url(#w)" stroke-width=".85" d="M0 195 C180 170 230 92 397 135 S560 71 650 24"/><path stroke="url(#w)" stroke-width=".85" d="M0 197 C180 165 230 100 397 137 S560 76 650 28"/><path stroke="url(#w)" stroke-width=".85" d="M0 199 C180 160 230 108 397 139 S560 81 650 32"/><path stroke="url(#w)" stroke-width=".85" d="M0 201 C180 155 230 116 397 141 S560 86 650 36"/><path stroke="url(#w)" stroke-width=".85" d="M0 203 C180 150 230 124 397 143 S560 91 650 40"/><path stroke="url(#w)" stroke-width=".85" d="M0 205 C180 145 230 132 397 145 S560 96 650 44"/><path stroke="url(#w)" stroke-width=".85" d="M0 207 C180 140 230 140 397 147 S560 101 650 48"/><path stroke="url(#w)" stroke-width=".85" d="M0 209 C180 135 230 148 397 149 S560 106 650 52"/><path stroke="url(#w)" stroke-width=".85" d="M0 211 C180 130 230 156 397 151 S560 111 650 56"/><path stroke="url(#w)" stroke-width=".85" d="M0 213 C180 125 230 164 397 153 S560 116 650 60"/><path stroke="url(#w)" stroke-width=".85" d="M0 215 C180 120 230 172 397 155 S560 121 650 64"/><path stroke="url(#w)" stroke-width=".85" d="M0 217 C180 115 230 180 397 157 S560 126 650 68"/><path stroke="url(#w)" stroke-width=".85" d="M0 219 C180 110 230 188 397 159 S560 131 650 72"/><path stroke="url(#w)" stroke-width=".85" d="M0 221 C180 105 230 196 397 161 S560 136 650 76"/><path stroke="url(#w)" stroke-width=".85" d="M0 223 C180 100 230 204 397 163 S560 141 650 80"/><path stroke="url(#w)" stroke-width=".85" d="M0 225 C180 95 230 212 397 165 S560 146 650 84"/><path stroke="url(#w)" stroke-width=".85" d="M0 227 C180 90 230 220 397 167 S560 151 650 88"/><path stroke="url(#w)" stroke-width=".85" d="M0 229 C180 85 230 228 397 169 S560 156 650 92"/><path stroke="url(#w)" stroke-width=".85" d="M0 231 C180 80 230 236 397 171 S560 161 650 96"/><path stroke="url(#w)" stroke-width=".85" d="M0 233 C180 75 230 244 397 173 S560 166 650 100"/><path stroke="url(#w)" stroke-width=".85" d="M0 235 C180 70 230 252 397 175 S560 171 650 104"/><path stroke="url(#w)" stroke-width=".85" d="M0 237 C180 65 230 260 397 177 S560 176 650 108"/><path stroke="url(#w)" stroke-width=".85" d="M0 239 C180 60 230 268 397 179 S560 181 650 112"/><path stroke="url(#w)" stroke-width=".85" d="M0 241 C180 55 230 276 397 181 S560 186 650 116"/><path stroke="url(#w)" stroke-width=".85" d="M0 243 C180 50 230 284 397 183 S560 191 650 120"/><path stroke="url(#w)" stroke-width=".85" d="M0 245 C180 45 230 292 397 185 S560 196 650 124"/></svg><div><div class="k">MARKET BRIEF</div><h1>研究 × 市場觀察</h1><p>算力持續攀升，能跟上腳步的機構也變多了嗎？</p><div class="stamp">研究快照　｜　2026.12.22</div></div></div>
-<h2>結構性指標 <small>Structural Indicators</small></h2><section><article><h3>前沿模型訓練算力</h3><p class="en">Frontier training compute · log₁₀ FLOP</p><div class="num"><b>10<sup>26.7</sup></b>FLOP<time>2025 年</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="前沿模型訓練算力，縱軸採用 log₁₀ FLOP。2025 與 2024 年的差距為 1.12 個數量級。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">27</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">24</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">21</text><text y="127" x="36.0" text-anchor="middle" fill="currentColor">2018</text><text y="127" x="100.28571428571429" text-anchor="middle" fill="currentColor">2020</text><text y="127" x="164.57142857142858" text-anchor="middle" fill="currentColor">2022</text><text y="127" x="261.0" text-anchor="middle" fill="currentColor">2025</text><polygon points="36,106 36.0,91.58666666666664 68.14285714285714,74.87333333333332 100.28571428571429,67.66666666666666 132.42857142857144,55.24666666666669 164.57142857142858,53.25333333333331 196.71428571428572,33.93333333333335 228.85714285714286,35.773333333333355 261.0,18.60000000000001 261,106" fill="#14978f" opacity=".10"/><polyline points="36.0,91.58666666666664 68.14285714285714,74.87333333333332 100.28571428571429,67.66666666666666 132.42857142857144,55.24666666666669 164.57142857142858,53.25333333333331 196.71428571428572,33.93333333333335 228.85714285714286,35.773333333333355 261.0,18.60000000000001" stroke="#168e89" stroke-width="2.6" fill="none" stroke-linejoin="round"/><circle cx="36.0" cy="91.58666666666664" r="2.6" fill="#138480"/><circle cx="68.14285714285714" cy="74.87333333333332" r="2.6" fill="#138480"/><circle cx="100.28571428571429" cy="67.66666666666666" r="2.6" fill="#138480"/><circle cx="132.42857142857144" cy="55.24666666666669" r="2.6" fill="#138480"/><circle cx="164.57142857142858" cy="53.25333333333331" r="2.6" fill="#138480"/><circle cx="196.71428571428572" cy="33.93333333333335" r="2.6" fill="#138480"/><circle cx="228.85714285714286" cy="35.773333333333355" r="2.6" fill="#138480"/><circle cx="261.0" cy="18.60000000000001" r="4" fill="#138480"/></svg><p class="obs">2025 年的算力上限約為前一年的 13&nbsp;倍。投入增加，模型效能也能提高同樣的幅度嗎？</p><details><summary>查看數據與來源</summary><p>縱軸採用 log₁₀ FLOP。2025 與 2024 年的差距為 1.12 個數量級。2026 年資料尚未完整，圖表僅列完整年度。</p>2018　21.94<br>2019　23.03<br>2020　23.5<br>2021　24.31<br>2022　24.44<br>2023　25.7<br>2024　25.58<br>2025　26.7<p>資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>依原頁留存資料重繪。</details></article><article><h3>達到算力門檻的機構</h3><p class="en">Organizations at or above 10²⁵ FLOP</p><div class="num"><b>6</b>家<time>2025 年</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="達到算力門檻的機構，按年度統計訓練算力達到門檻的機構數。家數相同，成員可能不同。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">8</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">4</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">0</text><text y="127" x="69" text-anchor="middle" fill="currentColor">2023</text><rect x="49" y="71.5" width="40" height="34.5" rx="3" fill="#87adbf"/><text text-anchor="middle" x="69" y="65.5" fill="var(--ink)">3</text><text y="127" x="149" text-anchor="middle" fill="currentColor">2024</text><rect x="129" y="37.0" width="40" height="69.0" rx="3" fill="#427796"/><text text-anchor="middle" x="149" y="31.0" fill="var(--ink)">6</text><text y="127" x="229" text-anchor="middle" fill="currentColor">2025</text><rect x="209" y="37.0" width="40" height="69.0" rx="3" fill="#118783"/><text text-anchor="middle" x="229" y="31.0" fill="var(--ink)">6</text></svg><p class="obs">2024、2025 年達到 10²⁵ FLOP 的機構都是 6 家。算力上限提高，跨過門檻的機構數卻持平。</p><details><summary>查看數據與來源</summary><p>按年度統計訓練算力達到門檻的機構數。家數相同，成員可能不同。2026 年資料尚未完整，圖表僅列完整年度。</p>2023　3<br>2024　6<br>2025　6<p>資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>依原頁留存資料重繪。</details></article><article><h3>台灣景氣領先指標</h3><p class="en">Taiwan leading index · Detrended</p><div class="num"><b>104.6</b>點<time>2026 年 10 月</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="台灣景氣領先指標，採國發會不含趨勢指數。圖中每兩個月取一筆，另附最近一期。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">106</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">102</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">98</text><text y="127" x="36.0" text-anchor="middle" fill="currentColor">24/11</text><text y="127" x="153.3913043478261" text-anchor="middle" fill="currentColor">25/11</text><text y="127" x="261.0" text-anchor="middle" fill="currentColor">26/10</text><polygon points="36,106 36.0,68.05000000000004 55.565217391304344,73.80000000000004 75.13043478260869,86.44999999999996 94.69565217391305,99.10000000000007 114.26086956521739,103.69999999999996 133.82608695652175,97.94999999999996 153.3913043478261,87.60000000000007 172.95652173913044,78.39999999999993 192.52173913043478,72.64999999999993 212.08695652173913,58.850000000000065 231.65217391304347,46.19999999999997 251.2173913043478,34.69999999999996 261.0,30.100000000000065 261,106" fill="#14978f" opacity=".10"/><polyline points="36.0,68.05000000000004 55.565217391304344,73.80000000000004 75.13043478260869,86.44999999999996 94.69565217391305,99.10000000000007 114.26086956521739,103.69999999999996 133.82608695652175,97.94999999999996 153.3913043478261,87.60000000000007 172.95652173913044,78.39999999999993 192.52173913043478,72.64999999999993 212.08695652173913,58.850000000000065 231.65217391304347,46.19999999999997 251.2173913043478,34.69999999999996 261.0,30.100000000000065" stroke="#168e89" stroke-width="2.6" fill="none" stroke-linejoin="round"/><circle cx="36.0" cy="68.05000000000004" r="2.6" fill="#138480"/><circle cx="55.565217391304344" cy="73.80000000000004" r="2.6" fill="#138480"/><circle cx="75.13043478260869" cy="86.44999999999996" r="2.6" fill="#138480"/><circle cx="94.69565217391305" cy="99.10000000000007" r="2.6" fill="#138480"/><circle cx="114.26086956521739" cy="103.69999999999996" r="2.6" fill="#138480"/><circle cx="133.82608695652175" cy="97.94999999999996" r="2.6" fill="#138480"/><circle cx="153.3913043478261" cy="87.60000000000007" r="2.6" fill="#138480"/><circle cx="172.95652173913044" cy="78.39999999999993" r="2.6" fill="#138480"/><circle cx="192.52173913043478" cy="72.64999999999993" r="2.6" fill="#138480"/><circle cx="212.08695652173913" cy="58.850000000000065" r="2.6" fill="#138480"/><circle cx="231.65217391304347" cy="46.19999999999997" r="2.6" fill="#138480"/><circle cx="251.2173913043478" cy="34.69999999999996" r="2.6" fill="#138480"/><circle cx="261.0" cy="30.100000000000065" r="4" fill="#138480"/></svg><p class="obs">領先指標近半年上升 3.16 點。若要判斷半導體擴產是否帶動景氣，還要分開看設備進口與外銷訂單。</p><details><summary>查看數據與來源</summary><p>採國發會不含趨勢指數。圖中每兩個月取一筆，另附最近一期。</p>24/11　101.3<br>25/01　100.8<br>25/03　99.7<br>25/05　98.6<br>25/07　98.2<br>25/09　98.7<br>25/11　99.6<br>26/01　100.4<br>26/03　100.9<br>26/05　102.1<br>26/07　103.2<br>26/09　104.2<br>26/10　104.6<p>資料來源:<a href="https://data.gov.tw/dataset/6099" rel="noopener">國家發展委員會「景氣指標及燈號」(政府資料開放授權條款第1版)</a></p>依原頁留存資料重繪。</details></article></section><p class="end">本頁呈現歷史研究資料，各指標以所列觀測期間為準。每日簡報目前暫停更新。<br>Research snapshot only. Daily market updates are paused.</p></div>
+<div id="rm" lang="zh-Hant">
+<div class="hero"><div><div class="eyebrow">MARKET BRIEF</div><h1>研究 × 市場觀察</h1><p id="thesis"></p></div><div class="focus" id="focus"></div></div>
+<div class="toc"><a href="#macro">美台經濟</a><a href="#industry">產業結構</a><a href="#advantage">競爭優勢</a><a href="#compute">AI 算力</a></div>
+<h2 id="macro"><i>01</i> 美台經濟 <small>Macro pulse</small></h2>
+<div class="pair"><div class="panel" id="us"></div><div class="panel" id="tw"></div></div>
+<h2 id="industry"><i>02</i> 產業結構 <small>Industry shifts</small></h2>
+<div class="pair"><div class="panel"><h3>台灣外銷訂單 <small id="period"></small></h3><div class="switch"><button aria-pressed="true" id="growth">年增率</button><button aria-pressed="false" id="share">占全部訂單比重</button></div><div id="bars" aria-live="polite"></div><p class="sub">選列五類貨品，按美元金額計算。比重以全部貨品為分母。</p></div>
+<div class="panel"><h3>扣掉電子與資通訊，還剩多少成長？</h3><div class="call" id="rest"></div><p class="note" id="breadth"></p><p class="sub">訂單包含海外生產，金額也受價格影響，無法直接推算台灣產量或廠商利潤。</p></div></div>
+<h2 id="advantage"><i>03</i> 企業競爭優勢 <small>Competitive advantage</small></h2>
+<div class="pair">
+<div class="panel"><h3>從訂單到獲利，還要查什麼？</h3>
+<div class="case"><b>電子與資通訊 ｜ 客戶依賴</b><span id="dependency"></span> 追蹤個別供應商前五大客戶占比與續約價格，確認誰有議價空間。</div>
+<div class="case"><b>機械設備 ｜ 技術門檻</b>比較新訂單、驗收進度與售後服務毛利。若出貨增加，保固支出卻上升，先檢查交付品質。</div>
+<div class="case"><b>化學與橡膠材料 ｜ 成本轉嫁</b>以炭黑為例，將每噸售價扣除原料和變動成本，再看調價落後幾個月。大類訂單無法單獨證明炭黑需求。</div></div>
+<div class="panel"><h3>成本漲了，毛利能守住嗎？</h3><p class="sub">情境試算 · 非公司實績。假設每件售價 100 元、成本 80 元，銷量與產品組合不變。</p>
+<label for="cost">單位成本漲幅 <b id="costVal"></b></label><input type="range" id="cost" min="0" max="30" value="10">
+<label for="pass">增加成本轉嫁給客戶的比例 <b id="passVal"></b></label><input type="range" id="pass" min="0" max="150" step="5" value="75">
+<div class="call" id="result" aria-live="polite"></div><button id="reset">↺ 還原假設</button></div></div>
+<details class="panel" id="compute"><summary>延伸研究　AI 算力與進入門檻</summary><div id="ai"></div></details>
+<details class="panel"><summary>數據、計算方式與公開授權</summary><div id="sources"></div></details>
+<p class="fin" id="dates"></p><noscript>請開啟 JavaScript 以檢視指標與試算。</noscript>
+</div>
+<script>
+(()=>{
+const snapshot={"checked":"2026-12-30","data":{"cpi":{"date":"2026-11","values":[324.122,324.054,325.252,326.785,330.213,333.02,335.123,333.952,333.918,334.98,336.94,337.511,336.04]},"jobs":{"date":"2026-11","values":[158798.0,158861.0,158892.0,158882.0,159068.0,159071.0,159215.0,159209.0]},"un":{"date":"2026-11","values":[4.3,4.3,4.2,4.1,4.1,4.2,4.1,4.0]},"wage":{"date":"2026-11","values":[37.0,37.02,37.15,37.27,37.35,37.41,37.49,37.59,37.64,37.76,37.88,38.02,38.1]},"tw":{"date":"2026-11","values":[3.3,3.27,3.34,3.39,3.41,3.36,3.35,3.31]},"lead":{"date":"2026-11","values":[101.7382467,102.2492187,102.7018264,103.0449605,103.2538582,103.3327772,103.2582145,103.0758076]},"co":{"date":"2026-11","values":[102.809374,103.2306052,103.5709803,103.9158404,104.427133,105.1646615,106.1320403,107.2098436]},"6845":{"date":"2026-11","values":[52992.0,48035.0,51611.0,54922.0,59060.0,60781.0,59753.0,60511.0,60084.0,70341.0,69434.0,72999.0,76198.0,76907.0,63877.0,91125.0,87449.0,89475.0,95262.0,97939.0,102955.0,114210.0,123820.0,130976.0]},"16362":{"date":"2026-11","values":[19917.0,18252.0,20805.0,21139.0,24632.0,23100.0,22518.0,24060.0,24880.0,27733.0,28405.0,28233.0,27867.0,32591.0,26250.0,36713.0,35939.0,37242.0,40501.0,41319.0,45755.0,47415.0,53913.0,57841.0]},"16361":{"date":"2026-11","values":[15251.0,12445.0,14637.0,15518.0,16582.0,19367.0,18774.0,17553.0,17061.0,23427.0,22573.0,26801.0,28684.0,25146.0,22723.0,34285.0,31457.0,32374.0,34153.0,33269.0,34210.0,43876.0,46768.0,49617.0]},"88816":{"date":"2026-11","values":[1736.0,1529.0,1504.0,1701.0,1678.0,1769.0,1850.0,1770.0,1722.0,1799.0,1791.0,1800.0,2035.0,2150.0,1507.0,2055.0,2071.0,2167.0,2176.0,2324.0,2210.0,2186.0,2442.0,2431.0]},"62442":{"date":"2026-11","values":[1459.0,1221.0,1429.0,1458.0,1544.0,1392.0,1458.0,1582.0,1409.0,1390.0,1447.0,1223.0,1453.0,1348.0,1116.0,1672.0,1552.0,1466.0,1507.0,1585.0,1626.0,1707.0,1730.0,1652.0]},"62443":{"date":"2026-11","values":[1587.0,1318.0,1426.0,1550.0,1472.0,1475.0,1417.0,1477.0,1391.0,1378.0,1388.0,1302.0,1458.0,1502.0,1121.0,1693.0,1593.0,1462.0,1442.0,1525.0,1485.0,1535.0,1538.0,1501.0]},"ai":{"date":"2025","values":[[2018,21.942,0],[2019,23.032,0],[2020,23.497,0],[2021,24.311,0],[2022,24.438,0],[2023,25.699,3],[2024,25.58,6],[2025,26.477,6]]}},"changed":"2026-12-30"};
+const $=id=>document.getElementById(id), d=snapshot.data, v=k=>d[k].values, last=(k,i=0)=>v(k).at(-1-i), dt=k=>d[k].date.replace('-','.'), fmt=(x,n=1)=>x.toFixed(n), signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n), yoy=k=>100*(last(k)/last(k,12)-1), delta=k=>last(k)-last(k,1);
+document.querySelector('#rm a[href="#compute"]').onclick=()=>$('compute').open=true;
+const sectors=['16362','16361','88816','62442','62443'], names=['電子產品','資通訊','機械','化學品','塑橡膠'], total='6845', tech=i=>last('16361',i)+last('16362',i), rest=i=>last(total,i)-tech(i), growth=yoy(total), share=tech(0)/last(total)*100, inc=last(total)-last(total,12), part=100*(tech(0)-tech(12))/inc, other=(rest(0)/rest(12)-1)*100, ok=inc>0&&part>=0&&part<=100;
+$('thesis').innerHTML=`美國非農就業${delta('jobs')===0?'持平':(delta('jobs')>0?'增加':'減少')+Math.abs(delta('jobs')*1000).toLocaleString('en-US')+' 人'}，台灣外銷訂單年增率 ${signed(growth)}%。供應商能把訂單轉成利潤嗎？`;
+$('focus').innerHTML=`<b>${fmt(ok?part:share)}%</b><span>${ok?'新增金額來自電子與資通訊':'電子與資通訊占全部訂單'}</span><small>台灣外銷訂單　${dt(total)} · ${ok?'與上年同期比':'金額占比'}</small>`;
+function spark(a){
+ const lo=Math.min(...a),hi=Math.max(...a),pts=a.map((x,i)=>[4+98*i/(a.length-1),31-25*(x-lo)/(hi-lo||1)]),p=pts.join(' '),c='#13958b';
+ return `<svg aria-hidden="true" viewBox="0 0 106 38"><polygon points="4,36 ${p} 102,36" fill="${c}" opacity=".10"/><polyline points="${p}" stroke="${c}" fill="none" stroke-width="2.4" stroke-linejoin="round"/><circle cx="102" cy="${pts.at(-1)[1]}" r="3.3" fill="${c}"/></svg>`
+}
+function row(k,name,value,caption,a=v(k).slice(-7),label='近七期'){
+ return `<div class="line"><strong>${name}<small>${dt(k)} · ${label}</small></strong>${spark(a)}<b>${value}<small>${caption}</small></b></div>`
+}
+const jobs=v('jobs').slice(1).map((x,i)=>x-v('jobs')[i]), rate=k=>v(k).slice(-7).map((x,i)=>100*(x/v(k)[v(k).length-19+i]-1));
+const heading=(code,name)=>`<h3><span>${code}</span>${name}<small>月度追蹤</small></h3>`;
+$('us').innerHTML=heading('US','美國')+
+ row('jobs','非農就業',signed(delta('jobs'),0)+' 千人','前月 '+signed(jobs.at(-2),0)+' 千人',jobs,'月增減')+
+ row('un','失業率',fmt(last('un'))+'%','前月 '+fmt(last('un',1))+'%')+
+ row('cpi','消費者物價',signed(yoy('cpi'))+'%','年增率',v('cpi').slice(-7),'指數走勢')+
+ row('wage','民間平均時薪',signed(yoy('wage'))+'%','年增率',v('wage').slice(-7),'時薪走勢')+
+ `<p class="note">${dt('cpi')==dt('wage')?'時薪年增率'+(yoy('wage')>=yoy('cpi')?'高於':'低於')+'物價年增率約 '+fmt(Math.abs(yoy('wage')-yoy('cpi')))+' 個百分點。':'時薪與物價觀測月份不同，暫不比較。'}下一步看就業能否支撐家庭支出。</p>`;
+$('tw').innerHTML=heading('TW','台灣')+
+ row(total,'外銷訂單',signed(growth)+'%','年增率',rate(total),'年增走勢')+
+ row('tw','失業率',fmt(last('tw'),2)+'%','前月 '+fmt(last('tw',1),2)+'%')+
+ ['lead','co'].map((k,i)=>row(k,i?'同時指標':'領先指標',fmt(last(k),2),'月變動 '+signed(delta(k),2),v(k).slice(-7),'不含趨勢')).join('')+
+ `<p class="note">領先指標${delta('lead')<0?'下滑':delta('lead')>0?'上升':'持平'}，同時指標${delta('co')>0?'上升':delta('co')<0?'下滑':'持平'}。${delta('lead')*delta('co')<0?'當期與領先訊號分歧，留意下期修正。':'需連續觀察，單月不足以判斷轉折。'}</p>`;
+$('period').textContent=dt(total);
+function bars(byShare){
+ let a=sectors.map(k=>byShare?100*last(k)/last(total):yoy(k)),min=Math.min(0,...a),range=Math.max(0,...a)-min||1;
+ $('bars').innerHTML=a.map((x,i)=>`<div class="bar">${names[i]}<div class="track"><div style="left:${100*(Math.min(0,x)-min)/range}%;width:${100*Math.abs(x)/range}%;background:${x<0?'#bd6233':i<2?'#118b83':'#5681a6'}"></div></div><b>${byShare?fmt(x):signed(x)}%</b></div>`).join('');
+ $('growth').setAttribute('aria-pressed',!byShare);$('share').setAttribute('aria-pressed',byShare);
+}
+$('growth').onclick=()=>bars(false);$('share').onclick=()=>bars(true);bars(false);
+$('rest').innerHTML=`<div class="big">${signed(other)}%</div>其他貨品合計年增率 · ${dt(total)}<br>去年同期 ${fmt(rest(12)/100)} 億 → 本期 ${fmt(rest(0)/100)} 億美元`;
+$('breadth').textContent=`兩類產品占訂單總額 ${fmt(share)}%，${ok?'占新增金額 '+fmt(part)+'%。':'合計年增率為 '+signed(100*(tech(0)/tech(12)-1))+'%。'}其餘貨品${other>0?'也在成長':'合計未成長'}，可再對照機械、化學品與塑橡膠的走勢。`;
+$('dependency').textContent=`兩類訂單合計占比較去年同期變動 ${signed(share-tech(12)/last(total,12)*100)} 個百分點。`;
+function sim(){
+ const c=+$('cost').value,p=+$('pass').value,price=100+.8*c*p/100,gross=price-80-.8*c;
+ $('costVal').textContent=c+'%';$('passVal').textContent=p+'%';
+ $('result').innerHTML=`<b>毛利率　20% → ${fmt(100*gross/price)}%</b><br>新售價 ${fmt(price,2)} 元 · 每件毛利 ${fmt(gross,2)} 元<br><div class="sub">轉嫁 100% 能保住每件毛利。成本上漲時，要維持 20% 毛利率，須轉嫁 125%。</div>`
+}
+$('cost').oninput=$('pass').oninput=sim;$('reset').onclick=()=>{$('cost').value=10;$('pass').value=75;sim()};sim();
+let ai=v('ai'),y=ai.at(-1);
+$('ai').innerHTML=`<p>${y[0]} 年，樣本中最高訓練算力估計為 10<sup>${fmt(y[1],2)}</sup> FLOP，達 10²⁵ FLOP 的機構欄位共有 ${y[2]} 組。這項門檻反映規模，不能直接代表模型表現或獲利。</p><p>年度 ／ 最高算力（log₁₀ FLOP） ／ 達標機構欄位組數</p>`+ai.map(r=>r.join('　／　')).join('<br>')+'<p>Epoch AI 重要模型樣本依發表年統計，僅列已結束年度，估值可回修。以 Organization 原欄位去重，聯合署名算一組。</p>';
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,gov=(i,t)=>link('https://data.gov.tw/dataset/'+i,t);
+$('sources').innerHTML=`<p>美國勞工統計局 BLS · ${link('https://www.bls.gov/opub/copyright-information.htm','公共領域')}。非農、失業率及民間非農全體員工平均時薪採季調值，CPI-U 採未季調值。時薪與 CPI 年增率差為概略比較。就業、時薪可能為初值。</p>
+<p>${['CES0000000001','LNS14000000','CUUR0000SA0','CES0500000003'].map(x=>link('https://data.bls.gov/timeseries/'+x,x)).join(' · ')}</p>
+<p>本頁使用下列公開資料，由本站依原始值再計算。行政院主計總處 ${gov(6637,'人力資源調查失業率（未季調）')}、國家發展委員會 ${gov(6099,'景氣指標及燈號')}、經濟部統計處 ${gov(6845,'外銷訂單')}（${sectors.map((x,i)=>gov(x,names[i])).join('、')}），依 ${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')} 提供，本站重算與製圖。兩地失業率口徑不同，請各自比較歷期。</p>
+<p>${link('https://epoch.ai/data/ai-models','Epoch AI, Data on AI Models · Notable')}，依 ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')} 彙整及重算。</p>
+<p>小圖各自縮放，顯示最近七期，依標註使用水準或變化率。新增貢獻＝兩類訂單年增金額 ÷ 全部訂單年增金額。當分母非正或比值超出 0 至 100% 時，首屏改列金額占比。</p>
+<p>近七期原始數據（由舊至新，截至各列月份）</p>`+
+ ['jobs','un','cpi','wage','tw','lead','co',total,...sectors].map((k,i)=>`<p>${['美國非農（千人）','美國失業率 %','CPI-U','時薪（美元）','台灣失業率 %','領先','同時','訂單合計',...names][i]} · ${dt(k)}${i>=7?' 百萬美元':''}<br>${v(k).slice(-7).map(x=>+x.toFixed(3)).join(' ／ ')}</p>`).join('');
+$('dates').textContent=`公開資料檢查　${snapshot.checked}　｜　資料版本　${snapshot.changed}　·　各項觀測期間見圖表。每日行情簡報維持停用。`;
+})();
+</script>
 {{- else }}
 {{- $d := false }}
 {{- $changeClasses := slice "mb-down" "mb-flat" "mb-up" }}
@@ -338,3 +433,4 @@ main.main:has(> #brief){max-width:none;padding:0;width:100%}
 {{- end }}
 
 {{- end }}
+

@@ -1,0 +1,37 @@
+name: Research Monitor
+on:
+  schedule:
+    - cron: '0 23 * * 0'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/research-monitor.yml']
+concurrency:
+  group: site-content-push
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify approved data and refresh Market Brief only
+        run: |
+          set -eu
+          python3 research/test_update.py
+          python3 research/update.py
+          git add -- research/state.json layouts/market-brief/list.html docs/market-brief/index.html
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh open research indicators"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,134 @@
+<style>
+main.main:has(> #rm){max-width:none;padding:0}
+#rm{--n:#112e48;--t:#006d69;--e:#5a6d7d;--b:#d7e1e6;--p:#e8f4f2;--c:#a35428;max-width:1072px;margin:auto;padding:20px 24px 30px;color:var(--n);font:16px/1.65 Arial,"PingFang TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+[data-theme=dark] #rm{--n:#edf5ff;--e:#b8cad8;--t:#75e2d1;--p:#143e43;--b:#415366;--c:#ffbf95}
+#rm :is(h1,h2,h3,h4){color:inherit;line-height:1.42}
+#rm .hero{background:linear-gradient(110deg,#0c233e,#103656 62%,#10515e);border-radius:15px;position:relative;overflow:hidden;color:white;padding:32px 36px;display:grid;grid-template-columns:1.8fr 1fr;gap:30px;align-items:center}
+#rm .hero:before{content:"";position:absolute;inset:0;opacity:.17;background:repeating-radial-gradient(ellipse 50% 140% at 80% 165%,transparent 0 10px,#6ed6cc 11px,transparent 12px);mask-image:linear-gradient(110deg,transparent 23%,black)}
+#rm .hero>*{position:relative}
+#rm .eyebrow{font-size:12px;letter-spacing:2.5px;color:#85e7d8;font-weight:bold;display:flex;align-items:center;gap:12px}
+#rm .eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
+#rm h1{font-size:38px;margin:12px 0 10px}
+#rm .hero p{max-width:535px;font-size:16px;color:#e3f0fa;line-height:1.85}
+#rm .focus{border-left:1px solid #ffffff45;padding-left:32px;font-size:14px}
+#rm .focus b{display:block;font-size:54px;letter-spacing:-2px;line-height:1.25;color:#88ead6}
+#rm .focus small{display:block;color:#ceeaee;font-size:13px}
+#rm h2{margin:29px 0 14px;display:flex;align-items:center;gap:11px;font-size:23px}
+#rm h2 i{font: bold 13px Arial;color:var(--t);letter-spacing:1px;border-bottom:2px solid}
+#rm h2 small{font:14px Arial;color:var(--e)}
+#rm .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#rm .panel{background:var(--entry);border-radius:13px;border:1px solid var(--b);padding:21px 24px;min-width:0}
+#rm h3{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#rm h3 span{font:bold 12px Arial;color:var(--t);background:var(--p);border-radius:5px;padding:6px 8px}
+#rm h3 small{margin-left:auto;color:var(--e);font-size:12px;font-weight:400}
+#rm .line{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--b);font-size:15px}
+#rm .line b{text-align:right;font-size:21px;line-height:1.4}
+#rm .line small{display:block;font-size:12px;color:var(--e);font-weight:400}
+#rm .line svg{width:100%;max-width:105px;justify-self:center}
+#rm .line strong{font-weight:500}
+#rm .note{margin-top:14px;font-size:15px;line-height:1.8}
+#rm .sub{color:var(--e);font-size:13px;margin:8px 0}
+#rm .bar{display:grid;grid-template-columns:79px 1fr 68px;gap:9px;align-items:center;margin:14px 0;font-size:14px}
+#rm .bar b{text-align:right}
+#rm .track{height:11px;background:var(--p);border-radius:3px;overflow:hidden;position:relative}
+#rm .track div{height:100%;position:absolute;border-radius:3px}
+#rm button,#rm summary{font:inherit;cursor:pointer;color:var(--t)}
+#rm .switch{display:flex;gap:3px;border-radius:8px;background:var(--p);padding:4px;margin:15px 0}
+#rm button{padding:7px 4px;flex:1;font-size:14px;border-radius:6px}
+#rm button[aria-pressed=true]{background:#11665f;color:white}
+#rm .big{font-weight:bold;font-size:31px;color:var(--t)}
+#rm .call{border-radius:9px;background:var(--p);padding:16px 18px;margin:16px 0 6px}
+#rm .call b{color:var(--t);font-size:19px}
+#rm .case{padding:14px 0;border-bottom:1px solid var(--b);font-size:15px}
+#rm .case:last-child{border:0;padding-bottom:0}
+#rm .case b{display:block;color:var(--t);margin-bottom:5px}
+#rm input{accent-color:var(--t);width:100%;margin:14px 0}
+#rm label{display:flex;justify-content:space-between;margin-top:16px;font-size:15px}
+#rm summary{font-weight:bold;padding:9px 0}
+#rm details{font-size:14px;margin-top:16px;overflow-wrap:anywhere}
+#rm details a{color:var(--t);text-decoration:underline}
+#rm details p{margin:10px 0}
+#rm .fin{border-top:1px solid var(--b);margin-top:18px;padding-top:15px;color:var(--e);font-size:13px}
+@media(max-width:850px){#rm .hero,#rm .pair{grid-template-columns:1fr;gap:13px}#rm{max-width:660px}#rm .focus{border-left:0;border-top:1px solid #ffffff45;padding:12px 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}#rm .focus b{grid-row:1/3;grid-column:1;font-size:38px}#rm .focus small{grid-column:2}#rm .hero{padding:23px}#rm h1{font-size:30px}}
+@media(max-width:560px){#rm{padding:10px 14px 24px}#rm h2{font-size:20px;margin:22px 0 12px;gap:8px}#rm h2 small{font-size:12px}#rm .panel{padding:17px}#rm .hero{padding:20px}#rm .hero p{font-size:15px}#rm .focus{font-size:13px;column-gap:12px}#rm .focus b{font-size:33px}#rm .focus small{font-size:11px}#rm .line{grid-template-columns:1.25fr .8fr 1fr;font-size:14px;gap:5px}#rm .line b{font-size:18px}#rm .bar{grid-template-columns:71px 1fr 64px;gap:5px}#rm .line small{font-size:11px}#rm .eyebrow{font-size:11px}#rm h1{font-size:27px}}
+#rm .toc{display:none} @media(max-width:850px){#rm .toc{display:flex;justify-content:space-between;border-bottom:1px solid var(--b);font-size:clamp(12px,3.45vw,15px);font-weight:bold;color:var(--t)}#rm .toc a{padding:13px 2px;color:inherit}}
+</style>
+<div id="rm" lang="zh-Hant">
+<div class="hero"><div><div class="eyebrow">MARKET BRIEF</div><h1>研究 × 市場觀察</h1><p id="thesis"></p></div><div class="focus" id="focus"></div></div>
+<div class="toc"><a href="#macro">美台經濟</a><a href="#industry">產業結構</a><a href="#advantage">競爭優勢</a><a href="#compute">AI 算力</a></div>
+<h2 id="macro"><i>01</i> 美台經濟 <small>Macro pulse</small></h2>
+<div class="pair"><div class="panel" id="us"></div><div class="panel" id="tw"></div></div>
+<h2 id="industry"><i>02</i> 產業結構 <small>Industry shifts</small></h2>
+<div class="pair"><div class="panel"><h3>台灣外銷訂單 <small id="period"></small></h3><div class="switch"><button aria-pressed="true" id="growth">年增率</button><button aria-pressed="false" id="share">占全部訂單比重</button></div><div id="bars" aria-live="polite"></div><p class="sub">選列五類貨品，按美元金額計算。比重以全部貨品為分母。</p></div>
+<div class="panel"><h3>扣掉電子與資通訊，還剩多少成長？</h3><div class="call" id="rest"></div><p class="note" id="breadth"></p><p class="sub">訂單包含海外生產，金額也受價格影響，無法直接推算台灣產量或廠商利潤。</p></div></div>
+<h2 id="advantage"><i>03</i> 企業競爭優勢 <small>Competitive advantage</small></h2>
+<div class="pair">
+<div class="panel"><h3>從訂單到獲利，還要查什麼？</h3>
+<div class="case"><b>電子與資通訊 ｜ 客戶依賴</b><span id="dependency"></span> 追蹤個別供應商前五大客戶占比與續約價格，確認誰有議價空間。</div>
+<div class="case"><b>機械設備 ｜ 技術門檻</b>比較新訂單、驗收進度與售後服務毛利。若出貨增加，保固支出卻上升，先檢查交付品質。</div>
+<div class="case"><b>化學與橡膠材料 ｜ 成本轉嫁</b>以炭黑為例，將每噸售價扣除原料和變動成本，再看調價落後幾個月。大類訂單無法單獨證明炭黑需求。</div></div>
+<div class="panel"><h3>成本漲了，毛利能守住嗎？</h3><p class="sub">情境試算 · 非公司實績。假設每件售價 100 元、成本 80 元，銷量與產品組合不變。</p>
+<label for="cost">單位成本漲幅 <b id="costVal"></b></label><input type="range" id="cost" min="0" max="30" value="10">
+<label for="pass">增加成本轉嫁給客戶的比例 <b id="passVal"></b></label><input type="range" id="pass" min="0" max="150" step="5" value="75">
+<div class="call" id="result" aria-live="polite"></div><button id="reset">↺ 還原假設</button></div></div>
+<details class="panel" id="compute"><summary>延伸研究　AI 算力與進入門檻</summary><div id="ai"></div></details>
+<details class="panel"><summary>數據、計算方式與公開授權</summary><div id="sources"></div></details>
+<p class="fin" id="dates"></p><noscript>請開啟 JavaScript 以檢視指標與試算。</noscript>
+</div>
+<script>
+(()=>{
+const snapshot=@@JSON@@;
+const $=id=>document.getElementById(id), d=snapshot.data, v=k=>d[k].values, last=(k,i=0)=>v(k).at(-1-i), dt=k=>d[k].date.replace('-','.'), fmt=(x,n=1)=>x.toFixed(n), signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n), yoy=k=>100*(last(k)/last(k,12)-1), delta=k=>last(k)-last(k,1);
+document.querySelector('#rm a[href="#compute"]').onclick=()=>$('compute').open=true;
+const sectors=['16362','16361','88816','62442','62443'], names=['電子產品','資通訊','機械','化學品','塑橡膠'], total='6845', tech=i=>last('16361',i)+last('16362',i), rest=i=>last(total,i)-tech(i), growth=yoy(total), share=tech(0)/last(total)*100, inc=last(total)-last(total,12), part=100*(tech(0)-tech(12))/inc, other=(rest(0)/rest(12)-1)*100, ok=inc>0&&part>=0&&part<=100;
+$('thesis').innerHTML=`美國非農就業${delta('jobs')===0?'持平':(delta('jobs')>0?'增加':'減少')+Math.abs(delta('jobs')*1000).toLocaleString('en-US')+' 人'}，台灣外銷訂單年增率 ${signed(growth)}%。供應商能把訂單轉成利潤嗎？`;
+$('focus').innerHTML=`<b>${fmt(ok?part:share)}%</b><span>${ok?'新增金額來自電子與資通訊':'電子與資通訊占全部訂單'}</span><small>台灣外銷訂單　${dt(total)} · ${ok?'與上年同期比':'金額占比'}</small>`;
+function spark(a){
+ const lo=Math.min(...a),hi=Math.max(...a),pts=a.map((x,i)=>[4+98*i/(a.length-1),31-25*(x-lo)/(hi-lo||1)]),p=pts.join(' '),c='#13958b';
+ return `<svg aria-hidden="true" viewBox="0 0 106 38"><polygon points="4,36 ${p} 102,36" fill="${c}" opacity=".10"/><polyline points="${p}" stroke="${c}" fill="none" stroke-width="2.4" stroke-linejoin="round"/><circle cx="102" cy="${pts.at(-1)[1]}" r="3.3" fill="${c}"/></svg>`
+}
+function row(k,name,value,caption,a=v(k).slice(-7),label='近七期'){
+ return `<div class="line"><strong>${name}<small>${dt(k)} · ${label}</small></strong>${spark(a)}<b>${value}<small>${caption}</small></b></div>`
+}
+const jobs=v('jobs').slice(1).map((x,i)=>x-v('jobs')[i]), rate=k=>v(k).slice(-7).map((x,i)=>100*(x/v(k)[v(k).length-19+i]-1));
+const heading=(code,name)=>`<h3><span>${code}</span>${name}<small>月度追蹤</small></h3>`;
+$('us').innerHTML=heading('US','美國')+
+ row('jobs','非農就業',signed(delta('jobs'),0)+' 千人','前月 '+signed(jobs.at(-2),0)+' 千人',jobs,'月增減')+
+ row('un','失業率',fmt(last('un'))+'%','前月 '+fmt(last('un',1))+'%')+
+ row('cpi','消費者物價',signed(yoy('cpi'))+'%','年增率',v('cpi').slice(-7),'指數走勢')+
+ row('wage','民間平均時薪',signed(yoy('wage'))+'%','年增率',v('wage').slice(-7),'時薪走勢')+
+ `<p class="note">${dt('cpi')==dt('wage')?'時薪年增率'+(yoy('wage')>=yoy('cpi')?'高於':'低於')+'物價年增率約 '+fmt(Math.abs(yoy('wage')-yoy('cpi')))+' 個百分點。':'時薪與物價觀測月份不同，暫不比較。'}下一步看就業能否支撐家庭支出。</p>`;
+$('tw').innerHTML=heading('TW','台灣')+
+ row(total,'外銷訂單',signed(growth)+'%','年增率',rate(total),'年增走勢')+
+ row('tw','失業率',fmt(last('tw'),2)+'%','前月 '+fmt(last('tw',1),2)+'%')+
+ ['lead','co'].map((k,i)=>row(k,i?'同時指標':'領先指標',fmt(last(k),2),'月變動 '+signed(delta(k),2),v(k).slice(-7),'不含趨勢')).join('')+
+ `<p class="note">領先指標${delta('lead')<0?'下滑':delta('lead')>0?'上升':'持平'}，同時指標${delta('co')>0?'上升':delta('co')<0?'下滑':'持平'}。${delta('lead')*delta('co')<0?'當期與領先訊號分歧，留意下期修正。':'需連續觀察，單月不足以判斷轉折。'}</p>`;
+$('period').textContent=dt(total);
+function bars(byShare){
+ let a=sectors.map(k=>byShare?100*last(k)/last(total):yoy(k)),min=Math.min(0,...a),range=Math.max(0,...a)-min||1;
+ $('bars').innerHTML=a.map((x,i)=>`<div class="bar">${names[i]}<div class="track"><div style="left:${100*(Math.min(0,x)-min)/range}%;width:${100*Math.abs(x)/range}%;background:${x<0?'#bd6233':i<2?'#118b83':'#5681a6'}"></div></div><b>${byShare?fmt(x):signed(x)}%</b></div>`).join('');
+ $('growth').setAttribute('aria-pressed',!byShare);$('share').setAttribute('aria-pressed',byShare);
+}
+$('growth').onclick=()=>bars(false);$('share').onclick=()=>bars(true);bars(false);
+$('rest').innerHTML=`<div class="big">${signed(other)}%</div>其他貨品合計年增率 · ${dt(total)}<br>去年同期 ${fmt(rest(12)/100)} 億 → 本期 ${fmt(rest(0)/100)} 億美元`;
+$('breadth').textContent=`兩類產品占訂單總額 ${fmt(share)}%，${ok?'占新增金額 '+fmt(part)+'%。':'合計年增率為 '+signed(100*(tech(0)/tech(12)-1))+'%。'}其餘貨品${other>0?'也在成長':'合計未成長'}，可再對照機械、化學品與塑橡膠的走勢。`;
+$('dependency').textContent=`兩類訂單合計占比較去年同期變動 ${signed(share-tech(12)/last(total,12)*100)} 個百分點。`;
+function sim(){
+ const c=+$('cost').value,p=+$('pass').value,price=100+.8*c*p/100,gross=price-80-.8*c;
+ $('costVal').textContent=c+'%';$('passVal').textContent=p+'%';
+ $('result').innerHTML=`<b>毛利率　20% → ${fmt(100*gross/price)}%</b><br>新售價 ${fmt(price,2)} 元 · 每件毛利 ${fmt(gross,2)} 元<br><div class="sub">轉嫁 100% 能保住每件毛利。成本上漲時，要維持 20% 毛利率，須轉嫁 125%。</div>`
+}
+$('cost').oninput=$('pass').oninput=sim;$('reset').onclick=()=>{$('cost').value=10;$('pass').value=75;sim()};sim();
+let ai=v('ai'),y=ai.at(-1);
+$('ai').innerHTML=`<p>${y[0]} 年，樣本中最高訓練算力估計為 10<sup>${fmt(y[1],2)}</sup> FLOP，達 10²⁵ FLOP 的機構欄位共有 ${y[2]} 組。這項門檻反映規模，不能直接代表模型表現或獲利。</p><p>年度 ／ 最高算力（log₁₀ FLOP） ／ 達標機構欄位組數</p>`+ai.map(r=>r.join('　／　')).join('<br>')+'<p>Epoch AI 重要模型樣本依發表年統計，僅列已結束年度，估值可回修。以 Organization 原欄位去重，聯合署名算一組。</p>';
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,gov=(i,t)=>link('https://data.gov.tw/dataset/'+i,t);
+$('sources').innerHTML=`<p>美國勞工統計局 BLS · ${link('https://www.bls.gov/opub/copyright-information.htm','公共領域')}。非農、失業率及民間非農全體員工平均時薪採季調值，CPI-U 採未季調值。時薪與 CPI 年增率差為概略比較。就業、時薪可能為初值。</p>
+<p>${['CES0000000001','LNS14000000','CUUR0000SA0','CES0500000003'].map(x=>link('https://data.bls.gov/timeseries/'+x,x)).join(' · ')}</p>
+<p>本頁使用下列公開資料，由本站依原始值再計算。行政院主計總處 ${gov(6637,'人力資源調查失業率（未季調）')}、國家發展委員會 ${gov(6099,'景氣指標及燈號')}、經濟部統計處 ${gov(6845,'外銷訂單')}（${sectors.map((x,i)=>gov(x,names[i])).join('、')}），依 ${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')} 提供，本站重算與製圖。兩地失業率口徑不同，請各自比較歷期。</p>
+<p>${link('https://epoch.ai/data/ai-models','Epoch AI, Data on AI Models · Notable')}，依 ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')} 彙整及重算。</p>
+<p>小圖各自縮放，顯示最近七期，依標註使用水準或變化率。新增貢獻＝兩類訂單年增金額 ÷ 全部訂單年增金額。當分母非正或比值超出 0 至 100% 時，首屏改列金額占比。</p>
+<p>近七期原始數據（由舊至新，截至各列月份）</p>`+
+ ['jobs','un','cpi','wage','tw','lead','co',total,...sectors].map((k,i)=>`<p>${['美國非農（千人）','美國失業率 %','CPI-U','時薪（美元）','台灣失業率 %','領先','同時','訂單合計',...names][i]} · ${dt(k)}${i>=7?' 百萬美元':''}<br>${v(k).slice(-7).map(x=>+x.toFixed(3)).join(' ／ ')}</p>`).join('');
+$('dates').textContent=`公開資料檢查　${snapshot.checked}　｜　資料版本　${snapshot.changed}　·　各項觀測期間見圖表。每日行情簡報維持停用。`;
+})();
+</script>
