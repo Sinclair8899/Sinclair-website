@@ -224,11 +224,11 @@ $('sources').innerHTML=`<p>美國勞工統計局 BLS · ${link('https://www.bls.
  ['jobs','un','cpi','wage','tw','lead','co',total,...sectors].map((k,i)=>`<p>${['美國非農（千人）','美國失業率 %','CPI-U','時薪（美元）','台灣失業率 %','領先','同時','訂單合計',...names][i]} · ${dt(k)}${i>=7?' 百萬美元':''}<br>${v(k).slice(-7).map(x=>+x.toFixed(3)).join(' ／ ')}</p>`).join('');
 const tape=d.markets.values.filter(r=>r[0]>=d.markets.boundary), end=tape.at(-1), f2=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), day=t=>t.slice(4,6)+'/'+t.slice(6), iso=t=>t.slice(0,4)+'.'+day(t).replace('/','.'),ret=(n,k)=>100*(end[k]/tape.at(-1-n)[k]-1);
 const avail=[5,10,20].filter(n=>n<tape.length);
-if(!avail.length){avail.push(tape.length-1);$('range').insertAdjacentHTML('afterend','<small>跨月資料尚未滿 5 個交易日</small>')}
+if(!avail.length){avail.push(tape.length-1);$('range').insertAdjacentHTML('afterend','<small>連續收盤資料尚未滿 5 個交易日</small>')}
 let selected=avail[0];
 $('range').innerHTML=avail.map(n=>`<button data-days="${n}" aria-label="近 ${n} 個交易日">${n?n+' 日':'收盤'}</button>`).join('');
 $('range').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.days);paint()});
-$('closes').innerHTML=`<p>金融監督管理委員會證券期貨局 · ${end[0].slice(0,4)} 年。臺灣證券交易所 ${gov(11755,'發行量加權股價指數歷史資料')}、證券櫃檯買賣中心 ${gov(11391,'櫃買指數歷史資料')}。</p><p>此開放資料依${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')}進行公眾釋出，使用者於遵守條款規定之前提下，得利用之。本站依每日收盤重算漲跌幅，不含股息。比較 N 日需 N+1 筆連續共同收盤。</p><table><thead><tr><th>交易日</th><th>加權</th><th>櫃買</th></tr></thead><tbody>`+tape.slice().reverse().map(r=>`<tr><td>${iso(r[0])}</td><td>${f2(r[1])}</td><td>${f2(r[2])}</td></tr>`).join('')+'</tbody></table>';
+$('closes').innerHTML=`<p>金融監督管理委員會證券期貨局 · ${end[0].slice(0,4)} 年。臺灣證券交易所 ${gov(11755,'發行量加權股價指數歷史資料')}、證券櫃檯買賣中心 ${gov(11391,'櫃買指數歷史資料')}。</p><p>此開放資料依${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')}進行公眾釋出，使用者於遵守條款規定之前提下，得利用之。本站依每日收盤重算漲跌幅，不含股息。比較 N 日需 N+1 筆連續共同收盤，依 ${gov(11761,"證交所開休市日期")} 核對。</p><table><thead><tr><th>交易日</th><th>加權</th><th>櫃買</th></tr></thead><tbody>`+tape.slice().reverse().map(r=>`<tr><td>${iso(r[0])}</td><td>${f2(r[1])}</td><td>${f2(r[2])}</td></tr>`).join('')+'</tbody></table>';
 function paint(){
  const n=selected, a=ret(n,1), b=ret(n,2), rows=tape.slice(-n-1), gap=a-b;
  const pct=x=>signed(x,2)+'%', heading=a*b<0?(a>0?'加權上漲，櫃買回落':'加權回落，櫃買上漲'):a*b===0?'指數表現有待觀察':(a>0?'兩個市場同步上漲':'兩個市場同步下跌');
@@ -261,7 +261,7 @@ function paint(){
  $('watch').innerHTML=`<b>如何判斷回升是否擴大？</b><br>若兩個指數近 5 日同步上漲，且下期領先指標回升，股市與景氣才同時提供改善線索。若只有加權走強，還得看上漲家數與非電子業接單，才能判斷受惠範圍。`;
 }
 paint();window.addEventListener('resize',paint);
-$('dates').textContent=`公開資料檢查　${snapshot.checked}　｜　資料版本　${snapshot.changed}　·　各項觀測期間見圖表。台股採官方盤後資料，非即時報價。`;
+$('dates').textContent=`台股收盤　${d.markets.date}　｜　研究指標檢查　${snapshot.checked}　｜　研究資料版本　${snapshot.changed}。台股於交易日盤後更新，其他指標每週一檢查。`;
 })();
 </script>
 {{- else }}

@@ -1,0 +1,46 @@
+name: Taiwan Market Close
+on:
+  schedule:
+    - cron: '15 8 * * 1-5' # 16:15 Asia/Taipei
+    - cron: '15 11,14 * * 1-5' # 19:15 / 22:15 only if missing
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tw-close.yml']
+concurrency:
+  group: site-content-push
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  close:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test date continuity and weekly isolation
+        run: python3 -m unittest discover -s research -p 'test_*.py'
+      - name: Update the two open Taiwan index series only
+        env:
+          RUN_SLOT: ${{ github.event.schedule }}
+        run: |
+          set -eu
+          args=()
+          if [[ "$RUN_SLOT" == '15 11,14 * * 1-5' ]]; then args+=(--retry); fi
+          python3 research/daily.py "${args[@]}"
+      - name: Publish only the archive and Market Brief changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- research/tw-history.json research/state.json layouts/market-brief/list.html docs/market-brief/index.html
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record TWSE and TPEx daily close"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

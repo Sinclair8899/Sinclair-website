@@ -87,20 +87,19 @@ def collect():
 def run():
  status=root/'assets/market_brief_status.json'
  require(json.loads(status.read_text())['state']=='paused','price path not paused')
- data=collect()
- from taiwan import collect_tw
  state=R/'state.json'
- data["markets"]=collect_tw(get,now.date(),json.loads(state.read_text())["data"].get("markets") if state.exists() else None)
- print("Taiwan open data 11755 + 11391, latest common close:",data["markets"]["values"][-1])
- if state.exists():
-  old=json.loads(state.read_text())
-  for k,v in old['data'].items():
-   if k=="markets":continue
-   require(data[k]['date']>=v['date'],'period regression '+k)
+ old=json.loads(state.read_text())
+ data=collect()
+ data['markets']=old['data']['markets']
+ for k,v in old['data'].items():
+  require(data[k]['date']>=v['date'],'period regression '+k)
  stamp=now.date().isoformat()
- payload=dict(checked=stamp,data=data)
- if state.exists() and old['data']==data:payload['changed']=old['changed']
- else:payload['changed']=stamp
+ payload=dict(checked=stamp,data=data,changed=old['changed'] if old['data']==data else stamp)
+ publish(payload)
+ print('Verified',len(data)-1,'weekly groups',stamp)
+
+def publish(payload):
+ state=R/'state.json'
  raw=json.dumps(payload,ensure_ascii=False,indent=1)
  page=root/'docs/market-brief/index.html'
  fragment=(R/'view.html').read_text().replace('@@JSON@@',json.dumps(payload,separators=(',',':')))
@@ -116,5 +115,5 @@ def run():
  s=s.split(start)[0]+start+'\n'+fragment+end+s.split(end,1)[1]
  for f,b in [(page,doc),(layout,s),(state,raw)]:
   tmp=f.with_suffix('.tmp');tmp.write_text(b);tmp.replace(f)
- print('Verified',len(data),'research groups',stamp)
+
 if __name__=='__main__':run()
