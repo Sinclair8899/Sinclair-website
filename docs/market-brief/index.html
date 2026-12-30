@@ -5,9 +5,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>研究 × 市場 — 每日簡報 | Sinclair Huang</title>
+<title>研究 × 市場觀察 | Sinclair Huang</title>
 <meta name="keywords" content="">
-<meta name="description" content="A daily end-of-day read of global indices and research baskets (AI infrastructure, semiconductors/HBM, robotics &amp; autonomy, biotech × AI), framed by published working papers rather than price action alone.">
+<meta name="description" content="Research snapshot of frontier AI training compute, organizations and Taiwan’s leading index.">
 <meta name="author" content="">
 <link rel="canonical" href="https://sinclairhuang.org/market-brief/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.b30faba8b4f7390a05a477129ddbceb75de25433aadeacefab9b2eae89bc3f2b.css" integrity="sha256-sw&#43;rqLT3OQoFpHcSndvOt13iVDOq3qzvq5surom8Pys=" rel="preload stylesheet" as="style">
@@ -77,13 +77,13 @@
 
 <meta property="og:url" content="https://sinclairhuang.org/market-brief/">
   <meta property="og:site_name" content="Sinclair Huang">
-  <meta property="og:title" content="研究 × 市場 — 每日簡報">
-  <meta property="og:description" content="A daily end-of-day read of global indices and research baskets (AI infrastructure, semiconductors/HBM, robotics &amp; autonomy, biotech × AI), framed by published working papers rather than price action alone.">
+  <meta property="og:title" content="研究 × 市場觀察">
+  <meta property="og:description" content="Research snapshot of frontier AI training compute, organizations and Taiwan’s leading index.">
   <meta property="og:locale" content="en-us">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="研究 × 市場 — 每日簡報">
-<meta name="twitter:description" content="A daily end-of-day read of global indices and research baskets (AI infrastructure, semiconductors/HBM, robotics &amp; autonomy, biotech × AI), framed by published working papers rather than price action alone.">
+<meta name="twitter:title" content="研究 × 市場觀察">
+<meta name="twitter:description" content="Research snapshot of frontier AI training compute, organizations and Taiwan’s leading index.">
 
 
 <script type="application/ld+json">
@@ -94,7 +94,7 @@
     {
       "@type": "ListItem",
       "position":  1 ,
-      "name": "研究 × 市場 — 每日簡報",
+      "name": "研究 × 市場觀察",
       "item": "https://sinclairhuang.org/market-brief/"
     }
   ]
@@ -180,216 +180,46 @@
     </nav>
 </header>
 <main class="main">
-
-
 <style>
-  .mb-status{padding:.75rem 1rem;border-left:4px solid var(--secondary);background:var(--code-bg);
-    font-size:.9rem;line-height:1.6;margin-bottom:1rem}
-  .mb-status-retained,.mb-status-paused{border-color:#d89424}
-  .mb-status time{display:block;font-size:.84rem;color:var(--secondary)}
-  .mb-tag{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--secondary);border:1px solid var(--border);border-radius:3px;padding:.03rem .4rem;
-    vertical-align:middle;margin-left:.4rem}
-  .mb-eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);
-    margin:2.2rem 0 .7rem;font-weight:600}
-  .mb-indintro{color:var(--secondary);font-size:.88rem;margin:0 0 1rem}
-  .mb-ind{padding:1rem 0;border-bottom:1px solid var(--border)}
-  .mb-ind-head{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;flex-wrap:wrap}
-  .mb-ind-head .nm{font-weight:600}
-  .mb-ind-head .zh{font-weight:400;color:var(--secondary);margin-left:.4rem;font-size:.84rem}
-  .mb-ind-val{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--secondary)}
-  .mb-bars{display:flex;align-items:flex-end;gap:.4rem;height:74px;margin:.9rem 0 .3rem;
-    padding-bottom:1.1rem;position:relative}
-  .mb-bar{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;
-    align-items:center;height:100%;position:relative;min-width:0}
-  .mb-bar-fill{width:100%;max-width:34px;background:var(--secondary);opacity:.55;border-radius:1px}
-  .mb-bar.is-partial .mb-bar-fill{opacity:.22;
-    background:repeating-linear-gradient(45deg,var(--secondary),var(--secondary) 2px,transparent 2px,transparent 4px)}
-  .mb-bar-lab{position:absolute;bottom:-1.1rem;font-size:.64rem;color:var(--secondary);
-    font-variant-numeric:tabular-nums;white-space:nowrap}
-  .mb-ind-unit{font-size:.7rem;color:var(--secondary);margin:.15rem 0 .5rem}
-  .mb-ind-note{font-size:.86rem;color:var(--secondary);margin:.4rem 0 .3rem}
-  .mb-ind-src{font-size:.74rem;color:var(--secondary);margin:.2rem 0 0}
-  .mb-foot{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--border);
-    color:var(--secondary);font-size:.78rem;line-height:1.65}
-  .mb-warn{color:#b3403a;font-size:.78rem;margin-top:.6rem}
+main.main:has(> #brief){max-width:none;padding:0;width:100%}
+#brief{max-width:1072px;padding:24px;margin:auto;--ink:#142f49;--mut:#53677b;--rule:#dae2e9;--sea:#076e71;color:var(--ink);font:16px/1.65 Arial,"Noto Sans CJK TC",sans-serif}
+[data-theme=dark] #brief{--ink:#eef5fc;--mut:#b4c4d5;--rule:#425061;--sea:#70d9ce}
+#brief .hero{background:linear-gradient(110deg,#0e253f 22%,#143d5f 72%,#125365);color:white;padding:29px 38px 30px;position:relative;overflow:hidden;border-radius:12px}
+#brief .wave{position:absolute;right:0;bottom:0;height:100%;width:60%;pointer-events:none}
+#brief .hero div{position:relative}
+#brief .k{color:#86e1d5;font:bold 12px Arial;letter-spacing:3px;display:flex;align-items:center;gap:12px}
+#brief .k:before{content:"";width:32px;height:2px;background:currentColor}
+#brief h1{color:white;font-size:42px;line-height:1.35;margin:12px 0 7px;letter-spacing:1px}
+#brief .hero p{color:#edf5fe;font-size:17px}
+#brief .stamp{margin-top:20px;color:#bcd4e6;font-size:13px;letter-spacing:1px}
+#brief h2{font-size:23px;margin:25px 0 15px;display:flex;align-items:center;gap:14px}
+#brief h2 small{font:14px Arial;color:var(--mut)}
+#brief h2:after{content:"";background:var(--rule);height:1px;flex:1}
+#brief section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+#brief article{background:var(--entry);border:1px solid var(--rule);border-radius:11px;padding:22px;min-width:0}
+#brief h3{font-size:19px;line-height:1.4}
+#brief .en{font-size:13px;color:var(--mut);margin:2px 0 15px}
+#brief .num{display:flex;align-items:baseline;gap:7px;font-size:14px;color:var(--sea);font-weight:bold}
+#brief .num b{font-size:36px;line-height:44px;letter-spacing:-1px}
+#brief .num sup{font-size:20px;vertical-align:top;line-height:26px}
+#brief .num time{margin-left:auto;color:var(--mut);font-size:13px;font-weight:400}
+#brief .plot{width:100%;display:block;max-height:150px;margin:9px 0 13px;color:var(--mut);font:11px Arial}
+#brief .obs{font-size:15px;line-height:1.8;min-height:81px;text-wrap:pretty}
+#brief summary{cursor:pointer;font-weight:bold;color:var(--sea);list-style:none;padding:13px 0 0;min-height:44px}
+#brief summary::-webkit-details-marker{display:none}
+#brief summary:after{content:"＋";float:right}
+#brief details[open] summary:after{content:"−"}
+#brief details{border-top:1px solid var(--rule);margin-top:14px;font-size:14px;color:var(--mut)}
+#brief details a{text-decoration:underline}
+#brief details p{margin:9px 0}
+#brief .end{font-size:13px;color:var(--mut);margin:24px 0 10px;line-height:1.8}
+@media(max-width:960px){#brief section{grid-template-columns:1fr}#brief{max-width:670px}#brief .obs{min-height:0}}
+@media(max-width:600px){#brief{padding:12px 16px}#brief .hero{padding:23px 20px}#brief .wave{height:48%;opacity:.58}#brief h1{font-size:clamp(26px,7.8vw,34px)}#brief .hero p{font-size:15px}#brief .stamp{font-size:12px}#brief h2{font-size:20px;margin:18px 0 12px;gap:10px}#brief h2 small{font-size:12px}#brief article{padding:19px}#brief .num{flex-wrap:wrap}}
 </style>
-
-<article class="post-single">
-  <header class="post-header">
-    <h1 class="post-title">研究 × 市場 — 每日簡報</h1>
-    <div class="mb-status mb-status-paused" role="status">
-      <strong>Market Brief 暫停更新。</strong>我們正在重新審查市場資料來源的使用授權，確認合規後再恢復。<br>
-      <span lang="en">Market Brief updates are paused while we review our market data licenses.</span>
-      <time datetime="2026-12-23T15:03:44Z">暫停於 2026-12-23 23:03（台北時間）</time>
-    </div>
-  </header>
-
-  <div class="post-content">
-    <div class="mb-eyebrow">約束指標 Constraint Indicators<span class="mb-tag">緩慢變動</span></div>
-    <p class="mb-indintro">以下為 2026-12-22 留存的資料。各項指標的觀測年度或月份列於數值前，暫停期間不再更新。</p>
-    <div class="mb-ind">
-      <div class="mb-ind-head">
-        <span class="nm">前沿模型訓練算力<span class="zh">Frontier training compute</span></span>
-        <span class="mb-ind-val">2025 年公布上限 10^26.7 FLOP</span>
-      </div>
-      <div class="mb-bars">
-        <div class="mb-bar"
-             title="2018: 21.94 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:12%"></span>
-          <span class="mb-bar-lab">2018</span>
-        </div>
-        <div class="mb-bar"
-             title="2019: 23.03 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:28%"></span>
-          <span class="mb-bar-lab">2019</span>
-        </div>
-        <div class="mb-bar"
-             title="2020: 23.5 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:36%"></span>
-          <span class="mb-bar-lab">2020</span>
-        </div>
-        <div class="mb-bar"
-             title="2021: 24.31 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:48%"></span>
-          <span class="mb-bar-lab">2021</span>
-        </div>
-        <div class="mb-bar"
-             title="2022: 24.44 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:50%"></span>
-          <span class="mb-bar-lab">2022</span>
-        </div>
-        <div class="mb-bar"
-             title="2023: 25.7 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:69%"></span>
-          <span class="mb-bar-lab">2023</span>
-        </div>
-        <div class="mb-bar"
-             title="2024: 25.58 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:67%"></span>
-          <span class="mb-bar-lab">2024</span>
-        </div>
-        <div class="mb-bar"
-             title="2025: 26.7 log₁₀ FLOP">
-          <span class="mb-bar-fill" style="height:84%"></span>
-          <span class="mb-bar-lab">2025</span>
-        </div>
-        <div class="mb-bar is-partial"
-             title="2026: 26.97 log₁₀ FLOP (未完整)">
-          <span class="mb-bar-fill" style="height:88%"></span>
-          <span class="mb-bar-lab">2026*</span>
-        </div>
-      </div>
-      <p class="mb-ind-unit">縱軸:log₁₀ FLOP · *2026 年度尚未完整,未納入趨勢判斷</p>
-      <p class="mb-ind-note">以完整年度計算至 2025 年:近三年前沿訓練算力約以每年 0.75 個數量級的速度成長。前沿算力若走平,代表效率與蒸餾這類「壓縮」正在追上規模擴張——這正是《Bandwidth Thesis》要讀者盯的那條分支,而非任何單日價格。(2026 年資料尚未完整,且訓練算力估計常於發表後數月才補齊,因此未納入趨勢判斷。)</p>
-      <p class="mb-ind-src">資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>
-    </div>
-    <div class="mb-ind">
-      <div class="mb-ind-head">
-        <span class="nm">前沿規模的擴散<span class="zh">Organisations reaching 1e25 FLOP</span></span>
-        <span class="mb-ind-val">2025 年有 6 個機構達到此規模</span>
-      </div>
-      <div class="mb-bars">
-        <div class="mb-bar"
-             title="2023: 3 機構數">
-          <span class="mb-bar-fill" style="height:12%"></span>
-          <span class="mb-bar-lab">2023</span>
-        </div>
-        <div class="mb-bar"
-             title="2024: 6 機構數">
-          <span class="mb-bar-fill" style="height:69%"></span>
-          <span class="mb-bar-lab">2024</span>
-        </div>
-        <div class="mb-bar"
-             title="2025: 6 機構數">
-          <span class="mb-bar-fill" style="height:69%"></span>
-          <span class="mb-bar-lab">2025</span>
-        </div>
-        <div class="mb-bar is-partial"
-             title="2026: 7 機構數 (未完整)">
-          <span class="mb-bar-fill" style="height:88%"></span>
-          <span class="mb-bar-lab">2026*</span>
-        </div>
-      </div>
-      <p class="mb-ind-unit">縱軸:機構數 · *2026 年度尚未完整,未納入趨勢判斷</p>
-      <p class="mb-ind-note">達到 1e25 FLOP 訓練規模的機構數量,反映前沿能力的擴散速度。擴散越快,該規模本身可收取的租金越薄。(2026 年資料尚未完整,僅供參考。)</p>
-      <p class="mb-ind-src">資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>
-    </div>
-    <div class="mb-ind">
-      <div class="mb-ind-head">
-        <span class="nm">台灣景氣領先指標<span class="zh">Taiwan NDC leading index (detrended)</span></span>
-        <span class="mb-ind-val">2026年10月 104.6</span>
-      </div>
-      <div class="mb-bars">
-        <div class="mb-bar"
-             title="24/11: 101.3 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:51%"></span>
-          <span class="mb-bar-lab">24/11</span>
-        </div>
-        <div class="mb-bar"
-             title="25/01: 100.8 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:45%"></span>
-          <span class="mb-bar-lab">25/01</span>
-        </div>
-        <div class="mb-bar"
-             title="25/03: 99.7 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:31%"></span>
-          <span class="mb-bar-lab">25/03</span>
-        </div>
-        <div class="mb-bar"
-             title="25/05: 98.6 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:17%"></span>
-          <span class="mb-bar-lab">25/05</span>
-        </div>
-        <div class="mb-bar"
-             title="25/07: 98.2 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:12%"></span>
-          <span class="mb-bar-lab">25/07</span>
-        </div>
-        <div class="mb-bar"
-             title="25/09: 98.7 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:18%"></span>
-          <span class="mb-bar-lab">25/09</span>
-        </div>
-        <div class="mb-bar"
-             title="25/11: 99.6 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:30%"></span>
-          <span class="mb-bar-lab">25/11</span>
-        </div>
-        <div class="mb-bar"
-             title="26/01: 100.4 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:40%"></span>
-          <span class="mb-bar-lab">26/01</span>
-        </div>
-        <div class="mb-bar"
-             title="26/03: 100.9 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:46%"></span>
-          <span class="mb-bar-lab">26/03</span>
-        </div>
-        <div class="mb-bar"
-             title="26/05: 102.1 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:61%"></span>
-          <span class="mb-bar-lab">26/05</span>
-        </div>
-        <div class="mb-bar"
-             title="26/07: 103.2 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:75%"></span>
-          <span class="mb-bar-lab">26/07</span>
-        </div>
-        <div class="mb-bar"
-             title="26/09: 104.2 指數(不含趨勢)">
-          <span class="mb-bar-fill" style="height:88%"></span>
-          <span class="mb-bar-lab">26/09</span>
-        </div>
-      </div>
-      <p class="mb-ind-unit">縱軸:指數(不含趨勢)</p>
-      <p class="mb-ind-note">近六個月上升 3.16 點,方向偏擴張。國發會領先指標(不含趨勢)由外銷訂單、實質M1B、股價指數、受僱員工淨進入率、建築物開工樓地板面積、實質半導體設備進口值與製造業營業氣候測驗點七項構成,其中半導體設備進口值直接對應台灣先進產能的資本支出。※ 政府開放資料的更新落後於國發會新聞稿,本欄資料月份為 2026年10月,非當月數值。</p>
-      <p class="mb-ind-src">資料來源:<a href="https://data.gov.tw/dataset/6099" rel="noopener">國家發展委員會「景氣指標及燈號」(政府資料開放授權條款第1版)</a></p>
-    </div>
-    <p class="mb-ind-src">美國能源資訊署（EIA）用電量資料在本次留存時未能取得，暫不列示。</p>
-  </div>
-</article>
-    </main>
+<div id="brief" lang="zh-Hant"><div class="hero"><svg class="wave" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true" fill="none"><defs><linearGradient id="w"><stop stop-color="#70e6da" stop-opacity="0"/><stop offset="1" stop-color="#73e0db" stop-opacity=".72"/></linearGradient></defs>
+<path stroke="url(#w)" stroke-width=".85" d="M0 173 C180 225 230 4 397 113 S560 16 650 -20"/><path stroke="url(#w)" stroke-width=".85" d="M0 175 C180 220 230 12 397 115 S560 21 650 -16"/><path stroke="url(#w)" stroke-width=".85" d="M0 177 C180 215 230 20 397 117 S560 26 650 -12"/><path stroke="url(#w)" stroke-width=".85" d="M0 179 C180 210 230 28 397 119 S560 31 650 -8"/><path stroke="url(#w)" stroke-width=".85" d="M0 181 C180 205 230 36 397 121 S560 36 650 -4"/><path stroke="url(#w)" stroke-width=".85" d="M0 183 C180 200 230 44 397 123 S560 41 650 0"/><path stroke="url(#w)" stroke-width=".85" d="M0 185 C180 195 230 52 397 125 S560 46 650 4"/><path stroke="url(#w)" stroke-width=".85" d="M0 187 C180 190 230 60 397 127 S560 51 650 8"/><path stroke="url(#w)" stroke-width=".85" d="M0 189 C180 185 230 68 397 129 S560 56 650 12"/><path stroke="url(#w)" stroke-width=".85" d="M0 191 C180 180 230 76 397 131 S560 61 650 16"/><path stroke="url(#w)" stroke-width=".85" d="M0 193 C180 175 230 84 397 133 S560 66 650 20"/><path stroke="url(#w)" stroke-width=".85" d="M0 195 C180 170 230 92 397 135 S560 71 650 24"/><path stroke="url(#w)" stroke-width=".85" d="M0 197 C180 165 230 100 397 137 S560 76 650 28"/><path stroke="url(#w)" stroke-width=".85" d="M0 199 C180 160 230 108 397 139 S560 81 650 32"/><path stroke="url(#w)" stroke-width=".85" d="M0 201 C180 155 230 116 397 141 S560 86 650 36"/><path stroke="url(#w)" stroke-width=".85" d="M0 203 C180 150 230 124 397 143 S560 91 650 40"/><path stroke="url(#w)" stroke-width=".85" d="M0 205 C180 145 230 132 397 145 S560 96 650 44"/><path stroke="url(#w)" stroke-width=".85" d="M0 207 C180 140 230 140 397 147 S560 101 650 48"/><path stroke="url(#w)" stroke-width=".85" d="M0 209 C180 135 230 148 397 149 S560 106 650 52"/><path stroke="url(#w)" stroke-width=".85" d="M0 211 C180 130 230 156 397 151 S560 111 650 56"/><path stroke="url(#w)" stroke-width=".85" d="M0 213 C180 125 230 164 397 153 S560 116 650 60"/><path stroke="url(#w)" stroke-width=".85" d="M0 215 C180 120 230 172 397 155 S560 121 650 64"/><path stroke="url(#w)" stroke-width=".85" d="M0 217 C180 115 230 180 397 157 S560 126 650 68"/><path stroke="url(#w)" stroke-width=".85" d="M0 219 C180 110 230 188 397 159 S560 131 650 72"/><path stroke="url(#w)" stroke-width=".85" d="M0 221 C180 105 230 196 397 161 S560 136 650 76"/><path stroke="url(#w)" stroke-width=".85" d="M0 223 C180 100 230 204 397 163 S560 141 650 80"/><path stroke="url(#w)" stroke-width=".85" d="M0 225 C180 95 230 212 397 165 S560 146 650 84"/><path stroke="url(#w)" stroke-width=".85" d="M0 227 C180 90 230 220 397 167 S560 151 650 88"/><path stroke="url(#w)" stroke-width=".85" d="M0 229 C180 85 230 228 397 169 S560 156 650 92"/><path stroke="url(#w)" stroke-width=".85" d="M0 231 C180 80 230 236 397 171 S560 161 650 96"/><path stroke="url(#w)" stroke-width=".85" d="M0 233 C180 75 230 244 397 173 S560 166 650 100"/><path stroke="url(#w)" stroke-width=".85" d="M0 235 C180 70 230 252 397 175 S560 171 650 104"/><path stroke="url(#w)" stroke-width=".85" d="M0 237 C180 65 230 260 397 177 S560 176 650 108"/><path stroke="url(#w)" stroke-width=".85" d="M0 239 C180 60 230 268 397 179 S560 181 650 112"/><path stroke="url(#w)" stroke-width=".85" d="M0 241 C180 55 230 276 397 181 S560 186 650 116"/><path stroke="url(#w)" stroke-width=".85" d="M0 243 C180 50 230 284 397 183 S560 191 650 120"/><path stroke="url(#w)" stroke-width=".85" d="M0 245 C180 45 230 292 397 185 S560 196 650 124"/></svg><div><div class="k">MARKET BRIEF</div><h1>研究 × 市場觀察</h1><p>算力持續攀升，能跟上腳步的機構也變多了嗎？</p><div class="stamp">研究快照　｜　2026.12.22</div></div></div>
+<h2>結構性指標 <small>Structural Indicators</small></h2><section><article><h3>前沿模型訓練算力</h3><p class="en">Frontier training compute · log₁₀ FLOP</p><div class="num"><b>10<sup>26.7</sup></b>FLOP<time>2025 年</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="前沿模型訓練算力，縱軸採用 log₁₀ FLOP。2025 與 2024 年的差距為 1.12 個數量級。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">27</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">24</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">21</text><text y="127" x="36.0" text-anchor="middle" fill="currentColor">2018</text><text y="127" x="100.28571428571429" text-anchor="middle" fill="currentColor">2020</text><text y="127" x="164.57142857142858" text-anchor="middle" fill="currentColor">2022</text><text y="127" x="261.0" text-anchor="middle" fill="currentColor">2025</text><polygon points="36,106 36.0,91.58666666666664 68.14285714285714,74.87333333333332 100.28571428571429,67.66666666666666 132.42857142857144,55.24666666666669 164.57142857142858,53.25333333333331 196.71428571428572,33.93333333333335 228.85714285714286,35.773333333333355 261.0,18.60000000000001 261,106" fill="#14978f" opacity=".10"/><polyline points="36.0,91.58666666666664 68.14285714285714,74.87333333333332 100.28571428571429,67.66666666666666 132.42857142857144,55.24666666666669 164.57142857142858,53.25333333333331 196.71428571428572,33.93333333333335 228.85714285714286,35.773333333333355 261.0,18.60000000000001" stroke="#168e89" stroke-width="2.6" fill="none" stroke-linejoin="round"/><circle cx="36.0" cy="91.58666666666664" r="2.6" fill="#138480"/><circle cx="68.14285714285714" cy="74.87333333333332" r="2.6" fill="#138480"/><circle cx="100.28571428571429" cy="67.66666666666666" r="2.6" fill="#138480"/><circle cx="132.42857142857144" cy="55.24666666666669" r="2.6" fill="#138480"/><circle cx="164.57142857142858" cy="53.25333333333331" r="2.6" fill="#138480"/><circle cx="196.71428571428572" cy="33.93333333333335" r="2.6" fill="#138480"/><circle cx="228.85714285714286" cy="35.773333333333355" r="2.6" fill="#138480"/><circle cx="261.0" cy="18.60000000000001" r="4" fill="#138480"/></svg><p class="obs">2025 年的算力上限約為前一年的 13&nbsp;倍。投入增加，模型效能也能提高同樣的幅度嗎？</p><details><summary>查看數據與來源</summary><p>縱軸採用 log₁₀ FLOP。2025 與 2024 年的差距為 1.12 個數量級。2026 年資料尚未完整，圖表僅列完整年度。</p>2018　21.94<br>2019　23.03<br>2020　23.5<br>2021　24.31<br>2022　24.44<br>2023　25.7<br>2024　25.58<br>2025　26.7<p>資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>依原頁留存資料重繪。</details></article><article><h3>達到算力門檻的機構</h3><p class="en">Organizations at or above 10²⁵ FLOP</p><div class="num"><b>6</b>家<time>2025 年</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="達到算力門檻的機構，按年度統計訓練算力達到門檻的機構數。家數相同，成員可能不同。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">8</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">4</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">0</text><text y="127" x="69" text-anchor="middle" fill="currentColor">2023</text><rect x="49" y="71.5" width="40" height="34.5" rx="3" fill="#87adbf"/><text text-anchor="middle" x="69" y="65.5" fill="var(--ink)">3</text><text y="127" x="149" text-anchor="middle" fill="currentColor">2024</text><rect x="129" y="37.0" width="40" height="69.0" rx="3" fill="#427796"/><text text-anchor="middle" x="149" y="31.0" fill="var(--ink)">6</text><text y="127" x="229" text-anchor="middle" fill="currentColor">2025</text><rect x="209" y="37.0" width="40" height="69.0" rx="3" fill="#118783"/><text text-anchor="middle" x="229" y="31.0" fill="var(--ink)">6</text></svg><p class="obs">2024、2025 年達到 10²⁵ FLOP 的機構都是 6 家。算力上限提高，跨過門檻的機構數卻持平。</p><details><summary>查看數據與來源</summary><p>按年度統計訓練算力達到門檻的機構數。家數相同，成員可能不同。2026 年資料尚未完整，圖表僅列完整年度。</p>2023　3<br>2024　6<br>2025　6<p>資料來源:<a href="https://epoch.ai/data/notable-ai-models" rel="noopener">Epoch AI, “Notable AI Models” (CC BY 4.0)</a></p>依原頁留存資料重繪。</details></article><article><h3>台灣景氣領先指標</h3><p class="en">Taiwan leading index · Detrended</p><div class="num"><b>104.6</b>點<time>2026 年 10 月</time></div><svg class="plot" viewBox="0 0 280 134" role="img" aria-label="台灣景氣領先指標，採國發會不含趨勢指數。圖中每兩個月取一筆，另附最近一期。"><path d="M31 14H267" stroke="var(--rule)"/><text fill="currentColor" y="18" x="0">106</text><path d="M31 60H267" stroke="var(--rule)"/><text fill="currentColor" y="64" x="0">102</text><path d="M31 106H267" stroke="var(--rule)"/><text fill="currentColor" y="110" x="0">98</text><text y="127" x="36.0" text-anchor="middle" fill="currentColor">24/11</text><text y="127" x="153.3913043478261" text-anchor="middle" fill="currentColor">25/11</text><text y="127" x="261.0" text-anchor="middle" fill="currentColor">26/10</text><polygon points="36,106 36.0,68.05000000000004 55.565217391304344,73.80000000000004 75.13043478260869,86.44999999999996 94.69565217391305,99.10000000000007 114.26086956521739,103.69999999999996 133.82608695652175,97.94999999999996 153.3913043478261,87.60000000000007 172.95652173913044,78.39999999999993 192.52173913043478,72.64999999999993 212.08695652173913,58.850000000000065 231.65217391304347,46.19999999999997 251.2173913043478,34.69999999999996 261.0,30.100000000000065 261,106" fill="#14978f" opacity=".10"/><polyline points="36.0,68.05000000000004 55.565217391304344,73.80000000000004 75.13043478260869,86.44999999999996 94.69565217391305,99.10000000000007 114.26086956521739,103.69999999999996 133.82608695652175,97.94999999999996 153.3913043478261,87.60000000000007 172.95652173913044,78.39999999999993 192.52173913043478,72.64999999999993 212.08695652173913,58.850000000000065 231.65217391304347,46.19999999999997 251.2173913043478,34.69999999999996 261.0,30.100000000000065" stroke="#168e89" stroke-width="2.6" fill="none" stroke-linejoin="round"/><circle cx="36.0" cy="68.05000000000004" r="2.6" fill="#138480"/><circle cx="55.565217391304344" cy="73.80000000000004" r="2.6" fill="#138480"/><circle cx="75.13043478260869" cy="86.44999999999996" r="2.6" fill="#138480"/><circle cx="94.69565217391305" cy="99.10000000000007" r="2.6" fill="#138480"/><circle cx="114.26086956521739" cy="103.69999999999996" r="2.6" fill="#138480"/><circle cx="133.82608695652175" cy="97.94999999999996" r="2.6" fill="#138480"/><circle cx="153.3913043478261" cy="87.60000000000007" r="2.6" fill="#138480"/><circle cx="172.95652173913044" cy="78.39999999999993" r="2.6" fill="#138480"/><circle cx="192.52173913043478" cy="72.64999999999993" r="2.6" fill="#138480"/><circle cx="212.08695652173913" cy="58.850000000000065" r="2.6" fill="#138480"/><circle cx="231.65217391304347" cy="46.19999999999997" r="2.6" fill="#138480"/><circle cx="251.2173913043478" cy="34.69999999999996" r="2.6" fill="#138480"/><circle cx="261.0" cy="30.100000000000065" r="4" fill="#138480"/></svg><p class="obs">領先指標近半年上升 3.16 點。若要判斷半導體擴產是否帶動景氣，還要分開看設備進口與外銷訂單。</p><details><summary>查看數據與來源</summary><p>採國發會不含趨勢指數。圖中每兩個月取一筆，另附最近一期。</p>24/11　101.3<br>25/01　100.8<br>25/03　99.7<br>25/05　98.6<br>25/07　98.2<br>25/09　98.7<br>25/11　99.6<br>26/01　100.4<br>26/03　100.9<br>26/05　102.1<br>26/07　103.2<br>26/09　104.2<br>26/10　104.6<p>資料來源:<a href="https://data.gov.tw/dataset/6099" rel="noopener">國家發展委員會「景氣指標及燈號」(政府資料開放授權條款第1版)</a></p>依原頁留存資料重繪。</details></article></section><p class="end">本頁呈現歷史研究資料，各指標以所列觀測期間為準。每日簡報目前暫停更新。<br>Research snapshot only. Daily market updates are paused.</p></div>
+</main>
     
 <footer class="footer">
         <span>&copy; 2026 <a href="https://sinclairhuang.org/">Sinclair Huang</a></span> · 
