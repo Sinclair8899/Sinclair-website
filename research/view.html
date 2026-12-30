@@ -52,16 +52,104 @@ main.main:has(> #rm){max-width:none;padding:0}
 @media(max-width:850px){#rm .hero,#rm .pair{grid-template-columns:1fr;gap:13px}#rm{max-width:660px}#rm .focus{border-left:0;border-top:1px solid #ffffff45;padding:12px 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}#rm .focus b{grid-row:1/3;grid-column:1;font-size:38px}#rm .focus small{grid-column:2}#rm .hero{padding:23px}#rm h1{font-size:30px}}
 @media(max-width:560px){#rm{padding:10px 14px 24px}#rm h2{font-size:20px;margin:22px 0 12px;gap:8px}#rm h2 small{font-size:12px}#rm .panel{padding:17px}#rm .hero{padding:20px}#rm .hero p{font-size:15px}#rm .focus{font-size:13px;column-gap:12px}#rm .focus b{font-size:33px}#rm .focus small{font-size:11px}#rm .line{grid-template-columns:1.25fr .8fr 1fr;font-size:14px;gap:5px}#rm .line b{font-size:18px}#rm .bar{grid-template-columns:71px 1fr 64px;gap:5px}#rm .line small{font-size:11px}#rm .eyebrow{font-size:11px}#rm h1{font-size:27px}}
 #rm .toc{display:none} @media(max-width:850px){#rm .toc{display:flex;justify-content:space-between;border-bottom:1px solid var(--b);font-size:clamp(12px,3.45vw,15px);font-weight:bold;color:var(--t)}#rm .toc a{padding:13px 2px;color:inherit}}
+#rm .hero{padding:24px 32px;grid-template-columns:1.85fr 1fr}
+#rm .hero h1{font-size:34px;margin:7px 0}
+#rm .focus b{font-size:43px;letter-spacing:-1px}
+#rm .toc{display:flex;flex-wrap:wrap;background:none;gap:8px 24px;justify-content:flex-start;padding:13px 0;margin:0;border:0;border-bottom:1px solid var(--b);border-radius:0}
+#rm .toc a{padding:2px 0;font-size:14px;color:var(--t);font-weight:bold}
+#rm .toc a:hover,#rm .usrefs a:hover{text-decoration:underline}
+#rm .marketgrid{display:grid;grid-template-columns:1.66fr 1fr;gap:18px;align-items:stretch}
+#rm .mkhead,#rm .prices,#rm .usrefs a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rm .mkhead small{font-size:13px;color:var(--e)}
+#rm .mkhead .switch{margin:0;min-width:169px}
+#rm .mkhead button{padding:5px 7px;font-weight:bold}
+#rm .prices{margin:14px 0 2px}
+#rm .prices>div{flex:1;min-width:0}
+#rm .prices>div+div{padding-left:18px;border-left:1px solid var(--b)}
+#rm .prices strong{font-size:14px;display:block}
+#rm .prices strong:before{content:"";display:inline-block;width:17px;height:4px;background:#00877f;margin-right:8px;vertical-align:middle;border-radius:2px}
+#rm .prices>div+div strong:before{background:repeating-linear-gradient(90deg,#bc692a 0 6px,transparent 6px 9px)}
+#rm .prices b{font-size:26px;letter-spacing:-.5px}
+#rm .prices em{font-size:15px;margin-left:10px;font-weight:600;font-style:normal;color:var(--t)}
+#rm .prices em.loss{color:var(--c)}
+#rm #plot svg{width:100%;display:block;color:var(--e);overflow:visible}
+#rm #plot{margin-top:5px}
+#rm .usrefs a{border-bottom:1px solid var(--b);padding:13px 0;color:var(--n);font-weight:bold}
+#rm .usrefs a span{font-size:13px;font-weight:400;color:var(--t)}
+#rm .usrefs a small{font-weight:400;color:var(--e);font-size:12px;display:block}
+#rm .usrefs p{margin:12px 0 0}
+#rm .contrast{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+#rm .contrast>div+div{padding-left:21px;border-left:1px solid var(--b)}
+#rm .contrast h4{font-size:17px;margin:4px 0 8px}
+#rm .contrast small{font-weight:bold;color:var(--t);font-size:13px}
+#rm .contrast p{font-size:15px;line-height:1.76}
+#rm #watch{font-size:15px;margin-top:18px}
+#rm .datesrow{font-size:12px;color:var(--e);display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#rm table{width:100%;font-size:13px;border-collapse:collapse}
+#rm :is(td,th){border-bottom:1px solid var(--b);padding:6px 2px;text-align:right}
+#rm :is(td,th):first-child{text-align:left}
+#rm .panel details{margin-top:6px}
+#rm .panel details summary{font-size:13px;padding:5px 0}
+#rm .rangewrap{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+@media(max-width:900px){
+#rm .marketgrid,#rm .contrast,#rm .hero{grid-template-columns:1fr;gap:14px}
+#rm .focus{border:0;padding:0}
+#rm .contrast>div+div{border-left:0;padding:14px 0 0;border-top:1px solid var(--b)}
+#rm .prices b{font-size:23px}
+#rm .hero{padding:20px}
+#rm .hero h1{font-size:28px}
+#rm .focus b{font-size:32px}
+#rm .toc{gap:6px 12px;justify-content:space-between}
+#rm .toc a{font-size:13px}
+}
+@media(max-width:560px){
+#rm .toc{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;padding:4px 0}
+#rm .toc a{padding:8px 0}
+#rm .mkhead{flex-wrap:wrap}
+#rm .mkhead .switch{min-width:131px}
+#rm .mkhead button{font-size:13px}
+#rm .prices>div+div{padding-left:10px}
+#rm .prices b{display:block;font-size:22px}
+#rm .prices em{margin:0;font-size:14px}
+#rm h2.long small{display:none}
+#rm .focus{border-top:1px solid #ffffff35;padding-top:10px}
+#rm .hero p{line-height:1.65}
+#rm .panel{padding:15px}
+#rm h2{margin-top:17px}
+}
+#rm .mkhead button{white-space:nowrap;min-width:46px;min-height:36px;padding:4px 6px}
+#rm .focus span{line-height:1.4}
+#rm .prices em{white-space:nowrap}
+#rm .prices b{display:inline-block}
+#rm .prices>div{display:flex;align-items:baseline;flex-wrap:wrap}
+#rm .prices strong{width:100%}
+@media(max-width:560px){#rm .prices em{width:100%}#rm .focus b span{display:block;font-size:12px!important}#rm .mkhead button{min-height:37px}#rm .hero{padding:17px 19px}}
 </style>
 <div id="rm" lang="zh-Hant">
 <div class="hero"><div><div class="eyebrow">MARKET BRIEF</div><h1>研究 × 市場觀察</h1><p id="thesis"></p></div><div class="focus" id="focus"></div></div>
-<div class="toc"><a href="#macro">美台經濟</a><a href="#industry">產業結構</a><a href="#advantage">競爭優勢</a><a href="#compute">AI 算力</a></div>
-<h2 id="macro"><i>01</i> 美台經濟 <small>Macro pulse</small></h2>
+<div class="toc"><a href="#markets">金融市場</a><a href="#macro">美台經濟</a><a href="#reality">預期與現實</a><a href="#industry">產業結構</a><a href="#advantage">競爭優勢</a><a href="#compute">AI 算力</a></div>
+<h2 id="markets"><i>01</i> 金融市場 <small>Market pulse</small></h2>
+<div class="marketgrid">
+<section class="panel"><div class="mkhead"><h3>台股收盤</h3><div class="switch" id="range" aria-label="比較交易日數"></div></div>
+<div id="quotes" aria-live="polite"></div><div id="plot"></div>
+<div class="datesrow"><span id="periodTW"></span><span>以起點收盤為基準</span></div>
+<details><summary>逐日收盤與資料來源</summary><div id="closes"></div></details>
+</section>
+<section class="panel usrefs"><h3>美國四大指數<small>前往 FRED ↗</small></h3>
+<a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener"><div>S&amp;P 500<small>美國大型股整體表現</small></div><span>SP500 ↗</span></a>
+<a href="https://fred.stlouisfed.org/series/DJIA" target="_blank" rel="noopener"><div>道瓊工業指數<small>30 家大型企業，按股價加權</small></div><span>DJIA ↗</span></a>
+<a href="https://fred.stlouisfed.org/series/NASDAQ100" target="_blank" rel="noopener"><div>Nasdaq-100<small>那斯達克大型非金融股</small></div><span>NDX ↗</span></a>
+<a href="https://fred.stlouisfed.org/series/NASDAQSOX" target="_blank" rel="noopener"><div>費城半導體指數<small>半導體產業的股價表現</small></div><span>SOX ↗</span></a>
+<p class="sub">點選指數可到聖路易聯準銀行查看走勢。跨市場比較時，請先確認兩地收盤日期。</p>
+</section></div>
+<h2 id="macro"><i>02</i> 美台經濟 <small>Macro pulse</small></h2>
 <div class="pair"><div class="panel" id="us"></div><div class="panel" id="tw"></div></div>
-<h2 id="industry"><i>02</i> 產業結構 <small>Industry shifts</small></h2>
+<h2 id="reality" class="long"><i>03</i> 市場預期與經濟現實 <small>Expectations vs. reality</small></h2>
+<section class="panel"><div class="contrast" id="signals"></div><div id="watch" class="call"></div><p class="sub">股價同時反映獲利預期、利率與風險偏好。以上比較使用不同頻率的資料，無法單獨證明因果關係或預測報酬。</p></section>
+<h2 id="industry"><i>04</i> 產業結構 <small>Industry shifts</small></h2>
 <div class="pair"><div class="panel"><h3>台灣外銷訂單 <small id="period"></small></h3><div class="switch"><button aria-pressed="true" id="growth">年增率</button><button aria-pressed="false" id="share">占全部訂單比重</button></div><div id="bars" aria-live="polite"></div><p class="sub">選列五類貨品，按美元金額計算。比重以全部貨品為分母。</p></div>
 <div class="panel"><h3>扣掉電子與資通訊，還剩多少成長？</h3><div class="call" id="rest"></div><p class="note" id="breadth"></p><p class="sub">訂單包含海外生產，金額也受價格影響，無法直接推算台灣產量或廠商利潤。</p></div></div>
-<h2 id="advantage"><i>03</i> 企業競爭優勢 <small>Competitive advantage</small></h2>
+<h2 id="advantage"><i>05</i> 企業競爭優勢 <small>Competitive advantage</small></h2>
 <div class="pair">
 <div class="panel"><h3>從訂單到獲利，還要查什麼？</h3>
 <div class="case"><b>電子與資通訊 ｜ 客戶依賴</b><span id="dependency"></span> 追蹤個別供應商前五大客戶占比與續約價格，確認誰有議價空間。</div>
@@ -81,8 +169,6 @@ const snapshot=@@JSON@@;
 const $=id=>document.getElementById(id), d=snapshot.data, v=k=>d[k].values, last=(k,i=0)=>v(k).at(-1-i), dt=k=>d[k].date.replace('-','.'), fmt=(x,n=1)=>x.toFixed(n), signed=(x,n=1)=>(x>0?'+':'')+fmt(x,n), yoy=k=>100*(last(k)/last(k,12)-1), delta=k=>last(k)-last(k,1);
 document.querySelector('#rm a[href="#compute"]').onclick=()=>$('compute').open=true;
 const sectors=['16362','16361','88816','62442','62443'], names=['電子產品','資通訊','機械','化學品','塑橡膠'], total='6845', tech=i=>last('16361',i)+last('16362',i), rest=i=>last(total,i)-tech(i), growth=yoy(total), share=tech(0)/last(total)*100, inc=last(total)-last(total,12), part=100*(tech(0)-tech(12))/inc, other=(rest(0)/rest(12)-1)*100, ok=inc>0&&part>=0&&part<=100;
-$('thesis').innerHTML=`美國非農就業${delta('jobs')===0?'持平':(delta('jobs')>0?'增加':'減少')+Math.abs(delta('jobs')*1000).toLocaleString('en-US')+' 人'}，台灣外銷訂單年增率 ${signed(growth)}%。供應商能把訂單轉成利潤嗎？`;
-$('focus').innerHTML=`<b>${fmt(ok?part:share)}%</b><span>${ok?'新增金額來自電子與資通訊':'電子與資通訊占全部訂單'}</span><small>台灣外銷訂單　${dt(total)} · ${ok?'與上年同期比':'金額占比'}</small>`;
 function spark(a){
  const lo=Math.min(...a),hi=Math.max(...a),pts=a.map((x,i)=>[4+98*i/(a.length-1),31-25*(x-lo)/(hi-lo||1)]),p=pts.join(' '),c='#13958b';
  return `<svg aria-hidden="true" viewBox="0 0 106 38"><polygon points="4,36 ${p} 102,36" fill="${c}" opacity=".10"/><polyline points="${p}" stroke="${c}" fill="none" stroke-width="2.4" stroke-linejoin="round"/><circle cx="102" cy="${pts.at(-1)[1]}" r="3.3" fill="${c}"/></svg>`
@@ -129,6 +215,45 @@ $('sources').innerHTML=`<p>美國勞工統計局 BLS · ${link('https://www.bls.
 <p>小圖各自縮放，顯示最近七期，依標註使用水準或變化率。新增貢獻＝兩類訂單年增金額 ÷ 全部訂單年增金額。當分母非正或比值超出 0 至 100% 時，首屏改列金額占比。</p>
 <p>近七期原始數據（由舊至新，截至各列月份）</p>`+
  ['jobs','un','cpi','wage','tw','lead','co',total,...sectors].map((k,i)=>`<p>${['美國非農（千人）','美國失業率 %','CPI-U','時薪（美元）','台灣失業率 %','領先','同時','訂單合計',...names][i]} · ${dt(k)}${i>=7?' 百萬美元':''}<br>${v(k).slice(-7).map(x=>+x.toFixed(3)).join(' ／ ')}</p>`).join('');
-$('dates').textContent=`公開資料檢查　${snapshot.checked}　｜　資料版本　${snapshot.changed}　·　各項觀測期間見圖表。每日行情簡報維持停用。`;
+const tape=d.markets.values.filter(r=>r[0]>=d.markets.boundary), end=tape.at(-1), f2=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), day=t=>t.slice(4,6)+'/'+t.slice(6), iso=t=>t.slice(0,4)+'.'+day(t).replace('/','.'),ret=(n,k)=>100*(end[k]/tape.at(-1-n)[k]-1);
+const avail=[5,10,20].filter(n=>n<tape.length);
+if(!avail.length){avail.push(tape.length-1);$('range').insertAdjacentHTML('afterend','<small>跨月資料尚未滿 5 個交易日</small>')}
+let selected=avail[0];
+$('range').innerHTML=avail.map(n=>`<button data-days="${n}" aria-label="近 ${n} 個交易日">${n?n+' 日':'收盤'}</button>`).join('');
+$('range').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.days);paint()});
+$('closes').innerHTML=`<p>金融監督管理委員會證券期貨局 · ${end[0].slice(0,4)} 年。臺灣證券交易所 ${gov(11755,'發行量加權股價指數歷史資料')}、證券櫃檯買賣中心 ${gov(11391,'櫃買指數歷史資料')}。</p><p>此開放資料依${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')}進行公眾釋出，使用者於遵守條款規定之前提下，得利用之。本站依每日收盤重算漲跌幅，不含股息。比較 N 日需 N+1 筆連續共同收盤。</p><table><thead><tr><th>交易日</th><th>加權</th><th>櫃買</th></tr></thead><tbody>`+tape.slice().reverse().map(r=>`<tr><td>${iso(r[0])}</td><td>${f2(r[1])}</td><td>${f2(r[2])}</td></tr>`).join('')+'</tbody></table>';
+function paint(){
+ const n=selected, a=ret(n,1), b=ret(n,2), rows=tape.slice(-n-1), gap=a-b;
+ const pct=x=>signed(x,2)+'%', heading=a*b<0?(a>0?'加權上漲，櫃買回落':'加權回落，櫃買上漲'):a*b===0?'指數表現有待觀察':(a>0?'兩個市場同步上漲':'兩個市場同步下跌');
+ const span=n?'近 '+n+' 個交易日':'本期首筆收盤', difference=Math.abs(gap)<.005?'兩指數漲跌幅相近':(gap>0?'加權領先櫃買':'櫃買領先加權');
+ $('range').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',Number(e.dataset.days)===n));
+ $('thesis').textContent=n?span+'，'+heading+'。'+(a*b<0?'這波走勢有沒有擴散到更多企業？':'企業接單與獲利能否印證股價的變化？'):'資料累積中，先觀察本期收盤與景氣方向。';
+ $('focus').innerHTML=`<b>${n?fmt(Math.abs(gap),2)+'<span style="font-size:15px;letter-spacing:0"> 個百分點</span>':iso(end[0])}</b><span>${n?difference:'台股收盤'}</span><small>${n?span+' · 截至 '+iso(end[0]):'等待下個交易日'}</small>`;
+ $('quotes').innerHTML='<div class="prices">'+[1,2].map(i=>`<div><strong>${i===1?'加權指數':'櫃買指數'}</strong><b>${f2(end[i])}</b><em class="${ret(n,i)<0?'loss':''}">${n?pct(ret(n,i)):'—'}</em></div>`).join('')+'</div>';
+ const W=Math.max(230,Math.floor($('plot').getBoundingClientRect().width)),H=W<430?142:167;
+ const changes=rows.map(r=>[0,...[1,2].map(i=>100*(r[i]/rows[0][i]-1))]);
+ const lo=Math.min(...changes.flat()),hi=Math.max(...changes.flat()),step=Math.max(0.5,Math.ceil((hi-lo)/4*2)/2),low=Math.floor(lo/step)*step,high=Math.ceil(hi/step)*step|| (low===0?1:0);
+ const X=j=>42+(W-62)*j/(n||1),Y=p=>12+(high-p)/(high-low)*(H-40);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${span}加權 ${pct(a)}，櫃買 ${pct(b)}。兩者以起始收盤為零。">`;
+ for(let t=low;t<=high;t+=step)svg+=`<path d="M42 ${Y(t)}H${W-15}" stroke="${t===0?'#8fa7b4':'var(--b)'}" stroke-dasharray="${t===0?'none':'3 4'}"/><text x="35" y="${Y(t)+4}" text-anchor="end" fill="currentColor" font-size="11">${+t.toFixed(1)}%</text>`;
+ for(let j of [...new Set([0,Math.floor(n/2),n])])svg+=`<text x="${X(j)}" y="${H-5}" text-anchor="middle" fill="currentColor" font-size="11">${day(rows[j][0])}</text>`;
+ for(let k of [1,2]){
+ const c=k===1?'#00877f':'#bc692a';
+ svg+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="${k===1?'none':'6 4'}" points="${changes.map((r,j)=>X(j)+','+Y(r[k])).join(' ')}"/>`;
+ changes.forEach((r,j)=>svg+=`<circle cx="${X(j)}" cy="${Y(r[k])}" r="${j===n?4:n<=5?2.8:1.2}" fill="${c}"><title>${iso(rows[j][0])} ${k===1?'加權':'櫃買'} ${pct(r[k])}</title></circle>`)
+ }
+ $('plot').innerHTML=svg+'</svg>';
+ $('periodTW').textContent=iso(rows[0][0])+' – '+iso(end[0]);
+ const alternate=avail.filter(j=>j!==n).at(-1);
+ const longer=alternate?`改看 ${alternate} 日，加權 ${pct(ret(alternate,1))}、櫃買 ${pct(ret(alternate,2))}。`:'等待更多交易日再比較。';
+ const readings=(k)=>delta(k)>0?'上升':delta(k)<0?'下滑':'持平';
+ const signal=(tag,h,p)=>`<div><small>${tag}</small><h4>${h}</h4><p>${p}</p></div>`;
+ $('signals').innerHTML=signal('市場走勢　·　'+span,n?heading:'樣本尚不足',longer+(alternate&&a*b<0&&ret(alternate,1)<0&&ret(alternate,2)<0?'短線反彈集中在上市市場，拉長期間仍未收復跌幅。':n&&a*b<0?'上市與上櫃方向不同，單看加權容易忽略差異。':'指數同向也不代表多數股票都同向。'))+
+ signal('台灣景氣　·　'+dt('lead'),'領先'+readings('lead')+'，同時'+readings('co'),`領先指標較前月 ${signed(delta('lead'),2)} 點，同時指標 ${signed(delta('co'),2)} 點。`+(delta('lead')<0&&delta('co')>0?'當期活動仍擴張，後續動能卻轉弱。':'下期若有歷史修正，應重新比較。'))+
+ signal('訂單結構　·　'+dt(total),ok?'兩類產品貢獻 '+fmt(part)+'% 增量':'兩類產品占比 '+fmt(share)+'%',`電子與資通訊以外的訂單年增率為 ${signed(other)}%。觀察機械與材料供應商的毛利，才能判斷需求是否轉為獲利。`);
+ $('watch').innerHTML=`<b>如何判斷回升是否擴大？</b><br>若兩個指數近 5 日同步上漲，且下期領先指標回升，股市與景氣才同時提供改善線索。若只有加權走強，還得看上漲家數與非電子業接單，才能判斷受惠範圍。`;
+}
+paint();window.addEventListener('resize',paint);
+$('dates').textContent=`公開資料檢查　${snapshot.checked}　｜　資料版本　${snapshot.changed}　·　各項觀測期間見圖表。台股採官方盤後資料，非即時報價。`;
 })();
 </script>

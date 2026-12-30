@@ -25,6 +25,7 @@ jobs:
         run: |
           set -eu
           python3 research/test_update.py
+          python3 research/test_taiwan.py
           python3 research/update.py
           git add -- research/state.json layouts/market-brief/list.html docs/market-brief/index.html
           git diff --cached --quiet && exit 0

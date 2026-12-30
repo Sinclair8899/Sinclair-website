@@ -88,10 +88,14 @@ def run():
  status=root/'assets/market_brief_status.json'
  require(json.loads(status.read_text())['state']=='paused','price path not paused')
  data=collect()
+ from taiwan import collect_tw
  state=R/'state.json'
+ data["markets"]=collect_tw(get,now.date(),json.loads(state.read_text())["data"].get("markets") if state.exists() else None)
+ print("Taiwan open data 11755 + 11391, latest common close:",data["markets"]["values"][-1])
  if state.exists():
   old=json.loads(state.read_text())
   for k,v in old['data'].items():
+   if k=="markets":continue
    require(data[k]['date']>=v['date'],'period regression '+k)
  stamp=now.date().isoformat()
  payload=dict(checked=stamp,data=data)

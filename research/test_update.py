@@ -24,7 +24,7 @@ class Tests(unittest.TestCase):
    initial=read()
    original=json.loads(initial[3])
    data=original['data']
-   with patch.object(u,'root',root), patch.object(u,'R',root/'research'),patch.object(u,'collect') as c:
+   with patch.object(u,'root',root), patch.object(u,'R',root/'research'),patch.object(u,'collect') as c,patch('taiwan.collect_tw',return_value=data['markets']):
     c.side_effect=TimeoutError()
     with self.assertRaises(TimeoutError):u.run()
     self.assertEqual(read(),initial)
