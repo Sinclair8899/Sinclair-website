@@ -1,7 +1,10 @@
 name: Lab check after Pages
 on:
+  push:
+    branches: [main]
   workflow_run:
-    workflows: ["pages build and deployment"]
+    # GITHUB_TOKEN commits from scheduled publishers can suppress push events.
+    workflows: ["Taiwan Market Close", "Research Monitor", "Daily Research News", "Auto-Import Medium Articles"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -11,7 +14,51 @@ permissions:
   checks: read
 
 jobs:
+  deployment:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.pages.outputs.changed }}
+    steps:
+      - id: pages
+        name: Match the real release and wait for both Pages services
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.workflow_run.head_sha }}
+          PUBLISHER: ${{ github.event.workflow_run.name }}
+        run: |
+          set -euo pipefail
+          ref="$GITHUB_SHA"
+          api="repos/$GITHUB_REPOSITORY"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            case "$PUBLISHER" in
+              "Taiwan Market Close") prefix="Record TWSE and TPEx daily close" ;;
+              "Research Monitor") prefix="Refresh open research indicators" ;;
+              "Daily Research News") prefix="chore(news): update digest for " ;;
+              "Auto-Import Medium Articles") prefix="Auto-import Medium articles " ;;
+              *) exit 1 ;;
+            esac
+            ref=$(gh api "$api/compare/$BEFORE...main" | jq -r --arg p "$prefix" '[.commits[] | select(.commit.message | startswith($p))][-1].sha // empty')
+            if [ -z "$ref" ]; then
+              echo "No new release from this content job"
+              echo 'changed=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "Checking release $ref"
+          for i in {1..42}; do
+            checks=$(gh api "$api/commits/$ref/check-runs?per_page=100" --jq '[.check_runs[] | select(.name=="deploy" or .name=="Cloudflare Pages") | {name,conclusion}]') || checks='[]'
+            echo "$checks"
+            if jq -e '([.[] | select(.conclusion=="success") | .name] | unique | length)==2' <<< "$checks" >/dev/null; then
+              echo 'changed=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Missing successful Pages deployment evidence for $ref"
+          exit 1
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    needs: deployment
+    if: needs.deployment.outputs.changed == 'true'
     uses: Sinclair8899/sinclair-lab/.github/workflows/lab-safari.yml@main
-
