@@ -1,0 +1,17 @@
+name: Lab check after Pages
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    uses: Sinclair8899/sinclair-lab/.github/workflows/lab-safari.yml@main
+
