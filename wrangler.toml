@@ -1,0 +1,5 @@
+# Cloudflare Pages serves the same static files as GitHub Pages.
+# Hugo and the scheduled updates write to docs/. Do not recreate public/.
+name = "sinclair-website"
+pages_build_output_dir = "./docs"
+compatibility_date = "2026-08-06"
