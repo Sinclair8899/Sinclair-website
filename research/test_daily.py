@@ -30,9 +30,14 @@ class DailyTests(unittest.TestCase):
   self.old['values']=[[(date(2026,9,1)+timedelta(days=i)).strftime('%Y%m%d'),100,90] for i in range(91) if (date(2026,9,1)+timedelta(days=i)).weekday()<5]+self.old['values']
   self.assertGreater(len(self.calc()['values']),65)
  def test_holiday(self):
-  with patch.object(u,'now',datetime(2027,1,1,16,15)),patch.object(u,'get') as f:
-   daily.run()
-   f.assert_not_called()
+  # A routine holiday skips retrieval only if the last session is present.
+  with tempfile.TemporaryDirectory() as d:
+   dest=Path(d)
+   (dest/'state.json').write_text(json.dumps({'data':{'markets':self.old}}))
+   (dest/'tw-history.json').write_text(json.dumps({'values':self.old['values'],'closed':self.cal}))
+   with patch.object(u,'R',dest),patch.object(u,'now',datetime(2027,1,1,16,15)),patch.object(u,'get') as f:
+    daily.run()
+    f.assert_not_called()
  def test_split(self):
   with tempfile.TemporaryDirectory() as tmp:
    dest=Path(tmp)
@@ -60,3 +65,4 @@ class DailyTests(unittest.TestCase):
     get.assert_not_called()
     self.assertEqual(json.loads(state.read_text())['data']['markets'],x['data']['markets'])
 if __name__=='__main__':unittest.main()
+
