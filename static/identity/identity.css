@@ -71,3 +71,9 @@ body#top .main #rm .hero{background:linear-gradient(105deg,#122f28,#18483c);bord
 }
 @media(max-width:385px){#eBrand .signature{font-size:18px}#eBrand .eTools{gap:3px}#eBrand .signature img{width:30px;height:30px}}
 
+
+/* Reserve the native proportions before these lazy images load. */
+.post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure1-roofs.jpg"]{width:1280px;max-width:100%;height:auto;aspect-ratio:1280/960}
+.post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure2-pyviews-en.png"]{width:3168px;max-width:100%;height:auto;aspect-ratio:3168/2584}
+.post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure2-pyviews-zh.png"]{width:3168px;max-width:100%;height:auto;aspect-ratio:3168/2530}
+.post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure3-litter-box.jpg"]{width:480px;max-width:100%;height:auto;aspect-ratio:480/640}
