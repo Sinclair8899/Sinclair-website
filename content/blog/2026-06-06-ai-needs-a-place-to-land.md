@@ -398,7 +398,7 @@ The core public-facing argument remains: **AI does not only need more compute. I
 
 1. NVIDIA Blog, **AI Factories: The New Infrastructure of Intelligence**.
 
-[https://blogs.nvidia.com/blog/ai-factories-new-infrastructure-of-intelligence/](https://blogs.nvidia.com/blog/ai-factories-new-infrastructure-of-intelligence/)
+[https://blogs.nvidia.com/blog/ai-factories-the-new-infrastructure-of-intelligence/](https://blogs.nvidia.com/blog/ai-factories-the-new-infrastructure-of-intelligence/)
 
 2. International Energy Agency, **Energy and AI**.
 

@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      release: ${{ steps.pages.outputs.release }}
       changed: ${{ steps.pages.outputs.changed }}
     steps:
       - id: pages
@@ -46,6 +47,7 @@ jobs:
               exit 0
             fi
           fi
+          echo "release=$ref" >> "$GITHUB_OUTPUT"
           echo "Checking release $ref"
           for i in {1..42}; do
             checks=$(gh api "$api/commits/$ref/check-runs?per_page=100" --jq '[.check_runs[] | select(.name=="deploy" or .name=="Cloudflare Pages") | {name,conclusion}]') || checks='[]'
@@ -62,3 +64,5 @@ jobs:
     needs: deployment
     if: needs.deployment.outputs.changed == 'true'
     uses: Sinclair8899/sinclair-lab/.github/workflows/lab-safari.yml@main
+    with:
+      release: ${{ needs.deployment.outputs.release }}
