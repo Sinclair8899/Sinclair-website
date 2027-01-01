@@ -207,7 +207,7 @@ function sim(){
 $('cost').oninput=$('pass').oninput=sim;$('reset').onclick=()=>{$('cost').value=10;$('pass').value=75;sim()};sim();
 let ai=v('ai'),y=ai.at(-1);
 $('ai').innerHTML=`<p>${y[0]} 年，樣本中最高訓練算力估計為 10<sup>${fmt(y[1],2)}</sup> FLOP，達 10²⁵ FLOP 的機構欄位共有 ${y[2]} 組。這項門檻反映規模，不能直接代表模型表現或獲利。</p><p>年度 ／ 最高算力（log₁₀ FLOP） ／ 達標機構欄位組數</p>`+ai.map(r=>r.join('　／　')).join('<br>')+'<p>Epoch AI 重要模型樣本依發表年統計，僅列已結束年度，估值可回修。以 Organization 原欄位去重，聯合署名算一組。</p>';
-const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,gov=(i,t)=>link('https://data.gov.tw/dataset/'+i,t);
+const link=(u,t)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;return a.outerHTML},gov=(i,t)=>link('https://data.gov.tw/dataset/'+i,t);
 $('sources').innerHTML=`<p>美國勞工統計局 BLS · ${link('https://www.bls.gov/opub/copyright-information.htm','公共領域')}。非農、失業率及民間非農全體員工平均時薪採季調值，CPI-U 採未季調值。時薪與 CPI 年增率差為概略比較。就業、時薪可能為初值。</p>
 <p>${['CES0000000001','LNS14000000','CUUR0000SA0','CES0500000003'].map(x=>link('https://data.bls.gov/timeseries/'+x,x)).join(' · ')}</p>
 <p>本頁使用下列公開資料，由本站依原始值再計算。行政院主計總處 ${gov(6637,'人力資源調查失業率（未季調）')}、國家發展委員會 ${gov(6099,'景氣指標及燈號')}、經濟部統計處 ${gov(6845,'外銷訂單')}（${sectors.map((x,i)=>gov(x,names[i])).join('、')}），依 ${link('https://data.gov.tw/license','政府資料開放授權條款第 1 版')} 提供，本站重算與製圖。兩地失業率口徑不同，請各自比較歷期。</p>
