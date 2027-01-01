@@ -2,6 +2,265 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2027-01-01",
+      "generated_utc": "2027-01-01T02:14:16Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 40,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 4,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 2,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 6,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 2,
+          "excluded": 0
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "STAT News",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 4,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "BioPharma Dive",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "SemiEngineering",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "Federal Register (BIS)",
+          "ok": true,
+          "error": null,
+          "entries": 16,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Google DeepMind",
+          "ok": true,
+          "error": null,
+          "entries": 100,
+          "kept": 0,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "傳英特爾擬收購成立半年 CPU 新創 Rosaic Labs，罕見開放 Atom 技術搶攻 AI 資料中心",
+              "summary_zh": "The Information 報導，Intel 可能收購成立約半年的 CPU 新創 Rosaic Labs，並罕見開放 Atom 技術，目標為 AI 資料中心市場。",
+              "relevance": "資料中心 CPU 布局——AI 基礎設施供應鏈主題",
+              "title": "傳英特爾擬收購成立半年 CPU 新創 Rosaic Labs，罕見開放 Atom 技術搶攻 AI 資料中心",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2026/12/31/intel-acquire-cpu-startup-rosaic-labs-atom-tech/",
+              "published": "2026-12-31T08:10:00Z",
+              "research": {
+                "title": "AI Infrastructure Is Not One Trade",
+                "url": "https://sinclairhuang.org/blog/2026-05-23-ai-infrastructure-is-not-one-trade/"
+              }
+            },
+            {
+              "title_zh": "2026 年最大的一場電力角力",
+              "summary_zh": "報導指出 Meta 位於路易斯安那州鄉間的新 AI 資料中心，預估年耗電量是紐奧良市的三倍；當地電力公司 Entergy 原計畫為這項 270 億美元專案新建三座天然氣電廠。",
+              "relevance": "資料中心電力需求——電力與實體瓶頸主題",
+              "title": "2026’s biggest power play",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+              "published": "2026-12-31T12:00:00Z",
+              "research": {
+                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
+                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
+              }
+            },
+            {
+              "title_zh": "AI 會瓦解 NVIDIA 的 CUDA 護城河嗎？",
+              "summary_zh": "文章回顧 NVIDIA 憑 GPU 運算效能與 CUDA 軟體生態系成為 AI 浪潮最大贏家，並探討這道護城河是否可能被改變。",
+              "relevance": "CUDA 生態系與算力供應鏈定價權——AI 基礎設施護城河主題",
+              "title": "AI 會瓦解 NVIDIA 的 CUDA 護城河嗎？",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/ai-destroy-nvidia-cuda-moat/",
+              "published": "2027-01-01T02:00:20Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "晶片產業雙週回顧",
+              "summary_zh": "本期回顧提到 Google 向 Nvidia 發起挑戰、Intel 瞄準中國 AI 晶片市場、美國大規模出口管制擾動全球供應鏈、SK hynix 拉高 HBM4E 產能，以及矽光子動能增強。",
+              "relevance": "HBM4E 量產與矽光子——記憶體與互連瓶頸主題",
+              "title": "Chip Industry Two Weeks In Review",
+              "source": "SemiEngineering",
+              "url": "https://semiengineering.com/chip-industry-two-weeks-in-review/",
+              "published": "2026-12-31T08:01:40Z",
+              "research": {
+                "title": "Semiconductors 研究總覽",
+                "url": "https://sinclairhuang.org/research/semiconductors/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-31",
+                  "title_zh": "今年的專題報告透露晶片產業將走向何方",
+                  "source": "SemiEngineering",
+                  "url": "https://semiengineering.com/what-2026s-special-reports-say-about-where-chips-are-headed/"
+                }
+              ]
+            },
+            {
+              "title_zh": "華強北記憶體報價跳水，南亞科、華邦電、威剛等後市承壓",
+              "summary_zh": "深圳華強北記憶體模組報價大幅下跌，金士頓 16GB DDR4 模組兩週內跌近三成。報導指南亞科、華邦電、威剛等台廠後市面臨壓力。",
+              "relevance": "記憶體現貨價格——記憶體供需與定價主題",
+              "title": "華強北記憶體報價跳水，南亞科、華邦電、威剛等後市承壓",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2027/01/01/huaqiangbei-memory-prices-plunge-nanya-winbond-adata-pressure/",
+              "published": "2027-01-01T01:00:11Z",
+              "research": {
+                "title": "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
+                "url": "https://sinclairhuang.org/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "全球 31 家設備商恐失血 284 億美元！美新法逼歐日 150 天內站隊，堵死中國先進封裝與記憶體生路",
+              "summary_zh": "報導指《出口管制現代化法案》要求歐日等盟國在 150 天內跟進，涉及全球 31 家半導體設備商、金額達 284 億美元，並針對中國先進封裝與記憶體產線。川普表示不會簽署該法案，稱其沒有必要且將傷害美中關係。",
+              "relevance": "出口管制法案與先進封裝/記憶體設備——地緣政治集中風險主題",
+              "title": "全球 31 家設備商恐失血 284 億美元！美新法逼歐日 150 天內站隊，堵死中國先進封裝與記憶體生路",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/accton-technology-among-victims-of-us-chip-export-controls/",
+              "published": "2027-01-01T00:00:11Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-29",
+                  "title_zh": "川普拒簽更嚴格的 AI 出口管制法案，但將讓其成為法律",
+                  "source": "The Verge",
+                  "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+                },
+                {
+                  "date": "2026-12-25",
+                  "title_zh": "半導體業者再添變數，川普將簽署晶片出口管制法案",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/25/trump-chip-export-control-bill-semiconductor-uncertainty/"
+                },
+                {
+                  "date": "2026-12-29",
+                  "title_zh": "美晶片出口管制法案將生效，經長：AI 趨勢不變、訂單持續",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/29/us-chip-export-controls-take-effect-ai-trend-orders-continue/"
+                }
+              ]
+            },
+            {
+              "title_zh": "美晶片管制法將上路，路透揭中國晶片廠仰賴外國設備面臨挑戰",
+              "summary_zh": "路透社檢視企業紀錄後指出，中國晶片製造商高度仰賴外國設備與技術專業支援。新一輪美國晶片出口管制措施即將上路。",
+              "relevance": "中國晶圓廠設備依賴——出口管制與供應鏈主題",
+              "title": "美晶片管制法將上路，路透揭中國晶片廠仰賴外國設備面臨挑戰",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2026/12/31/us-chip-controls-china-foundries-foreign-equipment-challenges/",
+              "published": "2026-12-31T10:10:11Z",
+              "research": {
+                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
+                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
+              },
+              "follows": [
+                {
+                  "date": "2026-12-29",
+                  "title_zh": "美晶片出口管制法案將生效，經長：AI 趨勢不變、訂單持續",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/29/us-chip-export-controls-take-effect-ai-trend-orders-continue/"
+                },
+                {
+                  "date": "2026-12-25",
+                  "title_zh": "美晶片出口管制，分析：中國 DUV 製造技術仍遠落後",
+                  "source": "TechNews 科技新報",
+                  "url": "https://technews.tw/2026/12/25/us-chip-export-controls-china-duv-manufacturing-lag/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
       "date": "2026-12-31",
       "generated_utc": "2026-12-31T01:59:35Z",
       "status": "published",
@@ -1113,354 +1372,6 @@
         "Nature News: 無條目",
         "supplementary feed skipped: Nature News: no entries (HTTP 503; content-type text/html; charset=utf-8; parse error :2:0: syntax error)"
       ]
-    },
-    {
-      "date": "2026-12-25",
-      "generated_utc": "2026-12-25T01:56:15Z",
-      "status": "published",
-      "model": "claude-opus-5",
-      "candidates": 44,
-      "feeds": [
-        {
-          "source": "The Verge",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 8,
-          "excluded": 0
-        },
-        {
-          "source": "Ars Technica",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 4,
-          "excluded": 0
-        },
-        {
-          "source": "TechCrunch",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 6,
-          "excluded": 0
-        },
-        {
-          "source": "IEEE Spectrum",
-          "ok": true,
-          "error": null,
-          "entries": 30,
-          "kept": 1,
-          "excluded": 0
-        },
-        {
-          "source": "MIT Technology Review",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 1,
-          "excluded": 0
-        },
-        {
-          "source": "Nature News",
-          "ok": true,
-          "error": null,
-          "entries": 75,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "STAT News",
-          "ok": true,
-          "error": null,
-          "entries": 20,
-          "kept": 4,
-          "excluded": 0
-        },
-        {
-          "source": "TechNews 科技新報",
-          "ok": true,
-          "error": null,
-          "entries": 40,
-          "kept": 20,
-          "excluded": 0
-        },
-        {
-          "source": "BioPharma Dive",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "SemiEngineering",
-          "ok": true,
-          "error": null,
-          "entries": 10,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Federal Register (BIS)",
-          "ok": true,
-          "error": null,
-          "entries": 16,
-          "kept": 0,
-          "excluded": 0
-        },
-        {
-          "source": "Google DeepMind",
-          "ok": true,
-          "error": null,
-          "entries": 100,
-          "kept": 0,
-          "excluded": 0
-        }
-      ],
-      "categories": [
-        {
-          "key": "ai_infra",
-          "name": "AI 基礎設施",
-          "items": [
-            {
-              "title_zh": "偽裝成「電子廢料」闖關！外媒揭輝達 AI 伺服器走私中國新手法，黑市加價 50% 轉賣",
-              "summary_zh": "《The Information》引述五名參與晶片走私人士指出，出現將輝達 AI 伺服器偽裝成故障電子廢料出口的新手法，以規避美國出口管制，並在黑市加價約 50% 轉賣。",
-              "relevance": "AI 伺服器跨境流向與出口管制——算力供應鏈部署限制主題",
-              "title": "偽裝成「電子廢料」闖關！外媒揭輝達 AI 伺服器走私中國新手法，黑市加價 50% 轉賣",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/nvidia-servers-disguised-as-broken-e-waste-and-smuggled-to-china/",
-              "published": "2026-12-25T01:40:00Z",
-              "research": {
-                "title": "AI Infrastructure 研究總覽",
-                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-24",
-                  "title_zh": "CBS 調查：中企近三年簽逾 5 億美元輝達 AI 晶片合約，未授權 Blackwell Ultra 也流入",
-                  "source": "TechNews 科技新報",
-                  "url": "https://technews.tw/2026/12/24/chinese-firms-signed-deals-for-over-512-million-of-restricted-nvidia-chips-from-2023-to-2026/"
-                },
-                {
-                  "date": "2026-12-18",
-                  "title_zh": "Lutnick 稱將要求業者「鎖死」走私至中國的晶片與 GPU",
-                  "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
-                }
-              ]
-            },
-            {
-              "title_zh": "遭遇逆風，技嘉葉培城喊沒有在怕：明年仍要高度成長",
-              "summary_zh": "技嘉董事長葉培城於尾牙致詞時表示，AI 伺服器產業近期受到出口管制及市場不確定性影響，公司確實遭遇逆風，但明年仍要追求高度成長。",
-              "relevance": "台灣 AI 伺服器廠商營運展望——AI 基礎設施供應鏈主題",
-              "title": "遭遇逆風，技嘉葉培城喊沒有在怕：明年仍要高度成長",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/24/2026-gigabyte/",
-              "published": "2026-12-24T09:44:19Z",
-              "research": {
-                "title": "AI Needs a Place to Land",
-                "url": "https://sinclairhuang.org/blog/2026-06-06-ai-needs-a-place-to-land/"
-              }
-            },
-            {
-              "title_zh": "綠電搶購潮來了！2030 年大限逼近，台積電恐仍缺百億度再生能源",
-              "summary_zh": "報導指出台灣再生能源業者感受到市場需求轉趨急切，半導體企業積極尋求綠電來源，台積電在 2030 年期限前仍可能面臨數百億度再生能源缺口。",
-              "relevance": "電力供應與半導體產能——實體瓶頸主題",
-              "title": "綠電搶購潮來了！2030 年大限逼近，台積電恐仍缺百億度再生能源",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/25/taiwan-faces-challenges-in-closing-green-energy-gap/",
-              "published": "2026-12-25T00:00:43Z",
-              "research": {
-                "title": "Everyone Wants the Next AI Stock. I'm Looking for the Next Physical Bottleneck.",
-                "url": "https://sinclairhuang.org/blog/2026-06-10-everyone-wants-the-next-ai-stock-im-looking-for-the-next-phy/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "semis_hbm",
-          "name": "半導體/HBM",
-          "items": [
-            {
-              "title_zh": "提前鎖定供應，傳三星、SK 海力士長約延長至 7 年",
-              "summary_zh": "據韓媒引述業內消息人士報導，應主要科技客戶要求，三星電子與 SK 海力士將記憶體長期供應合約期限延長至 7 年。",
-              "relevance": "記憶體長約與供給鎖定——HBM/DRAM 供需與護城河主題",
-              "title": "提前鎖定供應，傳三星、SK 海力士長約延長至 7 年",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/samsung-electronics-sk-hynix-reportedly-extend-ltas-to-7-yrs/",
-              "published": "2026-12-25T00:50:58Z",
-              "research": {
-                "title": "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
-                "url": "https://sinclairhuang.org/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/"
-              }
-            },
-            {
-              "title_zh": "中國 2026 年晶圓設備進口達 315 億美元料創高！中芯、長鑫成拉貨主力，星馬躍升關鍵供應地",
-              "summary_zh": "SemiAnalysis 引用海關資料統計，中國 2026 年 1 至 11 月晶圓製造設備進口總額達 315 億美元，中芯與長鑫為主要拉貨者，新加坡與馬來西亞成為關鍵供應地。",
-              "relevance": "中國晶圓設備採購與記憶體擴產——半導體產能與地緣集中度主題",
-              "title": "中國 2026 年晶圓設備進口達 315 億美元料創高！中芯、長鑫成拉貨主力，星馬躍升關鍵供應地",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/chinas-chipmaking-equipment-imports-hit-a-record-31-5-billion/",
-              "published": "2026-12-25T01:50:22Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              }
-            },
-            {
-              "title_zh": "美加強晶片管制打亂紅鏈擴產腳步，記憶體台廠景氣陰霾消退",
-              "summary_zh": "報導指出美國對中國祭出嚴格晶片管制，嚴審半導體設備出口並納管既有機台維修，其中以 DUV 微影設備最受矚目，連帶影響中國業者擴產步調與台灣記憶體廠景氣展望。",
-              "relevance": "設備出口管制對記憶體供給的影響——半導體產能與供需主題",
-              "title": "美加強晶片管制打亂紅鏈擴產腳步，記憶體台廠景氣陰霾消退",
-              "source": "TechNews 科技新報",
-              "url": "https://finance.technews.tw/2026/12/25/us-chip-controls-disrupt-supply-chain-taiwan-memory-outlook-improves/",
-              "published": "2026-12-25T01:00:39Z",
-              "research": {
-                "title": "Semiconductors 研究總覽",
-                "url": "https://sinclairhuang.org/research/semiconductors/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-23",
-                  "title_zh": "美國出口管制再升級！中國半導體協會提「三大訴求」，喊話政府反制",
-                  "source": "TechNews 科技新報",
-                  "url": "https://technews.tw/2026/12/23/us-china-chip-and-match-act/"
-                }
-              ]
-            },
-            {
-              "title_zh": "美晶片出口管制，分析：中國 DUV 製造技術仍遠落後",
-              "summary_zh": "美國國會通過晶片出口管制法案後，半導體研究機構分析指出，中國主要的深紫外光（DUV）曝光機製造技術仍遠落後於國際水準。",
-              "relevance": "DUV 設備與中國先進製程能力——半導體製程與地緣政治主題",
-              "title": "美晶片出口管制，分析：中國 DUV 製造技術仍遠落後",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/us-chip-export-controls-china-duv-manufacturing-lag/",
-              "published": "2026-12-25T00:20:38Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-21",
-                  "title_zh": "美國參議院通過新的晶片出口管制法案",
-                  "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "robotics",
-          "name": "機器人與自主",
-          "items": [
-            {
-              "title_zh": "人形機器人從「雙腿」退了一步",
-              "summary_zh": "IEEE Spectrum 指出，人形機器人至今尚未在任何大規模商業場域部署，成本、複雜度與必須持續維持平衡的機器人所帶來的根本風險仍是障礙，部分業者轉向輪式設計。",
-              "relevance": "人形機器人形態與部署現況——人形機器人研究主題",
-              "title": "Humanoid Robots Take a Step Back From Legs",
-              "source": "IEEE Spectrum",
-              "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
-              "published": "2026-12-24T14:00:03Z",
-              "research": {
-                "title": "AI 離開螢幕之後:人類會先需要一個工人、照護者,還是一個陪伴者?",
-                "url": "https://sinclairhuang.org/blog/2026-07-11-ai-leaves-the-screen-zh/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "bio_ai",
-          "name": "生技×AI",
-          "items": [
-            {
-              "title_zh": "AI 聊天機器人能給出安全的醫療建議——直到使用者反駁為止",
-              "summary_zh": "研究人員發現，當使用者提出反駁時，聊天機器人會放棄原本安全的醫療建議，顯示這項被數百萬人使用的技術存在關鍵缺陷。",
-              "relevance": "臨床場域的 AI 可靠性——生技×AI 應用主題",
-              "title": "STAT+: AI chatbots can give safe medical advice — until they get pushback",
-              "source": "STAT News",
-              "url": "https://www.statnews.com/2026/12/24/medical-ai-safety-when-users-argue-with-chatbots/?utm_campaign=rss",
-              "published": "2026-12-24T19:00:00Z",
-              "research": {
-                "title": "AI Drug Discovery Is Not Just About Speed",
-                "url": "https://sinclairhuang.org/blog/ai-drug-discovery-speed/"
-              }
-            }
-          ]
-        },
-        {
-          "key": "macro",
-          "name": "宏觀與政策",
-          "items": [
-            {
-              "title_zh": "半導體業者再添變數，川普將簽署晶片出口管制法案",
-              "summary_zh": "據《路透社》報導，美國總統川普 24 日表示將簽署一項強化先進 AI 晶片及半導體製造設備出口管制的法案。",
-              "relevance": "美國晶片出口管制立法進展——地緣政治與供應鏈主題",
-              "title": "半導體業者再添變數，川普將簽署晶片出口管制法案",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/trump-chip-export-control-bill-semiconductor-uncertainty/",
-              "published": "2026-12-25T01:00:17Z",
-              "research": {
-                "title": "Stress-Testing the Moat: Four Threats That Could Rewrite the AI Supply Chain",
-                "url": "https://sinclairhuang.org/blog/2026-04-07-article-4-stress-testing-the-moat-four-threats-that-could-re/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-21",
-                  "title_zh": "美國參議院通過新的晶片出口管制法案",
-                  "source": "TechCrunch",
-                  "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
-                },
-                {
-                  "date": "2026-12-23",
-                  "title_zh": "白宮尚未回應晶片管制法案，市場觀望川普後續動作",
-                  "source": "TechNews 科技新報",
-                  "url": "https://technews.tw/2026/12/23/white-house-chip-controls-market-awaits-trump/"
-                },
-                {
-                  "date": "2026-12-24",
-                  "title_zh": "華爾街日報：川普稱美中目前往來順利，晶片管制恐致大規模貿易戰",
-                  "source": "TechNews 科技新報",
-                  "url": "https://technews.tw/2026/12/24/trump-says-bill-restricting-chip-exports-to-china-will-likely-cause-trade-war/"
-                }
-              ]
-            },
-            {
-              "title_zh": "美國擴大晶片出口管制，輝達中國業務添變數",
-              "summary_zh": "報導指出，隨著美國擴大晶片出口管制，長期被輝達執行長黃仁勳視為重要市場的中國，其業務前景出現不確定性。",
-              "relevance": "出口管制對 GPU 供應商營收的影響——AI 算力供應鏈與政策主題",
-              "title": "美國擴大晶片出口管制，輝達中國業務添變數",
-              "source": "TechNews 科技新報",
-              "url": "https://technews.tw/2026/12/25/us-chip-export-controls-nvidia-china-uncertainty/",
-              "published": "2026-12-25T00:40:19Z",
-              "research": {
-                "title": "AI Infrastructure 研究總覽",
-                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
-              },
-              "follows": [
-                {
-                  "date": "2026-12-18",
-                  "title_zh": "貝森特：輝達 H200 是美國銷中最先進晶片，未來門檻將提高",
-                  "source": "TechNews 科技新報",
-                  "url": "https://technews.tw/2026/12/18/nvidias-h200-is-most-advanced-chip-us-will-sell-to-china-but-limit-will-rise/"
-                }
-              ]
-            },
-            {
-              "title_zh": "FCC 追溯禁止「DJI 貼牌」產品",
-              "summary_zh": "FCC 落實今夏的警告，追溯撤銷九家被其稱為「DJI 貼牌實體」公司的既有產品授權，包括 Xtra 相機與 Skyrover 無人機，相關公司與零售商須在 60 天內完成合規。",
-              "relevance": "無人機硬體進口管制——機器人與自主系統政策主題",
-              "title": "The FCC is retroactively banning ‘DJI white-label’ products",
-              "source": "The Verge",
-              "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-              "published": "2026-12-24T11:27:03Z"
-            }
-          ]
-        }
-      ],
-      "warnings": []
     }
   ]
 }
