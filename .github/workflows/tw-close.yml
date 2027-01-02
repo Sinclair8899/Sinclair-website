@@ -2,7 +2,8 @@ name: Taiwan Market Close
 on:
   schedule:
     - cron: '15 8 * * 1-5' # 16:15 Asia/Taipei
-    - cron: '15 11,14 * * 1-5' # 19:15 / 22:15 only if missing
+    - cron: '15 11 * * 1-5' # 19:15 Asia/Taipei, retry only
+    - cron: '15 14 * * 1-5' # 22:15 Asia/Taipei, retry only
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,7 +31,11 @@ jobs:
         run: |
           set -eu
           args=()
-          if [[ "$RUN_SLOT" == '15 11,14 * * 1-5' ]]; then args+=(--retry); fi
+          case "$RUN_SLOT" in
+            '15 11 * * 1-5'|'15 14 * * 1-5'|'15 11,14 * * 1-5') args+=(--retry) ;;
+            '15 8 * * 1-5'|'') ;;
+            *) echo "::error::Unrecognized close schedule"; exit 1 ;;
+          esac
           python3 research/daily.py "${args[@]}"
       - name: Publish only the archive and Market Brief changes
         env:
