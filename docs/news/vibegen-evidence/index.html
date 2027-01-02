@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>AI 能設計蛋白質的動作，哪一段研發會先受益？ | Sinclair Huang</title>
+<meta name="keywords" content="">
+<meta name="description" content="從 MIT 的 VibeGen 研究回看一筆研發預算。當模型能提供更多選項，決定價值的可能是排除錯誤選項的能力。">
+<meta name="author" content="">
+<link rel="canonical" href="https://sinclairhuang.org/news/vibegen-evidence/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b30faba8b4f7390a05a477129ddbceb75de25433aadeacefab9b2eae89bc3f2b.css" integrity="sha256-sw&#43;rqLT3OQoFpHcSndvOt13iVDOq3qzvq5surom8Pys=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://sinclairhuang.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://sinclairhuang.org/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://sinclairhuang.org/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://sinclairhuang.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://sinclairhuang.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh-Hant" href="https://sinclairhuang.org/news/vibegen-evidence/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta name="google" content="notranslate">
+
+
+
+<link rel="icon" type="image/svg+xml" href="/identity/e-micro.svg">
+<link rel="stylesheet" href="/identity/identity.css">
+<script defer src="/identity/brand.js"></script>
+
+<meta property="og:url" content="https://sinclairhuang.org/news/vibegen-evidence/">
+  <meta property="og:site_name" content="Sinclair Huang">
+  <meta property="og:title" content="AI 能設計蛋白質的動作，哪一段研發會先受益？">
+  <meta property="og:description" content="從 MIT 的 VibeGen 研究回看一筆研發預算。當模型能提供更多選項，決定價值的可能是排除錯誤選項的能力。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="news">
+    <meta property="article:published_time" content="2027-01-02T00:00:00+00:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+00:00">
+      <meta property="og:image" content="https://sinclairhuang.org/identity/sinclair-huang-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sinclairhuang.org/identity/sinclair-huang-share.jpg">
+<meta name="twitter:title" content="AI 能設計蛋白質的動作，哪一段研發會先受益？">
+<meta name="twitter:description" content="從 MIT 的 VibeGen 研究回看一筆研發預算。當模型能提供更多選項，決定價值的可能是排除錯誤選項的能力。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "研究 × 新聞｜每日精選與研究導讀",
+      "item": "https://sinclairhuang.org/news/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "AI 能設計蛋白質的動作，哪一段研發會先受益？",
+      "item": "https://sinclairhuang.org/news/vibegen-evidence/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI 能設計蛋白質的動作，哪一段研發會先受益？",
+  "name": "AI 能設計蛋白質的動作，哪一段研發會先受益？",
+  "description": "從 MIT 的 VibeGen 研究回看一筆研發預算。當模型能提供更多選項，決定價值的可能是排除錯誤選項的能力。",
+  "keywords": [
+    
+  ],
+  "articleBody": "一把鉸鏈做得再像，轉不動就派不上用場。MIT 介紹的 VibeGen 研究把類似的問題帶進蛋白質設計，將分子的動態行為納入設計目標。這是早期研究，距離證明一款藥物對病人有效還很遠。\n對負責分配研發預算的人來說，值得問的是，團隊會因此少走哪一段冤枉路？\n假設預算只夠仔細評估十個候選項目，模型多交出一百個選項，反而可能讓決策更困難。若能在投入昂貴的驗證工作以前，先辨認哪些方向最可能走不通，同一筆經費才有機會換到更有用的答案。\n",
+  "wordCount" : "6",
+  "inLanguage": "en",
+  "image": "https://sinclairhuang.org/identity/sinclair-huang-share.jpg","datePublished": "2027-01-02T00:00:00Z",
+  "dateModified": "2027-01-02T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sinclairhuang.org/news/vibegen-evidence/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sinclair Huang",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sinclairhuang.org/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header id="eBrand"><div class="eRow">
+<a class="signature" accesskey="h" aria-label="Sinclair Huang 首頁" href="/"><img src="/identity/e-compact.svg" alt="" width="41" height="41">Sinclair Huang</a>
+<nav class="eNav" id="eNav" aria-label="主選單"><a href="/about/" data-english="About">關於</a><a href="/research/" data-english="Research">研究</a><a href="/writing/" data-english="Writing">文章</a><a href="/news/" data-english="News">新聞</a><a href="/market-brief/" data-english="Market Brief">Market Brief</a><a href="https://lab.sinclairhuang.org/" data-english="Lab">實驗室</a><a href="/advisory/" data-english="Strategic Engagement">策略合作</a></nav>
+<div class="eTools"><button type="button" id="eLang" aria-label="切換中英文導覽">EN</button><button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+<button type="button" id="eMenu" aria-controls="eNav" aria-label="開啟選單" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 23 23" aria-hidden="true"><path d="M2 5H21M2 11.5H21M2 18H21" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+</div></header>
+
+
+
+
+
+<main class="main">
+<link rel="stylesheet" href="/identity/reading.css">
+<article class="brief-note">
+  <a class="back" href="/news/#readings" data-english="← Research × News">← 研究 × 新聞</a>
+  <div class="note-kicker">生技與 AI　／　<time datetime="2027-01-02">2027.01.02</time></div>
+  <h1 data-english="Where could protein motion models save research time?">AI 能設計蛋白質的動作，哪一段研發會先受益？</h1>
+  <p class="credit" data-english="Research brief · AI-assisted · In Chinese">研究導讀 · AI 輔助整理</p>
+  <p>一把鉸鏈做得再像，轉不動就派不上用場。MIT 介紹的 VibeGen 研究把類似的問題帶進蛋白質設計，將分子的動態行為納入設計目標。這是早期研究，距離證明一款藥物對病人有效還很遠。</p>
+<p>對負責分配研發預算的人來說，值得問的是，團隊會因此少走哪一段冤枉路？</p>
+<p>假設預算只夠仔細評估十個候選項目，模型多交出一百個選項，反而可能讓決策更困難。若能在投入昂貴的驗證工作以前，先辨認哪些方向最可能走不通，同一筆經費才有機會換到更有用的答案。</p>
+
+  <aside><h2 data-english="What to watch">後續觀察</h2><p>若後續獨立研究能在相近預算下，更早排除不合適的選項，也讓更多合適的候選項目通過驗證，才支持研發效率提高的判斷。</p></aside>
+  <footer>
+    <a href="https://news.mit.edu/2026/mit-engineers-design-proteins-by-motion-not-just-shape-0326" target="_blank" rel="noopener noreferrer">MIT News 研究報導（2026 年 3 月 26 日） ↗</a>
+    <a href="/blog/ai-drug-discovery-speed/">延伸閱讀　AI Drug Discovery Is Not Just About Speed →</a>
+    <a href="/news/#daily" data-english="Browse daily news →">瀏覽每日精選 →</a>
+  </footer>
+</article>
+
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2027 <a href="https://sinclairhuang.org/">Sinclair Huang</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

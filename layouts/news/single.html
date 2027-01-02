@@ -1,0 +1,16 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/identity/reading.css">
+<article class="brief-note">
+  <a class="back" href="/news/#readings" data-english="← Research × News">← 研究 × 新聞</a>
+  <div class="note-kicker">{{ .Params.topic }}　／　<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+  <h1 data-english="{{ .Params.english }}">{{ .Title }}</h1>
+  <p class="credit" data-english="Research brief · AI-assisted · In Chinese">研究導讀 · AI 輔助整理</p>
+  {{ .Content }}
+  <aside><h2 data-english="What to watch">後續觀察</h2><p>{{ .Params.watch }}</p></aside>
+  <footer>
+    <a href="{{ .Params.sourceurl }}" target="_blank" rel="noopener noreferrer">{{ .Params.source }} ↗</a>
+    {{ with site.GetPage .Params.related }}<a href="{{ .RelPermalink }}">延伸閱讀　{{ .Title }} →</a>{{ else }}{{ errorf "Missing related research on %s" .RelPermalink }}{{ end }}
+    <a href="/news/#daily" data-english="Browse daily news →">瀏覽每日精選 →</a>
+  </footer>
+</article>
+{{ end }}

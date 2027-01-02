@@ -50,14 +50,67 @@ let about='<section id="about" class="split"><div><small>About the author</small
 
 return hero+'<div class="wrap">'+questions+research+test+band+writing+about+'</div>'
 }
-function showLanguage(next){en=next;let block=document.getElementById('eHome');block.lang=en?'en':'zh-Hant';block.innerHTML=front();paintClose()}
+function showLanguage(next){en=next;let block=document.getElementById('eHome');block.lang=en?'en':'zh-Hant';const latest=document.getElementById('latest')
+ block.innerHTML=front()
+ if(latest)block.querySelector('#questions').before(latest)
+ paintClose()
+ renderLatestNews()}
 function paintClose(){
  if(!last)return
  let fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
  closeLine=last.date+L(' 收盤',' close')+'<br>'+L('加權 ','TAIEX ')+fmt(last.tw)+'　·　'+L('櫃買 ','TPEx ')+fmt(last.otc)
  document.querySelector('#market p').innerHTML=closeLine
+ stamp('latest-market',last.date)
 }
-let last=null,timeRead=0
+let last=null,timeRead=0,edition=null,latestGuide=null,failedNews=false
+function stamp(id,date){
+ const row=document.getElementById(id)
+ if(!row)return
+ const t=row.querySelector('time')
+ t.dateTime=date
+ t.textContent=date.replaceAll('-','.')
+}
+function renderLatestNews(){
+ const row=document.querySelector('#latest-news span')
+ if(!row)return
+ if(!edition){
+  if(failedNews)row.textContent=L('暫時無法取得日期，前往新聞頁查看','Date unavailable · Open the news page')
+  return
+ }
+ const {date,hm,total}=edition
+ stamp('latest-news',date)
+ const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10)
+ const label=today===date?L('今日','Today · '):L('本期','Latest · ')
+ row.textContent=total?label+L('精選 '+total+' 則',''+total+' stories')+L('　·　台北時間 ',' · Taipei ')+hm:L('本期未選出符合條件的新聞','No qualifying stories this edition')
+ if(failedNews)row.textContent+=L('（上次取得）',' (last available)')
+ const note=document.getElementById('latest-note')
+ if(latestGuide&&note&&latestGuide.date>=note.querySelector('time').dateTime){
+  stamp('latest-note',latestGuide.date)
+  note.href='/news/#brief-'+latestGuide.date
+  note.querySelector('span').textContent=latestGuide.headline
+ }
+}
+let newsPending=false,newsRead=0
+async function refreshLatest(){
+ const section=document.getElementById('latest')
+ if(!section||newsPending||Date.now()-newsRead<60000)return
+ newsPending=true;newsRead=Date.now()
+ try{
+  const r=await fetch(section.dataset.feed,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
+  if(!r.ok)throw Error('feed')
+  const a=await r.json(),d=a.days[0]
+  if(a.schema_version!==1||!Array.isArray(a.days)||!d||!Array.isArray(d.categories)||!['published','empty'].includes(d.status))throw Error('edition')
+  const taipei=new Date(Date.parse(d.generated_utc)+8*3600000).toISOString()
+  const total=d.categories.reduce((n,c)=>n+(Array.isArray(c.items)?c.items.length:NaN),0)
+  if(taipei.slice(0,10)!==d.date||!Number.isFinite(total)||(total===0)!==(d.status==='empty')||(edition&&d.date<edition.date))throw Error('date')
+  edition={date:d.date,hm:taipei.slice(11,16),total}
+  const guide=a.readings?.[0]
+  if(guide&&[guide.body,guide.fact,guide.watch,guide.source,guide.url].every(t=>typeof t==='string'&&t)&&guide.url.startsWith('https://')&&/^\d{4}-\d{2}-\d{2}$/.test(guide.date)&&guide.date<=d.date&&typeof guide.headline==='string'&&guide.headline.length<=48)latestGuide=guide
+  failedNews=false
+ }catch{failedNews=true}
+ finally{newsPending=false;renderLatestNews()}
+}
+refreshLatest()
 async function refreshClose(){
  if(Date.now()-timeRead<60000)return
  timeRead=Date.now()
@@ -71,5 +124,6 @@ async function refreshClose(){
  }catch{}
 }
 refreshClose()
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshClose()})
-setInterval(()=>{if(!document.hidden)refreshClose()},300000)
+function refreshVisible(){if(!document.hidden){refreshClose();refreshLatest();renderLatestNews()}}
+document.addEventListener('visibilitychange',refreshVisible)
+setInterval(refreshVisible,300000)

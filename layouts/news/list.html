@@ -48,15 +48,10 @@
     color:var(--secondary);font-size:.78rem;line-height:1.65}
 </style>
 
+<link rel="stylesheet" href="/identity/reading.css">
 <article class="post-single">
-  <header class="post-header">
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- with .Params.subtitle }}<p class="post-description">{{ . }}</p>{{ end }}
-  </header>
-
+  {{ partial "readings.html" . }}
   <div class="post-content">
-    {{ .Content }}
-
     {{/* Category icons (UI case, 2026-08-21): the five approved SVGs are
          embedded at BUILD time via readFile from static/news/icons/ (their
          bytes are SHA-frozen by review; any pixel change needs re-approval).
@@ -81,12 +76,13 @@
     </div>
 
     <p class="nw-foot">
-      本頁每日由自動管線生成:標題與連結屬原出版者所有,中文標題為翻譯,摘要為 AI 依來源標題與摘要生成的事實性概述,
+      「每日精選」依公開來源自動整理。標題與連結屬原出版者所有,中文標題為翻譯,摘要為 AI 依來源標題與摘要生成的事實性概述,
       不轉載內文、不加入未見於來源的推論。「相關領域」僅標注與本站研究主題的對應,不構成投資建議。
       「相關研究」連到本站既有的研究文章;「後續」表示該則與前幾日的報導屬於同一事件的新進展。
       兩者皆由模型對照本站研究清單與近七日紀錄判斷,可能有遺漏或誤配。
       選題由模型依研究相關性判斷,可能有遺漏;完整報導請點連結閱讀原文。
-      頁面顯示最近七個台北日曆日的紀錄;標示為無新聞的日子代表管線正常執行但未選出符合條件的條目。
+      每日精選顯示最近七個台北日曆日的紀錄。標示為無新聞的日子代表管線正常執行但未選出符合條件的條目。
+      「研究導讀」另列分析與待驗證的判斷，由 AI 輔助整理。「Sinclair 觀點」只收錄作者已發表的文章。
     </p>
   </div>
 </article>
@@ -349,6 +345,74 @@
     return null;
   }
 
+  function briefArticle(note) {
+    if (!isObj(note) || !/^\d{4}-\d{2}-\d{2}$/.test(note.date) ||
+        ![note.headline,note.body,note.watch,note.source,note.fact].every(nes) ||
+        !safeHref(note.url)) { return null; }
+    var url = new URL(note.url);
+    if (url.protocol !== "https:" || url.username || url.password) { return null; }
+    var card = el("article");
+    card.id = "brief-" + note.date;
+    var dateLink = el("a", "note-kicker", note.date + "　·　AI 輔助整理");
+    dateLink.href = "#" + card.id;
+    card.appendChild(dateLink);
+    card.appendChild(el("h3", "", note.headline));
+    card.appendChild(el("p", "brief-fact", "新聞摘要　" + note.fact));
+    card.appendChild(el("p", "", note.body));
+    var watch = el("p");
+    watch.appendChild(el("strong", "", "後續觀察　"));
+    watch.appendChild(document.createTextNode(note.watch));
+    card.appendChild(watch);
+    var source = el("a", "", "原始報導　" + note.source + " ↗");
+    source.href = url.href;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    card.appendChild(source);
+    if (isObj(note.research) && nes(note.research.title) && safeSiteHref(note.research.url)) {
+      var related = el("a", "", "延伸閱讀　" + note.research.title + " →");
+      related.href = note.research.url;
+      card.appendChild(related);
+    }
+    return card;
+  }
+
+  function renderBriefs(archive, days) {
+    var status = document.getElementById("digest-status");
+    var latest = days[0];
+    if (latest) {
+      var count = latest.categories.reduce(function (n, cat) { return n + cat.items.length; }, 0);
+      var hm = taipeiHM(latest.generated_utc);
+      status.textContent = latest.date + (hm ? "　" + hm + " 台北時間" : "") +
+        (count ? " · " + count + " 則" : " · 本期未選出新聞");
+    } else {
+      status.textContent = "尚無紀錄";
+    }
+    if (!Array.isArray(archive.readings)) { return; }
+    var recent = document.getElementById("recent-brief");
+    var older = el("details", "reading-list");
+    older.appendChild(el("summary", "", "更多研究導讀"));
+    recent.className = "reading-list";
+    archive.readings.forEach(function (note) {
+      var article = briefArticle(note);
+      if (!article) { return; }
+      if (!recent.firstChild) {
+        recent.appendChild(article);
+      } else {
+        older.appendChild(article);
+      }
+    });
+    if (older.childElementCount > 1) { document.getElementById("past-briefs").appendChild(older); }
+    function reveal() {
+      if (!/^#(brief-\d{4}-\d{2}-\d{2}|daily|perspectives)$/.test(location.hash)) { return; }
+      var dest = document.getElementById(location.hash.slice(1));
+      if (!dest) { return; }
+      if (older.contains(dest)) { older.open = true; }
+      dest.scrollIntoView();
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  }
+
   function render(archive) {
     var bad = checkArchive(archive);
     if (bad) {
@@ -372,9 +436,11 @@
     days.forEach(function (day) { frag.appendChild(renderDay(day)); });
     root.textContent = "";
     root.appendChild(frag);
+    renderBriefs(archive, days);
   }
 
   function fail(kind) {
+    document.getElementById("digest-status").textContent = "日期暫時無法取得";
     root.textContent = "";
     root.appendChild(el("p", "nw-state nw-error",
       "暫時無法載入最新內容(" + kind + ")。請稍後重新整理;這不代表今日沒有新聞。"));

@@ -1,0 +1,27 @@
+<section id="readings" aria-labelledby="reviewTitle">
+  <div class="digest-head">
+    <h2 id="reviewTitle" data-english="Research briefs">研究導讀</h2>
+    <span data-english="AI-assisted · In Chinese">AI 輔助整理</span>
+  </div>
+  <div id="recent-brief"></div>
+  <div class="brief-grid">
+    {{- range .RegularPages.ByWeight }}
+    <a class="brief-link" href="{{ .RelPermalink }}">
+      <div class="note-kicker">{{ .Params.topic }}　·　<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+      <h3 data-english="{{ .Params.english }}">{{ .Title }}</h3>
+      <p>{{ .Description }}</p>
+      <span data-english="Read the brief →">閱讀導讀 →</span>
+    </a>
+    {{- end }}
+  </div>
+  <div id="past-briefs"></div>
+</section>
+<section id="perspectives" aria-labelledby="perspectiveTitle">
+  <div class="digest-head"><h2 id="perspectiveTitle" data-english="Sinclair’s View">Sinclair 觀點</h2><span data-english="Selected writing by Sinclair Huang">黃柏松 · 作者文章選讀</span></div>
+  {{- range slice "/blog/2026-10-01-how-ai-gains-experience-zh/" "/blog/2026-07-03-ai-capex-money-map-v02-zh/" }}
+  {{- with site.GetPage . }}
+    <a class="perspective-link" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><span>{{ .Title }}</span><b aria-hidden="true">→</b></a>
+  {{- else }}{{ errorf "Missing signed article %s" . }}{{ end }}
+  {{- end }}
+</section>
+<div class="digest-head" id="daily"><h2 data-english="Daily picks">每日精選</h2><span id="digest-status">台北時間</span></div>

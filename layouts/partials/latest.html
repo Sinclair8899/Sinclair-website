@@ -1,0 +1,23 @@
+<section id="latest" aria-labelledby="latest-title" data-feed="https://raw.githubusercontent.com/Sinclair8899/Sinclair-website/main/assets/news_archive.json">
+  <div class="latest-top">
+    <h2 id="latest-title" data-english="Latest updates">最新動態</h2>
+    <a href="/news/" class="link" data-english="News &amp; briefs →">全部新聞與導讀 →</a>
+  </div>
+  <div class="latest-list">
+    <a id="latest-news" href="/news/#daily">
+      <time>—</time><strong data-english="News">每日精選</strong><span data-english="Browse the latest digest">查看最近一期新聞</span>
+    </a>
+    {{- $notes := (where site.RegularPages "Section" "news").ByDate.Reverse }}
+    {{- with index $notes 0 }}
+    {{- range first 1 (where $notes "Date" .Date).ByWeight }}
+    <a id="latest-note" href="{{ .RelPermalink }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><strong data-english="Brief">研究導讀</strong><span data-english="{{ .Params.english }}">{{ .Title }}</span>
+    </a>
+    {{- end }}
+    {{- end }}
+    <a id="latest-market" href="/market-brief/"><time>—</time><strong data-english="Markets">市場觀察</strong><span data-english="Taiwan market close">台股收盤 · 加權與櫃買指數</span></a>
+    {{- range first 1 (where site.RegularPages "Section" "research").ByDate.Reverse }}
+    <a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><strong data-english="Research">專題研究</strong><span>{{ .Title }}</span></a>
+    {{- end }}
+  </div>
+</section>

@@ -6,8 +6,29 @@
     <description>Recent content in 黃柏松 Sinclair Huang｜產業經營、競爭力與創新 on Sinclair Huang</description>
     <generator>Hugo -- 0.152.2</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://sinclairhuang.org/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GPU 按小時租，誰替閒置的那一小時付錢？</title>
+      <link>https://sinclairhuang.org/news/gpu-hours/</link>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <guid>https://sinclairhuang.org/news/gpu-hours/</guid>
+      <description>客戶可以隨時停租，供應商的折舊卻不會跟著停。從 Zettabyte 的新服務，看一張卡如何分攤固定成本。</description>
+    </item>
+    <item>
+      <title>AI 能改寫程式，企業就會離開 CUDA 嗎？</title>
+      <link>https://sinclairhuang.org/news/cuda-switching-cost/</link>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <guid>https://sinclairhuang.org/news/cuda-switching-cost/</guid>
+      <description>把程式搬到另一套平台，只是轉換成本中的一筆。誰負責驗證結果、承擔停機風險，也會影響採購決策。</description>
+    </item>
+    <item>
+      <title>AI 能設計蛋白質的動作，哪一段研發會先受益？</title>
+      <link>https://sinclairhuang.org/news/vibegen-evidence/</link>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <guid>https://sinclairhuang.org/news/vibegen-evidence/</guid>
+      <description>從 MIT 的 VibeGen 研究回看一筆研發預算。當模型能提供更多選項，決定價值的可能是排除錯誤選項的能力。</description>
+    </item>
     <item>
       <title>My AI Assistant Corrected Itself. The Parts List Didn’t.</title>
       <link>https://sinclairhuang.org/blog/2026-11-25-my-ai-assistant-corrected-itself-the-parts-list-didnt/</link>
