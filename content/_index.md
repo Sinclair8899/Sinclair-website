@@ -3,6 +3,8 @@ title: "黃柏松 Sinclair Huang｜產業經營、競爭力與創新"
 description: "結合跨國企業經營、產品與技術機會評估、策略投資及獨立研究，探索產業競爭力與創新。"
 htmlLang: "zh-Hant"
 locale: "zh_TW"
+images:
+  - "/identity/sinclair-huang-share.jpg"
 inLanguage:
   - "zh-Hant"
   - "en"
