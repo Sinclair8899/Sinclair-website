@@ -55,7 +55,7 @@ let writing='<section id="writing">'+head('Writing',L('論文與產業筆記','P
  '<div class="more">'+go('/publications/',L('研究發表與版本 →','Publications and versions →'),'link')+go('/writing/#subscribe',L('訂閱新作 →','Subscribe →'),'link')+'</div></section>'
 let band='<div id="brief" class="band"><article id="market"><small>Market Brief</small><h2>'+L('研究 × 市場觀察','Markets & research')+'</h2><p>'+quoteLine()+'</p>'+go('/market-brief/',L('閱讀市場觀察 →','Market Brief →'),'link')+'</article><article id="lab"><small>Sinclair Lab</small><h2>'+L('把假設放進實驗','Test an assumption')+'</h2><p>'+L('從一個關鍵假設開始，想想哪一項觀察會改變原先的判斷。','Start with a key assumption. Which observation would change your judgment?')+'</p>'+go('https://lab.sinclairhuang.org/',L('前往實驗室 →','Visit Lab →'),'link')+'</article></div>'
 const about=`<section id="about" class="eAuthor">
-<img src="/images/sinclair-photo.PNG" alt="${L('黃柏松','Sinclair Huang')}" width="1024" height="1024" loading="lazy" decoding="async">
+<img src="/images/sinclair-study.webp" alt="${L('黃柏松','Sinclair Huang')}" width="608" height="762" loading="lazy" decoding="async">
 <div><small>About the author</small><h2>${L('黃柏松','Sinclair Huang')}</h2>
 <div class="credentials">${L('獨立研究者｜大學兼任副教授','Independent Researcher · Adjunct Associate Professor')}<br>HEC Liège · EDBA</div></div>
 <div><p>${L('我曾在製藥、電子科技與碳黑產業工作，歷任上市公司財務長、執行副總與總經理。決定下一筆資金要投在哪項產品時，我常先問業務、工程與製造團隊，客戶承諾了什麼，還有哪些條件沒有驗證。','My career spans pharmaceuticals, electronics and carbon black. As CFO, executive vice president and general manager at listed companies, I worked with sales, engineering and manufacturing teams to test customer commitments before investing.')}</p>

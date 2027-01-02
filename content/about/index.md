@@ -6,6 +6,8 @@ description: "黃柏松是獨立研究者、大學兼任副教授，研究企業
 
 ## 關於我
 
+<img src="/images/sinclair-formal.webp" alt="黃柏松 Sinclair Huang" width="608" height="762" decoding="async" style="float:right;width:clamp(108px,26%,184px);height:auto;margin:0.35em 0 1em clamp(16px,4vw,28px);border-radius:4px">
+
 黃柏松（Po-Sung / Sinclair Huang）是獨立研究者、大學兼任副教授，研究企業競爭力、產業創新與 AI，教授財務管理。早年在製藥業工作，之後長期投入電子科技與碳黑產業，歷任上市公司財務長、執行副總、總經理及事業群財務經管主管等職務。
 
 工作不僅限於財務管理，也包括直接參與產品方向、新市場與技術可行性、研發資源、策略投資及新事業評估。長期與業務、研發、工程、製造及財務團隊共同面對市場與技術的不確定性，逐步形成跨功能的經營判斷。
