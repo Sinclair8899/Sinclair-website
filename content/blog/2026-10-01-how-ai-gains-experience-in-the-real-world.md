@@ -134,7 +134,7 @@ Spatial Intelligence, Physical AI, World Models, World Labs, Tacit Knowledge, Ag
 
 ## About the Author
 
-Po-Sung (Sinclair) Huang is a retired executive, now a consultant and independent researcher with about 30 years of cross-industry experience in Taiwan’s electronics, chemical, and life sciences sectors. He holds an EDBA from HEC Liège and serves as Special Advisor to the Chairman at Continental Carbon Co., Ltd. His research interests include AI and semiconductors, industrial competitiveness, and technology valuation.
+Po-Sung (Sinclair) Huang is an independent researcher and adjunct associate professor. He studies industrial competitiveness, innovation and AI and teaches financial management. He previously served as CFO, executive vice president and general manager at listed companies. He holds an EDBA from HEC Liège.
 
 ORCID: 0009–0007–8173–5672 | Website: sinclairhuang.org
 

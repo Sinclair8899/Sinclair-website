@@ -30,21 +30,17 @@
 </header>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
+{{- $paginator := partial "home-pager.html" . }}
+{{- if gt $paginator.PageNumber 1 }}
+<header class="page-header"><h1 data-english="Article archive · Page {{ $paginator.PageNumber }}">歷期文章 · 第 {{ $paginator.PageNumber }} 頁</h1>
+<a href="/writing/" data-english="Browse by subject →">按主題閱讀 →</a></header>
 {{- end }}
-
-{{- $paginator := .Paginate $pages }}
-
 {{- if eq $paginator.PageNumber 1 }}
 {{ partial "e-home.html" . }}
 <details id="eArchive"><summary data-english="Full profile and article archive">完整自述與歷期文章</summary>
 {{- end }}
-{{- if .Content }}
-<div class="post-content">
+{{- if and .Content (eq $paginator.PageNumber 1) }}
+<div class="post-content" data-nosnippet>
   {{- if not (.Param "disableAnchoredHeadings") }}
   {{- partial "anchored_headings.html" .Content -}}
   {{- else }}{{ .Content }}{{ end }}
@@ -101,7 +97,7 @@
 <footer class="page-footer">
   <nav class="pagination">
     {{- if $paginator.HasPrev }}
-    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">
+    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}{{ if eq $paginator.PageNumber 2 }}#eArchive{{ end }}">
       «&nbsp;{{ i18n "prev_page" }}&nbsp;
       {{- if (.Param "ShowPageNums") }}
       {{- sub $paginator.PageNumber 1 }}/{{ $paginator.TotalPages }}

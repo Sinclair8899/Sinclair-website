@@ -4,7 +4,7 @@ description: "Research papers, essays, and field notes on AI, semiconductors, in
 hideMeta: true
 ---
 
-Writing is where formal research meets field-based interpretation. Use this page to browse by form, or follow a research question across papers and essays.
+<p><a href="/blog/" data-english="Read essays and field notes">閱讀產業文章與現場筆記</a>　·　<a href="/publications/" data-english="Explore research papers">查找論文與研究版本</a>　·　<a href="/research/" data-english="Browse by question">按研究問題選讀</a></p>
 
 ## Subscribe
 

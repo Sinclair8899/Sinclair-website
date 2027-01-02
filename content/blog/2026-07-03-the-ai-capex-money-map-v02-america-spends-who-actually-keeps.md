@@ -38,7 +38,13 @@ The key point: equipment and materials (ASML, AMAT, TEL, Advantest…) are **not
 
 Open the “Compute Systems” pipe, and you find the most counterintuitive structural shift of this cycle.
 
-Using Epoch AI’s B200 BOM model as a reference: B200 variable manufacturing cost is roughly US$5,700–7,300 (central ~US$6,400), of which **HBM + advanced packaging together account for about two-thirds.** A clean 100% stack is charted in the Medium version; the headline split:
+Using Epoch AI’s B200 BOM model as a reference: B200 variable manufacturing cost is roughly US$5,700–7,300 (central ~US$6,400), of which **HBM + advanced packaging together account for about two-thirds.**
+
+<figure class="eEvidence">
+<strong>Estimated variable manufacturing cost per B200 · US$5,700–7,300</strong>
+<div class="eCost"><span>HBM and advanced packaging<br>About 2/3</span><span>Other costs<br>About 1/3</span></div>
+<figcaption>Based on the Epoch AI model used in this essay, 3 July 2026. These estimates describe manufacturing costs. Supplier margins require separate evidence.</figcaption>
+</figure>
 
 That chart answers an investment question, not an engineering one: **when a hyperscaler pays for an accelerator, where do the physical dollars go?** Nvidia captures IP and platform margin at the top — but the real dollars inside the box flow heavily to **SK Hynix (HBM) and TSMC (packaging)**. “Who can ship an AI accelerator?” stopped being a logic-die question long ago; it is now a joint constraint of memory allocation, CoWoS, substrate and test.
 

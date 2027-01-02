@@ -13,7 +13,10 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- $archive := false -}}
+{{- if .IsHome }}{{ $archive = partial "home-pager.html" . }}{{ end -}}
+{{- $later := and $archive (gt $archive.PageNumber 1) }}
+<title>{{ if $later }}歷期文章 · 第 {{ $archive.PageNumber }} 頁 | {{ site.Title }}{{ else if .IsHome }}黃柏松 Sinclair Huang｜獨立研究者・大學兼任副教授{{ else }}{{ with .Title }}{{ . }} | {{ end }}{{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -23,11 +26,11 @@
     {{- range $i, $e := .Keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
+<meta name="description" content="{{- if $later }}黃柏松的歷期文章，第 {{ $archive.PageNumber }} 頁。{{ (index $archive.Pages 0).Title }}{{ else }}{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
     {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
-    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end }}{{ end -}}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
-<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
+<link rel="canonical" href="{{ if $later }}{{ $archive.URL | absURL }}{{ else if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
 {{- end }}
@@ -204,7 +207,13 @@
 {{- /* Misc */}}
 {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
 {{- partial "google_analytics.html" . }}
+{{- if $later }}
+<meta property="og:type" content="website">
+<meta property="og:title" content="歷期文章 · 第 {{ $archive.PageNumber }} 頁 | Sinclair Huang">
+<meta property="og:url" content="{{ $archive.URL | absURL }}">
+<meta property="og:description" content="{{ (index $archive.Pages 0).Title }}">
+{{- else }}
 {{- partial "templates/opengraph.html" . }}
 {{- partial "templates/twitter_cards.html" . }}
-{{- partial "templates/schema_json.html" . }}
+{{- partial "templates/schema_json.html" . }}{{ end }}
 {{- end -}}

@@ -1,6 +1,6 @@
 ---
 title: "黃柏松 Sinclair Huang｜產業經營、競爭力與創新"
-description: "結合跨國企業經營、產品與技術機會評估、策略投資及獨立研究，探索產業競爭力與創新。"
+description: "黃柏松是獨立研究者、大學兼任副教授，研究企業競爭力、技術創新與 AI 產業，教授財務管理。曾任上市公司財務長、執行副總與總經理。"
 htmlLang: "zh-Hant"
 locale: "zh_TW"
 images:
@@ -23,7 +23,7 @@ inLanguage:
 
 ## 關於
 
-黃柏松（Po-Sung / Sinclair Huang）擁有逾三十年於上市公司的高階經營經驗。職涯早期曾任職於製藥業，之後長期投入電子科技產業，並於後期擔任碳黑產業的高階經營職務。
+黃柏松（Po-Sung / Sinclair Huang）現為獨立研究者、大學兼任副教授，教授財務管理。曾在上市公司擔任高階主管三十餘年。職涯早期曾任職於製藥業，之後長期投入電子科技產業，並於後期擔任碳黑產業的高階經營職務。
 
 歷任財務長、執行副總、總經理與事業群財務經管主管等職務，長期參與產品方向、新市場與技術可行性、研發資源、策略投資及新事業評估。跨越不同產品世代與組織規模，這些工作的共同核心，是在市場與技術尚不確定時，連結產品競爭力、資本配置與組織能力，判斷哪些機會真正值得投入。
 
@@ -64,11 +64,11 @@ inLanguage:
 
 ## English Summary
 
-**Industry Executive & Strategist | Competitiveness & Innovation | Independent Research**
+**Independent Researcher | Adjunct Associate Professor**
 
 *Connecting product opportunities, technology innovation, capital allocation, and executive judgment.*
 
-Po-Sung (Sinclair) Huang is a senior industry executive with more than 30 years of management experience in publicly listed companies. His career spans early experience in pharmaceuticals, extensive roles in electronics and technology hardware, and later executive responsibilities in the carbon black industry. As CFO, Executive Vice President, General Manager, and in group-level finance and business management roles, his work has included product strategy, market and technology feasibility, R&D resource discussions, strategic investment, and new business evaluation.
+Po-Sung (Sinclair) Huang is an independent researcher and adjunct associate professor with more than 30 years of management experience in publicly listed companies. His career spans early experience in pharmaceuticals, extensive roles in electronics and technology hardware, and later executive responsibilities in the carbon black industry. As CFO, Executive Vice President, General Manager, and in group-level finance and business management roles, his work has included product strategy, market and technology feasibility, R&D resource discussions, strategic investment, and new business evaluation.
 
 Having stepped away from full-time executive management, he continues to explore product competitiveness, innovation, and strategic investment through independent research, teaching, and selective strategic engagement. Financial analysis, data analysis, and AI help test commercial assumptions; decision rights and execution remain with each company's management team.
 

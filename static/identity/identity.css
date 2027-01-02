@@ -77,3 +77,21 @@ body#top .main #rm .hero{background:linear-gradient(105deg,#122f28,#18483c);bord
 .post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure2-pyviews-en.png"]{width:3168px;max-width:100%;height:auto;aspect-ratio:3168/2584}
 .post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure2-pyviews-zh.png"]{width:3168px;max-width:100%;height:auto;aspect-ratio:3168/2530}
 .post-content img[src="/images/blog/2026-10-01-how-ai-gains-experience-in-the-real-world/figure3-litter-box.jpg"]{width:480px;max-width:100%;height:auto;aspect-ratio:480/640}
+/* Section mastheads already supply the page title. */
+.eMast:is([data-section=about],[data-section=research],[data-section=advisory])~main>.post-single>.post-header,
+.eMast[data-section=writing]~main>.page-header{display:none}
+.post-content figure.eEvidence{border-block:1px solid var(--border);margin:1.8em 0;padding:1.3em 0;font-size:16px;line-height:1.6}
+.post-content .eEvidence figcaption{font-size:14px;color:var(--secondary);margin:14px 0 0;text-align:start}
+.eCost{display:grid;grid-template-columns:2fr 1fr;gap:2px;margin-top:.8em;text-align:center;font-size:clamp(14px,2vw,17px)}
+.eCost span{display:grid;align-content:center;background:#153d34;color:#fff8ed;padding:1em .35em}
+.eCost span+span{color:#153d34;background:#ead2a7}
+.post-content .eGates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:gate}
+.post-content .eGates li{margin:0;border-top:2px solid var(--e-gold);padding-top:8px;font-size:15px}
+.eGates li:before{counter-increment:gate;content:counter(gate,decimal-leading-zero);color:var(--e-gold);font:600 16px monospace}
+.eGates strong{display:block;margin:5px 0;color:var(--e-ink)}
+@media(max-width:840px){
+ .post-content .eGates{grid-template-columns:1fr;gap:0}
+ .post-content .eGates li{padding:10px 0 10px 38px;position:relative;border-top:1px solid var(--border)}
+ .eGates strong{margin:0}
+ .eGates li:before{position:absolute;left:0;top:13px}
+}

@@ -12,7 +12,7 @@ cta: "advisory"
 
 *本文為繁體中文版。English version: [The AI Capex Money Map v0.2 — America Spends. Who Actually Keeps the Margin?](/blog/2026-07-03-the-ai-capex-money-map-v02-america-spends-who-actually-keeps/)*
 
-*本站為文字版；含完整圖表的版本請見 [Medium 原文](https://medium.com/@sinclairhuang/the-ai-capex-money-map-v0-2-america-spends-who-actually-keeps-the-margin-995fbcc60ea9)。*
+*本頁附 B200 製造成本圖解。完整圖表請見 [Medium 原文](https://medium.com/@sinclairhuang/the-ai-capex-money-map-v0-2-america-spends-who-actually-keeps-the-margin-995fbcc60ea9)。*
 
 大多數人現在都在問：「AI 是不是泡沫？」
 
@@ -35,6 +35,12 @@ Reuters 引述 Bridgewater 的估計：Alphabet、Amazon、Meta、Microsoft 四�
 把「Compute Systems」這條水管打開，你會看到這一輪最反直覺的結構變化。
 
 以 Epoch AI 對 B200 的 BOM 模型為參考：B200 的 variable manufacturing cost 約 US$5,700–7,300（中心值約 US$6,400），其中 **HBM + 先進封裝合計約占製造成本三分之二**；此比例為分析用估算，並非廠商揭露的 BOM。
+
+<figure class="eEvidence">
+<strong>一顆 B200 的變動製造成本約為 5,700 至 7,300 美元</strong>
+<div class="eCost"><span>HBM 與先進封裝<br>約 2/3</span><span>其他成本<br>約 1/3</span></div>
+<figcaption>依本文引用的 Epoch AI 成本模型繪製，2026 年 7 月 3 日。比例為估計值，分母是變動製造成本，無法直接推算各供應商的毛利。</figcaption>
+</figure>
 
 這裡要回答的是投資問題，不是工程問題——上述比例為分析用估算，並非廠商揭露的 BOM：**當 hyperscaler 付一顆加速器的錢，那些實體美元真正流到哪裡？** Nvidia 在最上層收走 IP 與平台毛利，但**箱子裡的實體現金，大量流向 SK Hynix（HBM）與台積電（封裝）**。「誰能出貨 AI 加速器」早已不是 logic die 的問題，而是 memory allocation、CoWoS、substrate、測試的聯合約束。
 

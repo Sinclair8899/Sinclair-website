@@ -1,6 +1,6 @@
 <meta name="google" content="notranslate">
 
-{{ if .IsHome }}
+{{ if and .IsHome (eq (partial "home-pager.html" .).PageNumber 1) }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -10,10 +10,10 @@
   "alternateName": ["黃柏松", "Sinclair Huang", "Po-Sung (Sinclair) Huang"],
   "givenName": "Po-Sung",
   "familyName": "Huang",
-  "jobTitle": "Senior Industry Executive | Growth & Transformation Advisor | Independent Researcher",
-  "description": "Senior industry executive with more than 30 years of senior management experience in publicly listed companies, across electronics, industrial materials, chemicals and life sciences. Advisory focus on growth, transformation and major business decisions. Independent research on AI, semiconductors, advanced materials and capital allocation.",
+  "jobTitle": "Independent Researcher and Adjunct Associate Professor",
+  "description": "Po-Sung (Sinclair) Huang is an independent researcher and adjunct associate professor. He studies industrial competitiveness, innovation and AI and teaches financial management. He previously served as CFO, executive vice president and general manager at listed companies.",
   "url": "https://sinclairhuang.org",
-  "image": "https://sinclairhuang.org/apple-touch-icon.png",
+  "image": "https://sinclairhuang.org/images/sinclair-photo.PNG",
   "alumniOf": [
     {
       "@type": "CollegeOrUniversity",
@@ -51,7 +51,10 @@
 </script>
 {{ end }}
 
+{{ if or (eq .RelPermalink "/news/") (and .IsHome (eq (partial "home-pager.html" .).PageNumber 1)) -}}
+<link rel="alternate" type="application/json" title="每日精選 · Daily news with Taipei publication dates" href="https://raw.githubusercontent.com/Sinclair8899/Sinclair-website/main/assets/news_archive.json">
+{{ end -}}
 <link rel="icon" type="image/svg+xml" href="/identity/e-micro.svg">
 <link rel="stylesheet" href="/identity/identity.css">
 <script defer src="/identity/brand.js"></script>
-{{ if .IsHome }}<link rel="stylesheet" href="/identity/home.css?v=20270102">{{ end }}
+{{ if .IsHome }}<link rel="stylesheet" href="/identity/home.css?v=20270102b">{{ end }}

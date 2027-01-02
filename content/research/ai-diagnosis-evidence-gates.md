@@ -40,6 +40,17 @@ AI 可以把故障碼講清楚、列出可能原因、比價找零件，這些�
 
 ## 五個關卡：在花錢之前問自己
 
+<figure class="eEvidence">
+<ol class="eGates">
+<li><strong>確認設備配置</strong>車上裝了什麼？</li>
+<li><strong>確認觀察條件</strong>故障當時出現了嗎？</li>
+<li><strong>區辨不同原因</strong>能排除哪個原因？</li>
+<li><strong>授權採取行動</strong>誰同意承擔風險？</li>
+<li><strong>查核實際結果</strong>多久沒復發才算修好？</li>
+</ol>
+<figcaption>依本文 BMW X6 維修紀錄整理，2026 年 11 月 21 日。這五個關卡來自單一回溯案例，實際成效仍待驗證。</figcaption>
+</figure>
+
 ### 1. 確認設備配置
 
 **帶走的問題**：我們討論的，真的是這台設備的實際配置嗎？

@@ -1,11 +1,34 @@
 ---
 title: "Executive Experience & Research"
-description: "Cross-industry executive experience in product competitiveness, technology innovation and strategic investment, connected to independent research and teaching."
+hideDescription: true
+description: "黃柏松是獨立研究者、大學兼任副教授，研究企業競爭力、技術創新與 AI 產業，教授財務管理。曾任上市公司財務長、執行副總與總經理。"
+---
+
+## 關於我
+
+黃柏松（Po-Sung / Sinclair Huang）是獨立研究者、大學兼任副教授，研究企業競爭力、產業創新與 AI，教授財務管理。早年在製藥業工作，之後長期投入電子科技與碳黑產業，歷任上市公司財務長、執行副總、總經理及事業群財務經管主管等職務。
+
+工作不僅限於財務管理，也包括直接參與產品方向、新市場與技術可行性、研發資源、策略投資及新事業評估。長期與業務、研發、工程、製造及財務團隊共同面對市場與技術的不確定性，逐步形成跨功能的經營判斷。
+
+這些思考早於近年的 AI 熱潮。從財務分析、預算及資訊整合，到今天的 AI 與產業研究，工具不斷演進，關注的始終是如何讓技術與產品機會轉化為具有經濟價值、可持續發展的事業。
+
+## 專業與學習歷程
+
+早期經歷跨越顯示器、筆記型電腦、數位儲存、消費電子及電子紙等不同產品世代，後續在跨國製造及上市企業高階經營環境中，持續深化產品競爭力、投資判斷與組織執行的實務經驗。個別公司的未公開專案及內部決策不在此揭露。
+
+在多年實務工作基礎上，於 2004 年取得國立政治大學經營管理碩士學程財務管理組商學碩士，進一步整合財務、金融與管理理論；2025 年完成 HEC Liège EDBA，延伸既有的產業競爭力與創新研究。另具東吳大學會計學背景。
+
+## 教學與研究
+
+教授財務管理時，我關心一個實際的問題。當客戶需求、技術與成本還不確定時，企業該用什麼證據決定是否投入下一筆資金？
+
+**研究方向：** 產業競爭力與產品創新｜AI、半導體與基礎設施經濟｜技術商業化與資本配置｜AI 與生技創新（限非臨床研究與產業分析）
+
 ---
 
 ## About
 
-Po-Sung (Sinclair) Huang brings several decades of experience in finance, business management, and executive leadership. His early career began in the pharmaceutical industry; subsequent roles spanned electronics and technology hardware, followed by senior executive responsibilities in the carbon black industry.
+Po-Sung (Sinclair) Huang is an independent researcher and adjunct associate professor. His research examines how new technologies change competition and how companies decide when to invest. His early career began in the pharmaceutical industry; subsequent roles spanned electronics and technology hardware, followed by senior executive responsibilities in the carbon black industry.
 
 He has served as CFO, Executive Vice President, General Manager, and in business-group finance and management roles at publicly listed companies. His responsibilities have extended beyond financial oversight to direct participation in product direction, new market opportunities, technology feasibility, R&D priorities, strategic investment, and new business evaluation. Much of this work involved discussions across sales, engineering, manufacturing, and finance, often before the commercial outcome was clear.
 
@@ -23,7 +46,7 @@ Specific company projects and internal decisions are not discussed here. The rel
 
 ## Teaching & Knowledge Transfer {#teaching-knowledge-transfer}
 
-Huang teaches financial management at the university level and contributes to practice-oriented lectures and professional learning. His teaching brings together foundational concepts, real-world decision constraints, and the perspectives of finance, product development, operations, and strategy.
+As an adjunct associate professor, Huang teaches financial management and contributes to practice-oriented lectures and professional learning. His teaching brings together foundational concepts, real-world decision constraints, and the perspectives of finance, product development, operations, and strategy.
 
 ## Research Focus
 
@@ -44,25 +67,3 @@ His independent work currently connects four areas:
 | **Email** | [research@sinclairhuang.org](mailto:research@sinclairhuang.org) |
 
 **Research Platforms:** [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=1044018) · [Google Scholar](https://scholar.google.com/citations?user=rtOBjQkAAAAJ) · [Zenodo](https://zenodo.org/search?q=sinclair+huang) · [ORCID](https://orcid.org/0009-0007-8173-5672) · [Medium](https://medium.com/@sinclairhuang)
-
----
-
-## 關於我
-
-黃柏松（Po-Sung / Sinclair Huang）的財務與企業經營經驗，始於早期製藥業，之後長期投入電子科技產業，並於後期擔任碳黑產業的高階經營職務。曾歷任上市公司財務長、執行副總、總經理及事業群財務經管主管等職務。
-
-工作不僅限於財務管理，也包括直接參與產品方向、新市場與技術可行性、研發資源、策略投資及新事業評估。長期與業務、研發、工程、製造及財務團隊共同面對市場與技術的不確定性，逐步形成跨功能的經營判斷。
-
-這些思考早於近年的 AI 熱潮。從財務分析、預算及資訊整合，到今天的 AI 與產業研究，工具不斷演進，關注的始終是如何讓技術與產品機會轉化為具有經濟價值、可持續發展的事業。
-
-## 專業與學習歷程
-
-早期經歷跨越顯示器、筆記型電腦、數位儲存、消費電子及電子紙等不同產品世代，後續在跨國製造及上市企業高階經營環境中，持續深化產品競爭力、投資判斷與組織執行的實務經驗。個別公司的未公開專案及內部決策不在此揭露。
-
-在多年實務工作基礎上，於 2004 年取得國立政治大學經營管理碩士學程財務管理組商學碩士，進一步整合財務、金融與管理理論；2025 年完成 HEC Liège EDBA，延伸既有的產業競爭力與創新研究。另具東吳大學會計學背景。
-
-## 教學與研究
-
-目前從事大學財務管理教學、產業研究與實務交流，重視將理論與真實經營中的產品、市場、技術、資本及組織限制連結起來。
-
-**研究方向：** 產業競爭力與產品創新｜AI、半導體與基礎設施經濟｜技術商業化與資本配置｜AI 與生技創新（限非臨床研究與產業分析）

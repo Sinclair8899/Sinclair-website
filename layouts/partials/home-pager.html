@@ -1,0 +1,4 @@
+{{- /* Metadata and article lists must paginate exactly the same collection. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
+{{- return (.Paginate $pages) -}}

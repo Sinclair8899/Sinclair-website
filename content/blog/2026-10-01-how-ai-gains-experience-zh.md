@@ -138,9 +138,9 @@ Crawford, M. B.（2009）。Shop Class as Soulcraft。Penguin Press。一位哲�
 
 ## 關於作者
 
-<strong>黃柏松（Sinclair Huang）</strong>，退休高階主管，現為顧問與獨立研究者，擁有台灣電子、化工與生技產業約 30 年跨領域經驗。HEC Liège 企業管理博士（EDBA），現任 Continental Carbon Co., Ltd. 董事長特別顧問。研究興趣涵蓋 AI 與半導體、產業競爭力與技術價值評估。
+<strong>黃柏松（Sinclair Huang）</strong>是獨立研究者、大學兼任副教授，研究企業競爭力、技術創新與 AI 產業，教授財務管理。曾任上市公司財務長、執行副總與總經理。擁有比利時 HEC Liège 企業管理博士學位（EDBA）。
 
-ORCID：[0009-0007-8173-5672](https://orcid.org/0009-0007-8173-5672)｜網站：[lab.sinclairhuang.org](https://lab.sinclairhuang.org/)
+ORCID：[0009-0007-8173-5672](https://orcid.org/0009-0007-8173-5672)｜網站：[sinclairhuang.org](https://sinclairhuang.org/)
 
 ---
 

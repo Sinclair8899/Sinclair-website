@@ -11,11 +11,24 @@ aliases:
   - /consulting/
 ---
 
-<em lang="en">Strategic Engagement · Product Competitiveness · Technology Innovation</em>
-
-**從產品與市場機會出發，結合經營判斷，評估哪些新技術、新產品與新事業真正值得投入。**
-
 <a id="chinese"></a>
+
+<h2 id="decide" data-english="Which decision is still open?">哪一個決定，您還拿不定主意？</h2>
+
+<p><strong data-english="A customer agreed to a trial. Should we expand capacity?">客戶同意試用，現在就該擴產嗎？</strong><br>
+<span data-english="What will the customer accept and pay for? Before ordering equipment, identify the commitment that would justify the expense.">先分清楚客戶承諾試用、驗收還是採購。簽下設備訂單之前，還缺哪一項承諾？</span></p>
+
+<p><strong data-english="The AI pilot saves time. Where does that saving show up?">AI 試用省了工時，這筆效益留在哪裡？</strong><br>
+<span data-english="Trace the time saved through the next step. Do shipments leave earlier, do errors fall, or does another team inherit the review?">把節省的時間往下一站追。交貨提早了、錯誤減少了，還是覆核工作轉給另一個部門？</span></p>
+
+<p><strong data-english="Sales expects an order. Can purchasing commit to materials?">業務認為訂單穩了，採購可以先備料嗎？</strong><br>
+<span data-english="If the forecast changes, who can stop the purchase? How much inventory risk can the company accept, and who approves the exception?">客戶若改變預測，誰能叫停採購？公司願意承擔多少庫存風險，超過多少由誰核准？</span></p>
+
+<h2 data-english="What a discussion might produce">一次交流可以留下什麼？</h2>
+
+<p data-english="For an expansion proposal, we could compare buying equipment now, running a smaller trial and waiting for an order. A one-page decision note could record the evidence, the unresolved commitments and the point at which to pause. Scope and deliverables are agreed in advance.">以擴產為例，可以把立即購機、小量試製、等訂單確認三個選項放在同一頁，逐一寫下已有的證據、尚待確認的承諾，以及什麼情況下應暫停。這是一份決策備忘錄的示例，實際範圍與成果由雙方事先約定。</p>
+
+<p><a href="#start" data-english="Describe a decision →">從一個問題開始 →</a></p>
 
 ## 經營視角與專業背景 {#projects}
 
@@ -68,38 +81,38 @@ AI 是重要的技術變革，但不是預設答案。價值不在於使用了�
 <p>Conversations begin with a specific strategic question and the assumptions behind it. Participation may take the form of executive dialogue, independent analysis, or a bounded project. I respect the management team's decision rights, use only necessary information, and do not assume an operating or implementation role.</p>
 </section>
 
-## 開始對話 {#start}
+<h2 id="start" data-english="Get in touch">開始對話</h2>
 
-如果你正在思考下一代產品、技術路線、新市場、事業模式或重大投資，可以先簡要說明議題與希望釐清的問題。初步交流不涉及合作義務，請勿傳送機密資料。
+<p data-english="Briefly describe the choice and what you hope to clarify. An initial exchange carries no commitment. Leave out confidential details.">請簡述正在考慮的選擇，以及最想釐清的問題。初步交流不涉及合作義務，請勿傳送機密資料。</p>
 
 <form action="https://formspree.io/f/xkjwwoqg" method="POST" class="enquiry-form">
-  <p><label for="enq-name">Name <span class="enquiry-required">(required)</span></label>
+  <p><label for="enq-name"><span data-english="Name">姓名</span> <span class="enquiry-required" data-english="(required)">（必填）</span></label>
   <input id="enq-name" type="text" name="name" required autocomplete="name"></p>
 
-  <p><label for="enq-email">Email <span class="enquiry-required">(required)</span></label>
+  <p><label for="enq-email"><span data-english="Email">電子郵件</span> <span class="enquiry-required" data-english="(required)">（必填）</span></label>
   <input id="enq-email" type="email" name="email" required autocomplete="email" aria-describedby="enq-email-hint">
-  <span id="enq-email-hint" class="enquiry-hint">A work address is preferred, but any address you read is fine.</span></p>
+  <span id="enq-email-hint" class="enquiry-hint" data-english="A work address is preferred, but any address you read is fine.">請填寫可以收到回覆的電子郵件。</span></p>
 
-  <p><label for="enq-company">Company <span class="enquiry-optional">(optional)</span></label>
+  <p><label for="enq-company"><span data-english="Company">公司</span> <span class="enquiry-optional" data-english="(optional)">（選填）</span></label>
   <input id="enq-company" type="text" name="company" autocomplete="organization"></p>
 
-  <p><label for="enq-question">What are you working on? <span class="enquiry-required">(required)</span></label>
+  <p><label for="enq-question"><span data-english="What are you working on?">您希望討論什麼問題？</span> <span class="enquiry-required" data-english="(required)">（必填）</span></label>
   <textarea id="enq-question" name="question" rows="5" required aria-describedby="enq-question-hint"></textarea>
-  <span id="enq-question-hint" class="enquiry-hint">Please do not include confidential material, identification numbers, medical or financial records, or other people's personal data.</span></p>
+  <span id="enq-question-hint" class="enquiry-hint" data-english="Please do not include confidential material, identification numbers, medical or financial records, or other people's personal data.">請勿填寫機密、身分證號、醫療或財務紀錄，以及他人的個人資料。</span></p>
 
-  <p><label for="enq-timeline">Timeline <span class="enquiry-optional">(optional)</span></label>
+  <p><label for="enq-timeline"><span data-english="Timeline">預計時程</span> <span class="enquiry-optional" data-english="(optional)">（選填）</span></label>
   <input id="enq-timeline" type="text" name="timeline"></p>
 
   <p class="enquiry-consent"><label for="enq-consent">
   <input id="enq-consent" type="checkbox" name="consent" value="yes" required aria-describedby="enq-consent-hint">
-  I have read the <a href="/privacy/">privacy notice</a> and agree that my enquiry may be stored and used to reply to me. <span class="enquiry-required">(required)</span></label>
-  <span id="enq-consent-hint" class="enquiry-hint">Sending this form does not subscribe you to the newsletter.</span></p>
+  <span data-english="I have read the ">我已閱讀</span><a href="/privacy/" data-english="privacy notice">隱私權說明</a><span data-english=" and agree that my enquiry may be stored and used to reply to me.">，同意儲存這次詢問的資料並用於回覆。</span> <span class="enquiry-required" data-english="(required)">（必填）</span></label>
+  <span id="enq-consent-hint" class="enquiry-hint" data-english="Sending this form does not subscribe you to the newsletter.">送出此表單不會訂閱電子報。</span></p>
 
   <input type="hidden" name="source_page" value="/advisory/#start">
   <input type="hidden" name="privacy_notice_version" value="2026-08-04">
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="enquiry-gotcha">
 
-  <button type="submit" class="enquiry-submit">Send enquiry</button>
+  <button type="submit" class="enquiry-submit" data-english="Send enquiry">送出詢問</button>
 </form>
 
 **Email：[research@sinclairhuang.org](mailto:research@sinclairhuang.org)**
