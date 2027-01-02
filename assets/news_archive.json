@@ -2,6 +2,302 @@
   "schema_version": 1,
   "days": [
     {
+      "date": "2027-01-02",
+      "generated_utc": "2027-01-02T02:16:33Z",
+      "status": "published",
+      "model": "claude-opus-5",
+      "candidates": 36,
+      "feeds": [
+        {
+          "source": "The Verge",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 6,
+          "excluded": 0
+        },
+        {
+          "source": "Ars Technica",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 6,
+          "excluded": 0
+        },
+        {
+          "source": "TechCrunch",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 3,
+          "excluded": 0
+        },
+        {
+          "source": "IEEE Spectrum",
+          "ok": true,
+          "error": null,
+          "entries": 30,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "MIT Technology Review",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 1,
+          "excluded": 0
+        },
+        {
+          "source": "Nature News",
+          "ok": true,
+          "error": null,
+          "entries": 75,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "STAT News",
+          "ok": true,
+          "error": null,
+          "entries": 20,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "TechNews 科技新報",
+          "ok": true,
+          "error": null,
+          "entries": 40,
+          "kept": 20,
+          "excluded": 0
+        },
+        {
+          "source": "BioPharma Dive",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "SemiEngineering",
+          "ok": true,
+          "error": null,
+          "entries": 10,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Federal Register (BIS)",
+          "ok": true,
+          "error": null,
+          "entries": 15,
+          "kept": 0,
+          "excluded": 0
+        },
+        {
+          "source": "Google DeepMind",
+          "ok": true,
+          "error": null,
+          "entries": 100,
+          "kept": 0,
+          "excluded": 0
+        }
+      ],
+      "categories": [
+        {
+          "key": "ai_infra",
+          "name": "AI 基礎設施",
+          "items": [
+            {
+              "title_zh": "Zettabyte 推出用於 LLM 訓練與推論的自助式 AI 雲端服務",
+              "summary_zh": "AI 運算公司 Zettabyte 於 2026 年 12 月 28 日宣布，其 zSUITE 產品組合新增自助式 GPU 雲端服務，供 LLM 訓練與推論使用。",
+              "relevance": "GPU 雲端算力供應——AI 基礎設施部署主題",
+              "title": "Zettabyte 推出用於 LLM 訓練與推論的自助式 AI 雲端服務",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/zettabyte-self-service-ai-cloud-llm-training-inference/",
+              "published": "2027-01-01T06:00:58Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              }
+            },
+            {
+              "title_zh": "金融時報：2027 年不致爆 AI 失業潮，估值修正方為隱憂",
+              "summary_zh": "英國《金融時報》年度經濟學家訪查顯示，多數經濟學家認為全球主要經濟體在 2027 年能抵禦 AI 衝擊，並將估值修正列為主要隱憂。",
+              "relevance": "AI 資本支出與估值週期——AI 基礎設施何時變成利潤主題",
+              "title": "金融時報：2027 年不致爆 AI 失業潮，估值修正方為隱憂",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2027/01/01/ft-no-ai-unemployment-2027-valuation-correction-concern/",
+              "published": "2027-01-01T08:45:48Z",
+              "research": {
+                "title": "AI Infrastructure 研究總覽",
+                "url": "https://sinclairhuang.org/research/ai-infrastructure/"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semis_hbm",
+          "name": "半導體/HBM",
+          "items": [
+            {
+              "title_zh": "庫克嘆洪災式上漲、馬斯克痛批「形同勒索」！記憶體飆出史詩級榮景，卻浮現六大反轉考題",
+              "summary_zh": "報導回顧 2026 年記憶體價格大漲，引述時任蘋果執行長庫克形容為「百年一遇的洪災式上漲」、馬斯克稱「形同勒索」，並整理台灣記憶體廠面臨的六大挑戰。",
+              "relevance": "記憶體價格與供需——HBM 與記憶體約束主題",
+              "title": "庫克嘆洪災式上漲、馬斯克痛批「形同勒索」！記憶體飆出史詩級榮景，卻浮現六大反轉考題",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2027/01/02/taiwan-memory-chipmakers-face-six-major-challenges/",
+              "published": "2027-01-02T00:00:29Z",
+              "research": {
+                "title": "How Deep Is the Moat? Reading TSMC, SK Hynix, and Micron Through Their SEC Filings",
+                "url": "https://sinclairhuang.org/blog/2026-04-02-article-3-how-deep-is-the-moat-reading-tsmc-sk-hynix-and-mic/"
+              },
+              "follows": [
+                {
+                  "date": "2027-01-01",
+                  "title_zh": "華強北記憶體報價跳水，南亞科、華邦電、威剛等後市承壓",
+                  "source": "TechNews 科技新報",
+                  "url": "https://finance.technews.tw/2027/01/01/huaqiangbei-memory-prices-plunge-nanya-winbond-adata-pressure/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "robotics",
+          "name": "機器人與自主",
+          "items": [
+            {
+              "title_zh": "特斯拉公開 Optimus 3 影片，踢球搬沙發稱全程自主、尚無外部驗證",
+              "summary_zh": "特斯拉於 2026 年 12 月 31 日發布第三代人形機器人 Optimus 影片，展示踢足球、合力搬沙發與整理雜貨等動作，稱全程自主但尚未有外部驗證。",
+              "relevance": "人形機器人能力展示——人形機器人研究主題",
+              "title": "特斯拉公開 Optimus 3 影片，踢球搬沙發稱全程自主、尚無外部驗證",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/",
+              "published": "2027-01-01T06:25:20Z",
+              "research": {
+                "title": "AI 離開螢幕之後:人類會先需要一個工人、照護者,還是一個陪伴者?",
+                "url": "https://sinclairhuang.org/blog/2026-07-11-ai-leaves-the-screen-zh/"
+              }
+            },
+            {
+              "title_zh": "通用型 AI 沒學過開車，Gemini 仍駕駛特斯拉跑完停車場路線",
+              "summary_zh": "據 Axios 報導，未經駕駛專門訓練的通用 AI 模型已能在封閉場地操控真車，Gemini 駕駛一輛特斯拉完成停車場路線。",
+              "relevance": "通用模型操作實體載具——物理 AI 在真實世界學習主題",
+              "title": "通用型 AI 沒學過開車，Gemini 仍駕駛特斯拉跑完停車場路線",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/ai-models-are-teaching-themselves-to-drive-real-cars/",
+              "published": "2027-01-01T07:45:45Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            },
+            {
+              "title_zh": "實體 AI 的豐收年，同時出現可能放緩的警訊",
+              "summary_zh": "報導盤點實體 AI 的發展趨勢，涵蓋其對工作型態、戰爭與機器人供應鏈的改變，並指出可能放緩的警訊。",
+              "relevance": "實體 AI 與機器人供應鏈——物理 AI 研究主題",
+              "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+              "source": "Ars Technica",
+              "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+              "published": "2027-01-01T12:00:59Z",
+              "research": {
+                "title": "AI 的經驗如何在真實世界養成",
+                "url": "https://sinclairhuang.org/blog/2026-10-01-how-ai-gains-experience-zh/"
+              }
+            },
+            {
+              "title_zh": "SPAC 捲土重來，機器人製造商排隊使用",
+              "summary_zh": "報導指出與特殊目的收購公司（SPAC）合併在 2026 年成為熱門的上市途徑，機器人製造商正排隊採用此一管道。",
+              "relevance": "機器人公司融資管道——機器人與自主系統主題",
+              "title": "SPACs are back, and robot makers are lining up to use them",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+              "published": "2027-01-01T17:00:00Z"
+            },
+            {
+              "title_zh": "特斯拉無方向盤 Cybercab 交車實測：限速 80 公里、禁上高速公路且大雨低溫停駛",
+              "summary_zh": "特斯拉無方向盤電動車 Cybercab 開始少量交付私人車主，全球第三輛交付給 YouTube 頻道 MKBHD；實測顯示車輛限速 80 公里、禁止上高速公路，並在大雨與低溫時停駛。",
+              "relevance": "自駕車實際部署限制——自主系統主題",
+              "title": "特斯拉無方向盤 Cybercab 交車實測：限速 80 公里、禁上高速公路且大雨低溫停駛",
+              "source": "TechNews 科技新報",
+              "url": "https://ccc.technews.tw/2027/01/01/tesla-cybercab-youtuber-hands-on-test/",
+              "published": "2027-01-01T07:30:35Z"
+            }
+          ]
+        },
+        {
+          "key": "bio_ai",
+          "name": "生技×AI",
+          "items": [
+            {
+              "title_zh": "血液檢查可揪出 75% 阿茲海默症誤判，台灣參與跨國研究",
+              "summary_zh": "美國華盛頓大學醫學院與瑞典隆德大學等機構研究顯示，醫師僅憑臨床評估而誤判病因的案例約有 75% 可由一款阿茲海默症血液檢測找出，台灣亦參與該跨國研究。",
+              "relevance": "疾病診斷生物標記——生技×AI 領域",
+              "title": "血液檢查可揪出 75% 阿茲海默症誤判，台灣參與跨國研究",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/a-simple-blood-test-catches-3-out-of-4-alzheimers-diagnostic-errors/",
+              "published": "2027-01-01T08:30:56Z"
+            },
+            {
+              "title_zh": "癌症免疫療法新突破，科學家揪出隱藏基因配對可望雙重打擊腫瘤",
+              "summary_zh": "科學家針對部分腫瘤對免疫療法具抗藥性的原因進行研究，找出隱藏的基因配對，有望對腫瘤形成雙重打擊。",
+              "relevance": "標靶與免疫療法標的發掘——生技×AI 領域",
+              "title": "癌症免疫療法新突破，科學家揪出隱藏基因配對可望雙重打擊腫瘤",
+              "source": "TechNews 科技新報",
+              "url": "https://technews.tw/2027/01/01/cancer-immunotherapy-breakthrough/",
+              "published": "2027-01-01T06:30:50Z"
+            }
+          ]
+        },
+        {
+          "key": "macro",
+          "name": "宏觀與政策",
+          "items": [
+            {
+              "title_zh": "川普簽署法案禁售中國汽車至 2042 年，五大關鍵重點一次看",
+              "summary_zh": "美國白宮發言人表示，川普總統於 2026 年 12 月 30 日簽署《聯網車安全法案》；報導整理該法案的五大關鍵重點。",
+              "relevance": "美中科技與車輛管制——地緣政治與政策主題",
+              "title": "川普簽署法案禁售中國汽車至 2042 年，五大關鍵重點一次看",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2027/01/01/trump-bans-chinese-cars-2042-key-takeaways/",
+              "published": "2027-01-01T06:10:19Z"
+            },
+            {
+              "title_zh": "全球主權基金縮減對美投資，轉向中國及其他亞洲市場",
+              "summary_zh": "產業報告顯示，全球主權投資基金 2026 年投資美國的金額大幅下滑，轉而增加對中國與其他亞洲市場的投資。",
+              "relevance": "跨境資金流向——總體與資本市場主題",
+              "title": "全球主權基金縮減對美投資，轉向中國及其他亞洲市場",
+              "source": "TechNews 科技新報",
+              "url": "https://finance.technews.tw/2027/01/01/global-swf-annual-report-2026/",
+              "published": "2027-01-01T09:00:51Z"
+            },
+            {
+              "title_zh": "認識 2027 年上路的新科技法規",
+              "summary_zh": "美國多州自今日起施行新規，內容包括禁止對未成年人使用演算法社群動態、要求前沿 AI 模型公司揭露資訊，以及限制 AI 的若干使用方式。",
+              "relevance": "AI 監管規範——政策主題",
+              "title": "Meet the new tech laws of 2027",
+              "source": "The Verge",
+              "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+              "published": "2027-01-01T13:00:00Z"
+            },
+            {
+              "title_zh": "AI 代理元年變資安噩夢！全球掀破千億美元併購潮，引爆 12 兆元防駭商機",
+              "summary_zh": "報導指出駭客藉由 AI 代理發動攻擊，全球企業受衝擊，並帶動資安產業出現規模逾千億美元的併購潮。",
+              "relevance": "AI 代理與資安產業——AI 應用與政策主題",
+              "title": "AI 代理元年變資安噩夢！全球掀破千億美元併購潮，引爆 12 兆元防駭商機",
+              "source": "TechNews 科技新報",
+              "url": "https://infosecu.technews.tw/2027/01/02/ai-hackers-cybersecurity-ma-boom-taiwan-stocks-rise/",
+              "published": "2027-01-02T01:00:13Z"
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
       "date": "2027-01-01",
       "generated_utc": "2027-01-01T02:14:16Z",
       "status": "published",
